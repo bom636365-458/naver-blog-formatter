@@ -736,10 +736,10 @@ function renderBlocks(src, T){
         while(a.length < cols) a.push('');
         return a.slice(0, cols);
       };
-      var table = '<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;line-height:1.6;table-layout:auto;word-break:keep-all;">';
+      var table = '<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;line-height:1.65;table-layout:auto;word-break:keep-all;">';
       if(header){
         table += '<thead><tr>' + padCells(header).map(function(c){
-          return '<th style="border:1px solid ' + T.border + ';background:' + T.primary + ';color:#ffffff;padding:10px 12px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;">' + inline(c, T) + '</th>';
+          return '<th style="border:1px solid ' + T.border + ';background:' + T.primary + ';color:#ffffff;padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;">' + inline(c, T) + '</th>';
         }).join('') + '</tr></thead>';
       }
       if(body.length){
@@ -748,7 +748,7 @@ function renderBlocks(src, T){
           table += '<tr>' + padCells(r4).map(function(c2, ci){
             var bg = (ri % 2 === 0) ? '#ffffff' : T.tint2;
             var first = (ci === 0 && header) ? 'font-weight:700;color:#14202c;' : '';
-            return '<td style="border:1px solid ' + T.border + ';padding:10px 12px;background:' + bg + ';color:#25313d;vertical-align:top;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;' + first + '">' + (inline(c2, T) || '&nbsp;') + '</td>';
+            return '<td style="border:1px solid ' + T.border + ';padding:9px 10px;background:' + bg + ';color:#25313d;vertical-align:top;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;' + first + '">' + (inline(c2, T) || '&nbsp;') + '</td>';
           }).join('') + '</tr>';
         });
         table += '</tbody>';
