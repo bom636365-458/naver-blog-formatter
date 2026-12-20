@@ -813,76 +813,77 @@ function renderH1(S, txt, C){
   var rowBase = 'table-layout:auto;word-break:keep-all;';
   if(S === 'magazine'){
     return '<table style="width:100%;border-collapse:collapse;margin:0 0 22px;">' + '<tbody>'
-      + '<tr><td style="border:0;border-top:2px solid ' + P + ';background:#ffffff;padding:16px 12px 4px;text-align:center;font-size:27px;font-weight:800;line-height:1.4;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr>'
-      + '<tr><td style="border:0;border-bottom:1px solid ' + P + ';background:#ffffff;padding:2px 12px 12px;text-align:center;font-size:11px;line-height:1;color:' + P + ';letter-spacing:3px;">─ ◆ ─</td></tr>'
+      + '<tr><td align="center" style="border:0;border-top:2px solid ' + P + ';background:#ffffff;padding:16px 12px 4px;text-align:center;font-size:27px;font-weight:800;line-height:1.4;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr>'
+      + '<tr><td align="center" style="border:0;border-bottom:1px solid ' + P + ';background:#ffffff;padding:2px 12px 12px;text-align:center;font-size:11px;line-height:1;color:' + P + ';letter-spacing:3px;">─ ◆ ─</td></tr>'
       + '</tbody></table>';
   }
   if(S === 'banner'){
+    /* 상단 띠는 빈 <tr><td> 행이 아니라 제목 셀의 border-top으로 그린다.
+       스마트에디터 ONE은 빈 표 셀에 최소 줄 높이(약 35~40px)를 강제해 띠가 두꺼워진다. */
     return '<table style="width:100%;border-collapse:collapse;margin:0 0 22px;">' + '<tbody>'
-      + '<tr><td style="border:0;background:' + P + ';padding:5px 0;font-size:8px;line-height:8px;color:' + P + ';">&nbsp;</td></tr>'
-      + '<tr><td style="border:1px solid ' + P + ';border-top:0;background:#ffffff;padding:16px 14px;text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr>'
+      + '<tr><td align="left" style="border-top:6px solid ' + P + ';border-right:1px solid ' + BD + ';border-bottom:1px solid ' + BD + ';border-left:1px solid ' + BD + ';background:#ffffff;padding:16px 14px;text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr>'
       + '</tbody></table>';
   }
   if(S === 'numbered'){
-    return '<h1 style="margin:0 0 20px;padding:10px 0 12px;border-top:1px solid ' + BD + ';border-bottom:3px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
+    return '<h1 align="left" style="margin:0 0 20px;padding:10px 0 12px;border-top:1px solid ' + BD + ';border-bottom:3px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
   }
   if(S === 'twotone'){
-    return '<h1 style="margin:0 0 20px;padding:2px 0 10px 14px;border-left:7px solid ' + P + ';border-bottom:2px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
+    return '<h1 align="left" style="margin:0 0 20px;padding:2px 0 10px 14px;border-left:7px solid ' + P + ';border-bottom:2px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
   }
   if(S === 'highlight'){
-    return '<h1 style="margin:0 0 20px;padding:10px 12px;background:' + TI + ';border-bottom:3px solid ' + P + ';text-align:left;font-size:25px;font-weight:800;line-height:1.4;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
+    return '<h1 align="left" style="margin:0 0 20px;padding:10px 12px;background:' + TI + ';border-bottom:3px solid ' + P + ';text-align:left;font-size:25px;font-weight:800;line-height:1.4;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
   }
   /* classic */
-  return '<h1 style="margin:0 0 20px;padding:0 0 12px;border-bottom:3px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
+  return '<h1 align="left" style="margin:0 0 20px;padding:0 0 12px;border-bottom:3px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
 }
 
 function renderH2(S, txt, C, num){
   var P = C.primary, TI = C.tint, INK = C.ink;
   if(S === 'magazine'){
-    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td style="border:0;border-top:1px solid ' + P + ';border-bottom:1px solid ' + P + ';background:#ffffff;padding:10px 8px;text-align:center;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr></tbody></table>';
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="center" style="border:0;border-top:1px solid ' + P + ';border-bottom:1px solid ' + P + ';background:#ffffff;padding:10px 8px;text-align:center;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr></tbody></table>';
   }
   if(S === 'numbered'){
     return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr>'
-      + '<td style="width:50px;border:0;background:' + P + ';padding:10px 0;text-align:center;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:.02em;color:#ffffff;">' + pad2(num) + '</td>'
-      + '<td style="border:0;background:' + TI + ';padding:10px 14px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td>'
+      + '<td align="center" style="width:50px;border:0;background:' + P + ';padding:10px 0;text-align:center;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:.02em;color:#ffffff;">' + pad2(num) + '</td>'
+      + '<td align="left" style="border:0;background:' + TI + ';padding:10px 14px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td>'
       + '</tr></tbody></table>';
   }
   if(S === 'banner'){
-    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td style="border:0;background:' + P + ';padding:10px 14px;text-align:left;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:#ffffff;' + BASE_KEEP + '">' + inline(txt, C, INV) + '</td></tr></tbody></table>';
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="left" style="border:0;background:' + P + ';padding:10px 14px;text-align:left;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:#ffffff;' + BASE_KEEP + '">' + inline(txt, C, INV) + '</td></tr></tbody></table>';
   }
   if(S === 'twotone'){
     var label = /[?？]/.test(txt) ? 'Q' : 'POINT';
     return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr>'
-      + '<td style="width:58px;border:0;background:' + P + ';padding:9px 0;text-align:center;vertical-align:middle;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.3;color:#ffffff;">' + label + '</td>'
-      + '<td style="border:0;border-bottom:2px solid ' + P + ';background:#ffffff;padding:7px 12px 9px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td>'
+      + '<td align="center" style="width:58px;border:0;background:' + P + ';padding:9px 0;text-align:center;vertical-align:middle;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.3;color:#ffffff;">' + label + '</td>'
+      + '<td align="left" style="border:0;border-bottom:2px solid ' + P + ';background:#ffffff;padding:7px 12px 9px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td>'
       + '</tr></tbody></table>';
   }
   if(S === 'highlight'){
-    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td style="border:0;border-bottom:4px solid ' + P + ';background:' + TI + ';padding:5px 10px 6px;text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr></tbody></table>';
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="left" style="border:0;border-bottom:4px solid ' + P + ';background:' + TI + ';padding:5px 10px 6px;text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr></tbody></table>';
   }
   /* classic */
-  return '<h2 style="margin:30px 0 12px;padding:2px 0 2px 12px;border-left:5px solid ' + P + ';text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h2>';
+  return '<h2 align="left" style="margin:30px 0 12px;padding:2px 0 2px 12px;border-left:5px solid ' + P + ';text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h2>';
 }
 
 function renderH3(S, txt, C){
   var P = C.primary, INK = C.ink;
   if(S === 'magazine'){
-    return '<h3 style="margin:22px 0 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:.02em;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">—</span> ' + inline(txt, C) + ' <span style="color:' + P + ';">—</span></h3>';
+    return '<h3 align="center" style="margin:22px 0 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:.02em;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">—</span> ' + inline(txt, C) + ' <span style="color:' + P + ';">—</span></h3>';
   }
   if(S === 'numbered'){
-    return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▸</span> ' + inline(txt, C) + '</h3>';
+    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▸</span> ' + inline(txt, C) + '</h3>';
   }
   if(S === 'banner'){
-    return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">■</span> ' + inline(txt, C) + '</h3>';
+    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">■</span> ' + inline(txt, C) + '</h3>';
   }
   if(S === 'twotone'){
-    return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▶</span> ' + inline(txt, C) + '</h3>';
+    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▶</span> ' + inline(txt, C) + '</h3>';
   }
   if(S === 'highlight'){
-    return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:700;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">✓</span> ' + inline(txt, C) + '</h3>';
+    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:700;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">✓</span> ' + inline(txt, C) + '</h3>';
   }
   /* classic */
-  return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16.5px;font-weight:700;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">▪</span> ' + inline(txt, C) + '</h3>';
+  return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16.5px;font-weight:700;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">▪</span> ' + inline(txt, C) + '</h3>';
 }
 
 function renderTable(S, header, body, C){
@@ -895,7 +896,7 @@ function renderTable(S, header, body, C){
     while(a.length < cols) a.push('');
     return a.slice(0, cols);
   }
-  var cellBase = 'padding:9px 10px;vertical-align:top;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;';
+  var cellBase = 'padding:9px 10px;vertical-align:top;line-height:1.65;text-align:left;word-break:keep-all;overflow-wrap:break-word;';
   var html = '<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;line-height:1.65;table-layout:auto;word-break:keep-all;">';
   if(header){
     html += '<thead><tr>' + padCells(header).map(function(c){
@@ -911,7 +912,7 @@ function renderTable(S, header, body, C){
       } else { /* classic, banner: 진한 헤더 */
         st = 'border:1px solid ' + BD + ';background:' + P + ';color:#ffffff;padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
       }
-      return '<th style="' + st + '">' + inline(c, C) + '</th>';
+      return '<th align="' + ((S === 'magazine') ? 'center' : 'left') + '" style="' + st + '">' + inline(c, C) + '</th>';
     }).join('') + '</tr></thead>';
   }
   if(body.length){
@@ -931,7 +932,7 @@ function renderTable(S, header, body, C){
         } else { /* classic, banner */
           st = 'border:1px solid ' + BD + ';background:' + ((ri % 2 === 0) ? '#ffffff' : TI2) + ';' + cellBase + 'color:' + BODY + ';' + first;
         }
-        return '<td style="' + st + '">' + (inline(c2, C) || '&nbsp;') + '</td>';
+        return '<td align="left" style="' + st + '">' + (inline(c2, C) || '&nbsp;') + '</td>';
       }).join('') + '</tr>';
     });
     html += '</tbody>';
@@ -945,34 +946,34 @@ function renderQuote(S, qLines, C){
   var inner = qLines.map(function(l){ return l.trim() ? inline(l.trim(), C) : ''; }).join('<br>');
   if(S === 'magazine'){
     return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody>'
-      + '<tr><td style="border:0;border-top:2px solid ' + P + ';background:#ffffff;padding:12px 16px 0;text-align:center;font-size:30px;line-height:1.1;color:' + P + ';">❝</td></tr>'
-      + '<tr><td style="border:0;border-bottom:2px solid ' + P + ';background:#ffffff;padding:4px 24px 16px;text-align:center;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
+      + '<tr><td align="center" style="border:0;border-top:2px solid ' + P + ';background:#ffffff;padding:12px 16px 0;text-align:center;font-size:30px;line-height:1.1;color:' + P + ';">❝</td></tr>'
+      + '<tr><td align="center" style="border:0;border-bottom:2px solid ' + P + ';background:#ffffff;padding:4px 24px 16px;text-align:center;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
       + '</tbody></table>';
   }
   if(S === 'numbered'){
     return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody>'
-      + '<tr><td style="border:0;background:' + P + ';padding:5px 13px;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.14em;line-height:1.4;color:#ffffff;">CHECK POINT</td></tr>'
-      + '<tr><td style="border:1px solid ' + BD + ';border-top:0;background:' + TI2 + ';padding:13px 15px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
+      + '<tr><td align="left" style="border:0;background:' + P + ';padding:5px 13px;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.14em;line-height:1.4;color:#ffffff;">CHECK POINT</td></tr>'
+      + '<tr><td align="left" style="border:1px solid ' + BD + ';border-top:0;background:' + TI2 + ';padding:13px 15px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
       + '</tbody></table>';
   }
   if(S === 'banner'){
     var innerB = qLines.map(function(l){ return l.trim() ? inline(l.trim(), C, INV) : ''; }).join('<br>');
-    return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr><td style="border:0;background:' + P + ';padding:15px 17px;text-align:left;font-size:16px;line-height:1.78;color:#ffffff;' + BASE_KEEP + '">' + innerB + '</td></tr></tbody></table>';
+    return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr><td align="left" style="border:0;background:' + P + ';padding:15px 17px;text-align:left;font-size:16px;line-height:1.78;color:#ffffff;' + BASE_KEEP + '">' + innerB + '</td></tr></tbody></table>';
   }
   if(S === 'twotone'){
     return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr>'
-      + '<td style="width:58px;border:0;background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.5;color:#ffffff;">TIP</td>'
-      + '<td style="border:0;border-bottom:2px solid ' + P + ';background:' + TI + ';padding:12px 14px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td>'
+      + '<td align="center" style="width:58px;border:0;background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.5;color:#ffffff;">TIP</td>'
+      + '<td align="left" style="border:0;border-bottom:2px solid ' + P + ';background:' + TI + ';padding:12px 14px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td>'
       + '</tr></tbody></table>';
   }
   if(S === 'highlight'){
     return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody>'
-      + '<tr><td style="border-top:1px dashed ' + P + ';border-left:1px dashed ' + P + ';border-right:1px dashed ' + P + ';border-bottom:0;background:' + TI2 + ';padding:8px 14px;text-align:left;font-size:12.5px;font-weight:800;line-height:1.5;color:' + P + ';letter-spacing:.02em;">📌 핵심 메모</td></tr>'
-      + '<tr><td style="border-top:1px dashed ' + P + ';border-left:1px dashed ' + P + ';border-right:1px dashed ' + P + ';border-bottom:1px dashed ' + P + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
+      + '<tr><td align="left" style="border-top:1px dashed ' + P + ';border-left:1px dashed ' + P + ';border-right:1px dashed ' + P + ';border-bottom:0;background:' + TI2 + ';padding:8px 14px;text-align:left;font-size:12.5px;font-weight:800;line-height:1.5;color:' + P + ';letter-spacing:.02em;">📌 핵심 메모</td></tr>'
+      + '<tr><td align="left" style="border-top:1px dashed ' + P + ';border-left:1px dashed ' + P + ';border-right:1px dashed ' + P + ';border-bottom:1px dashed ' + P + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
       + '</tbody></table>';
   }
   /* classic */
-  return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr><td style="border:0;border-left:4px solid ' + P + ';background:' + TI + ';padding:14px 16px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr></tbody></table>';
+  return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr><td align="left" style="border:0;border-left:4px solid ' + P + ';background:' + TI + ';padding:14px 16px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr></tbody></table>';
 }
 
 function renderQA(S, qText, aLines, hasA, C, qn){
@@ -982,35 +983,35 @@ function renderQA(S, qText, aLines, hasA, C, qn){
   var tClose = '</tbody></table>';
 
   if(S === 'magazine'){
-    var qm = '<td style="border:0;border-top:2px solid ' + P + ';border-bottom:1px solid ' + HR + ';background:#ffffff;padding:12px 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
-    var am = '<td style="border:0;border-bottom:1px solid ' + HR + ';background:#ffffff;padding:12px 10px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:#6b7682;">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+    var qm = '<td align="left" style="border:0;border-top:2px solid ' + P + ';border-bottom:1px solid ' + HR + ';background:#ffffff;padding:12px 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
+    var am = '<td align="left" style="border:0;border-bottom:1px solid ' + HR + ';background:#ffffff;padding:12px 10px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:#6b7682;">A.</strong>&nbsp;&nbsp;' + a + '</td>';
     return tOpen + '<tr>' + qm + '</tr>' + (hasA ? '<tr>' + am + '</tr>' : '') + tClose;
   }
   if(S === 'numbered'){
-    var qnTd = '<td style="border:0;border-top:2px solid ' + P + ';background:' + TI + ';padding:12px 14px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q' + qn + '.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
-    var an = '<td style="border:0;border-bottom:1px solid ' + BD + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+    var qnTd = '<td align="left" style="border:0;border-top:2px solid ' + P + ';background:' + TI + ';padding:12px 14px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q' + qn + '.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
+    var an = '<td align="left" style="border:0;border-bottom:1px solid ' + BD + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
     return tOpen + '<tr>' + qnTd + '</tr>' + (hasA ? '<tr>' + an + '</tr>' : '') + tClose;
   }
   if(S === 'banner'){
-    var qb = '<td style="background:' + P + ';padding:12px 16px;border:1px solid ' + P + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:#ffffff;' + BASE_KEEP + '"><strong style="font-weight:800;color:#ffffff;">Q.</strong>&nbsp;&nbsp;' + inline(qText, C, INV) + '</td>';
-    var ab = '<td style="background:#ffffff;padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+    var qb = '<td align="left" style="background:' + P + ';padding:12px 16px;border:1px solid ' + P + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:#ffffff;' + BASE_KEEP + '"><strong style="font-weight:800;color:#ffffff;">Q.</strong>&nbsp;&nbsp;' + inline(qText, C, INV) + '</td>';
+    var ab = '<td align="left" style="background:#ffffff;padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
     return tOpen + '<tr>' + qb + '</tr>' + (hasA ? '<tr>' + ab + '</tr>' : '') + tClose;
   }
   if(S === 'twotone'){
-    var labQ = '<td style="width:44px;border:1px solid ' + P + ';background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:16px;font-weight:800;line-height:1.5;color:#ffffff;">Q</td>';
-    var conQ = '<td style="border:1px solid ' + BD + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '">' + inline(qText, C) + '</td>';
-    var labA = '<td style="width:44px;border:1px solid ' + P + ';background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:16px;font-weight:800;line-height:1.5;color:#ffffff;">A</td>';
-    var conA = '<td style="border:1px solid ' + BD + ';background:' + TI2 + ';padding:12px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '">' + a + '</td>';
+    var labQ = '<td align="center" style="width:44px;border:1px solid ' + P + ';background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:16px;font-weight:800;line-height:1.5;color:#ffffff;">Q</td>';
+    var conQ = '<td align="left" style="border:1px solid ' + BD + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '">' + inline(qText, C) + '</td>';
+    var labA = '<td align="center" style="width:44px;border:1px solid ' + P + ';background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:16px;font-weight:800;line-height:1.5;color:#ffffff;">A</td>';
+    var conA = '<td align="left" style="border:1px solid ' + BD + ';background:' + TI2 + ';padding:12px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '">' + a + '</td>';
     return tOpen + '<tr>' + labQ + conQ + '</tr>' + (hasA ? '<tr>' + labA + conA + '</tr>' : '') + tClose;
   }
   if(S === 'highlight'){
-    var qh = '<td style="border:0;border-bottom:1px dashed ' + P + ';background:#ffffff;padding:10px 2px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
-    var ah = '<td style="border:0;border-bottom:1px solid ' + HR + ';background:#ffffff;padding:10px 2px 12px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+    var qh = '<td align="left" style="border:0;border-bottom:1px dashed ' + P + ';background:#ffffff;padding:10px 2px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
+    var ah = '<td align="left" style="border:0;border-bottom:1px solid ' + HR + ';background:#ffffff;padding:10px 2px 12px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
     return tOpen + '<tr>' + qh + '</tr>' + (hasA ? '<tr>' + ah + '</tr>' : '') + tClose;
   }
   /* classic */
-  var qc = '<td style="background:' + TI + ';padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
-  var ac = '<td style="background:#ffffff;padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:#4b5563;">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+  var qc = '<td align="left" style="background:' + TI + ';padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
+  var ac = '<td align="left" style="background:#ffffff;padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:#4b5563;">A.</strong>&nbsp;&nbsp;' + a + '</td>';
   return tOpen + '<tr>' + qc + '</tr>' + (hasA ? '<tr>' + ac + '</tr>' : '') + tClose;
 }
 
@@ -1117,8 +1118,8 @@ function renderBlocks(src, shapeKey, colorKey){
       }
       var tag = isUl ? 'ul' : 'ol';
       var lst = isUl ? 'list-style-type:disc;' : 'list-style-type:decimal;';
-      out.push('<' + tag + ' style="margin:12px 0 18px;padding-left:22px;' + lst + '">' + items.map(function(t){
-        return '<li style="margin:0 0 8px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(t, C) + '</li>';
+      out.push('<' + tag + ' align="left" style="margin:12px 0 18px;padding-left:22px;' + lst + '">' + items.map(function(t){
+        return '<li align="left" style="margin:0 0 8px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(t, C) + '</li>';
       }).join('') + '</' + tag + '>');
       continue;
     }
@@ -1130,7 +1131,7 @@ function renderBlocks(src, shapeKey, colorKey){
       i++;
     }
     if(pLines.length){
-      out.push('<p style="margin:0 0 14px;text-align:left;font-size:16px;line-height:1.82;letter-spacing:-0.01em;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + pLines.map(function(l3){ return inline(l3, C); }).join('<br>') + '</p>');
+      out.push('<p align="left" style="margin:0 0 14px;text-align:left;font-size:16px;line-height:1.82;letter-spacing:-0.01em;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + pLines.map(function(l3){ return inline(l3, C); }).join('<br>') + '</p>');
     } else {
       i++;
     }
@@ -1721,7 +1722,7 @@ function buildCopyHtml(){
   var C = currentColor();
   var blocks = renderBlocks(editor.value, currentShape(), currentColorKey);
   if(!blocks.trim()) return '';
-  return '<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif;font-size:16px;line-height:1.8;color:' + C.body + ';text-align:left;word-break:keep-all;overflow-wrap:anywhere;">' + blocks + '</div>';
+  return '<div align="left" style="font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif;font-size:16px;line-height:1.8;color:' + C.body + ';text-align:left;word-break:keep-all;overflow-wrap:anywhere;">' + blocks + '</div>';
 }
 function buildPlainText(){
   var t = preview && preview.innerText ? preview.innerText.replace(/\n{3,}/g, '\n\n').trim() : '';
