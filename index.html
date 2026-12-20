@@ -180,7 +180,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
 .preview-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink);}
 .dot-live{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--tint);transition:background .25s, box-shadow .25s;}
 .preview-tag{font-size:11.5px;font-weight:600;color:var(--muted);}
-.preview-body{padding:28px 30px 30px;min-height:280px;overflow-wrap:anywhere;}
+.preview-body{padding:28px 30px 30px;min-height:280px;}
 .preview-empty{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   min-height:240px;color:var(--muted);text-align:center;font-size:14px;line-height:1.75;padding:20px;
@@ -739,7 +739,7 @@ function renderBlocks(src, T){
       var table = '<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;line-height:1.65;table-layout:auto;word-break:keep-all;">';
       if(header){
         table += '<thead><tr>' + padCells(header).map(function(c){
-          return '<th style="border:1px solid ' + T.border + ';background:' + T.primary + ';color:#ffffff;padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;">' + inline(c, T) + '</th>';
+          return '<th style="border:1px solid ' + T.border + ';background:' + T.primary + ';color:#ffffff;padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;">' + inline(c, T) + '</th>';
         }).join('') + '</tr></thead>';
       }
       if(body.length){
@@ -748,7 +748,7 @@ function renderBlocks(src, T){
           table += '<tr>' + padCells(r4).map(function(c2, ci){
             var bg = (ri % 2 === 0) ? '#ffffff' : T.tint2;
             var first = (ci === 0 && header) ? 'font-weight:700;color:#14202c;' : '';
-            return '<td style="border:1px solid ' + T.border + ';padding:9px 10px;background:' + bg + ';color:#25313d;vertical-align:top;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;' + first + '">' + (inline(c2, T) || '&nbsp;') + '</td>';
+            return '<td style="border:1px solid ' + T.border + ';padding:9px 10px;background:' + bg + ';color:#25313d;vertical-align:top;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;' + first + '">' + (inline(c2, T) || '&nbsp;') + '</td>';
           }).join('') + '</tr>';
         });
         table += '</tbody>';
