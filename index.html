@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f1eb">
 <title>네이버 블로그 서식 변환기 · 스마트에디터 ONE 붙여넣기용</title>
-<meta name="description" content="대치명인 백마캠퍼스 팀 공용 네이버 블로그 서식 변환기. AI가 쓴 원고를 붙여넣으면 디자인 포맷 8종 중 골라 스마트에디터 ONE에 표·박스·질문형 소제목·구분선이 살아 있는 서식으로 바꿔 줍니다. AI 글쓰기 지침 복사·자동 서식 정리 포함. 원고는 브라우저 밖으로 전송되지 않습니다.">
+<meta name="description" content="대치명인 백마캠퍼스 팀 공용 네이버 블로그 서식 변환기. AI가 쓴 원고를 붙여넣으면 디자인 형태 6종(정석 세로바·매거진 중앙·넘버링 리포트·풀배너 카드·투톤 라벨 2열·형광펜 노트)과 색상 5종을 골라 스마트에디터 ONE에 표·박스·질문형 소제목·구분선이 살아 있는 서식으로 바꿔 줍니다. AI 글쓰기 지침 복사·자동 서식 정리 포함. 원고는 브라우저 밖으로 전송되지 않습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a5f'/%3E%3Cpath d='M16 48 38 26' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M41 11l3.2 8.8L53 23l-8.8 3.2L41 35l-3.2-8.8L29 23l8.8-3.2z' fill='white'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -110,8 +110,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
 }
 .fmt-btn:hover{border-color:var(--accent);color:var(--accent);}
 .fmt-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px -8px var(--accent);}
-.swatch{width:13px;height:13px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);flex:0 0 auto;}
-.fmt-btn[aria-pressed="true"] .swatch{box-shadow:0 0 0 1.5px #fff;}
+.shape-ico{width:15px;text-align:center;font-family:var(--mono);font-size:11px;line-height:1;font-weight:800;color:var(--accent);flex:0 0 auto;}
+.fmt-btn[aria-pressed="true"] .shape-ico{color:#fff;}
+
+.color-group{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding-left:10px;border-left:1px solid var(--line);}
+.color-btn{position:relative;width:24px;height:24px;border:0;border-radius:50%;padding:0;background:var(--dot);cursor:pointer;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);transition:transform .1s, box-shadow .15s;}
+.color-btn:hover{transform:scale(1.12);}
+.color-btn:active{transform:scale(.96);}
+.color-btn[aria-pressed="true"]{box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--dot);}
 
 /* ── 본문 레이아웃 */
 .layout{padding-top:18px;padding-bottom:48px;}
@@ -279,8 +285,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
   .subbar-in{gap:8px;padding-top:6px;padding-bottom:7px;min-height:42px;}
   .subbar-label{font-size:11px;}
   .tpl-btn{font-size:12.5px;padding:6px 11px;}
+  .subbar-in{gap:8px;}
   .fmt-btn{font-size:12px;padding:5px 9px 5px 7px;}
-  .swatch{width:12px;height:12px;}
+  .shape-ico{width:13px;font-size:10px;}
+  .color-group{gap:5px;padding-left:7px;}
+  .color-label{display:none;}
+  .color-btn{width:22px;height:22px;}
   .editor-head{padding:12px 14px 2px;}
   .editor-sub{display:none;}
   .editor-tools{padding:5px 14px 7px;gap:5px;}
@@ -326,7 +336,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
         </span>
         <div class="brand-text">
           <h1 class="brand-title">네이버 블로그 서식 변환기</h1>
-          <p class="brand-sub">대치명인 백마캠퍼스 팀 공용 · 스마트에디터 ONE 서식 8종</p>
+          <p class="brand-sub">대치명인 백마캠퍼스 팀 공용 · 스마트에디터 ONE 서식 6종 형태 × 5색</p>
         </div>
       </div>
       <button type="button" class="guide-btn js-ai-guide" id="aiGuideBtn" title="챗GPT·클로드에 붙여넣을 팀원용 AI 글쓰기 지침 복사">
@@ -340,34 +350,36 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
       </button>
     </div>
   </header>
-  <nav class="subbar format-bar" aria-label="디자인 포맷">
+  <nav class="subbar format-bar" aria-label="디자인 형태와 색상">
     <div class="wrap subbar-in">
-      <span class="subbar-label">포맷</span>
-      <div class="fmt-row" role="group" aria-label="디자인 포맷 8종 선택">
-        <button type="button" class="fmt-btn" data-format="navy" aria-pressed="true" title="네이비 클래식 — 좌측 막대 소제목 + 진한 헤더 표">
-          <span class="swatch" style="--sw:#1e3a5f"></span><span class="fmt-name">네이비 클래식</span>
+      <span class="subbar-label">형태</span>
+      <div class="fmt-row" role="group" aria-label="디자인 형태 6종 선택">
+        <button type="button" class="fmt-btn" data-format="classic" aria-pressed="true" title="정석 세로바형 — 좌측 세로 막대 소제목 + 진한 헤더 표 + 틴트 Q&amp;A">
+          <span class="shape-ico" aria-hidden="true">▍</span><span class="fmt-name">정석 세로바형</span>
         </button>
-        <button type="button" class="fmt-btn" data-format="slate" aria-pressed="false" title="슬레이트 모던 — 하단 밑줄 소제목 + 깔끔한 라인 표">
-          <span class="swatch" style="--sw:#334155"></span><span class="fmt-name">슬레이트 모던</span>
+        <button type="button" class="fmt-btn" data-format="magazine" aria-pressed="false" title="매거진 중앙형 — 가운데 정렬 소제목 + 상하 선 + ❝ 인용 박스">
+          <span class="shape-ico" aria-hidden="true">❝</span><span class="fmt-name">매거진 중앙형</span>
         </button>
-        <button type="button" class="fmt-btn" data-format="forest" aria-pressed="false" title="포레스트 신뢰 — 좌측 막대 + 연한 그린 틴트 헤더 표">
-          <span class="swatch" style="--sw:#1b4332"></span><span class="fmt-name">포레스트 신뢰</span>
+        <button type="button" class="fmt-btn" data-format="numbered" aria-pressed="false" title="넘버링 리포트형 — 01·02 번호 분할 소제목 + CHECK POINT 박스">
+          <span class="shape-ico" aria-hidden="true">01</span><span class="fmt-name">넘버링 리포트형</span>
         </button>
-        <button type="button" class="fmt-btn" data-format="burgundy" aria-pressed="false" title="버건디 강조형 — 배너형 소제목 + 강조 박스 (설명회·모집)">
-          <span class="swatch" style="--sw:#7f1d1d"></span><span class="fmt-name">버건디 강조형</span>
+        <button type="button" class="fmt-btn" data-format="banner" aria-pressed="false" title="풀배너 카드형 — 진한 풀배너 소제목 + 흰 글씨 공지 박스">
+          <span class="shape-ico" aria-hidden="true">▬</span><span class="fmt-name">풀배너 카드형</span>
         </button>
-        <button type="button" class="fmt-btn" data-format="indigo" aria-pressed="false" title="인디고 카드형 — 테두리·대비 강조 Q&A·박스">
-          <span class="swatch" style="--sw:#312e81"></span><span class="fmt-name">인디고 카드형</span>
+        <button type="button" class="fmt-btn" data-format="twotone" aria-pressed="false" title="투톤 라벨·2열 Q&amp;A형 — 라벨 셀 소제목 + 2열 Q&amp;A + 격자 표">
+          <span class="shape-ico" aria-hidden="true">▦</span><span class="fmt-name">투톤 라벨·2열 Q&amp;A형</span>
         </button>
-        <button type="button" class="fmt-btn" data-format="brown" aria-pressed="false" title="브라운 논술·국어 — 따뜻한 인문·국어·독서 톤의 밑줄·좌측선">
-          <span class="swatch" style="--sw:#5c4033"></span><span class="fmt-name">브라운 논술·국어</span>
+        <button type="button" class="fmt-btn" data-format="highlight" aria-pressed="false" title="형광펜 노트형 — 형광펜 밑줄 소제목 + 점선 메모 박스">
+          <span class="shape-ico" aria-hidden="true">✎</span><span class="fmt-name">형광펜 노트형</span>
         </button>
-        <button type="button" class="fmt-btn" data-format="teal" aria-pressed="false" title="딥틸 분석형 — 과목·기출분석용 깔끔한 그리드 표">
-          <span class="swatch" style="--sw:#134e4a"></span><span class="fmt-name">딥틸 분석형</span>
-        </button>
-        <button type="button" class="fmt-btn" data-format="black" aria-pressed="false" title="미니멀 블랙 — 모노톤 심플 서식">
-          <span class="swatch" style="--sw:#1f2937"></span><span class="fmt-name">미니멀 블랙</span>
-        </button>
+      </div>
+      <div class="color-group" role="group" aria-label="대표 색상 5종 선택">
+        <span class="subbar-label color-label">색상</span>
+        <button type="button" class="color-btn" data-color="navy" aria-pressed="true" aria-label="네이비" title="네이비 #1e3a5f" style="--dot:#1e3a5f"></button>
+        <button type="button" class="color-btn" data-color="burgundy" aria-pressed="false" aria-label="버건디" title="버건디 #7f1d1d" style="--dot:#7f1d1d"></button>
+        <button type="button" class="color-btn" data-color="green" aria-pressed="false" aria-label="딥그린" title="딥그린 #1b4332" style="--dot:#1b4332"></button>
+        <button type="button" class="color-btn" data-color="charcoal" aria-pressed="false" aria-label="차콜" title="차콜 #1f2937" style="--dot:#1f2937"></button>
+        <button type="button" class="color-btn" data-color="brown" aria-pressed="false" aria-label="브라운" title="브라운 #5c4033" style="--dot:#5c4033"></button>
       </div>
     </div>
   </nav>
@@ -393,7 +405,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
   <section class="pane pane-editor active" id="pane-editor" role="tabpanel" aria-labelledby="tab-editor">
     <div class="card editor-card">
       <div class="editor-head">
-        <div><h2 class="card-title">원고 입력</h2><span class="editor-sub">마크다운 그대로 붙여넣거나 자동 서식 정리로 바꾸세요</span></div>
+        <div><h2 class="card-title">원고 입력</h2><span class="editor-sub">마크다운 그대로 또는 ChatGPT에서 긁어 붙여넣어도 자동 변환</span></div>
         <span class="char-count" id="srcCount" aria-label="원고 글자수">0자</span>
       </div>
       <div class="editor-tools" role="group" aria-label="원고 도구">
@@ -417,7 +429,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
         <span class="md-item"><code>---</code> 구분선</span>
         <span class="md-item"><code>Q.</code> / <code>A.</code></span>
       </div>
-      <textarea id="editor" class="editor-area" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="enter" aria-label="원고 입력 (마크다운)" placeholder="AI가 쓴 원고를 여기에 붙여넣으세요."></textarea>
+      <textarea id="editor" class="editor-area" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="enter" aria-label="원고 입력 (마크다운)" placeholder="AI가 쓴 원고를 여기에 붙여넣으세요. ChatGPT에서 마우스로 드래그해 붙여넣어도 표·제목·인용이 마크다운으로 살아납니다."></textarea>
       <div class="editor-foot">
         <span class="foot-shortcut"><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> 로 바로 복사</span>
         <span>입력한 원고는 이 브라우저에만 저장됩니다</span>
@@ -507,92 +519,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
 (function(){
 'use strict';
 
-/* ══════════ 디자인 포맷 8종 ══════════
+/* ══════════ 디자인 형태 6종 × 색상 5종 ══════════
+   형태(레이아웃 구조)와 색상을 분리한다. 형태를 바꾸면 제목·소제목·표·핵심박스·Q&A의
+   모양 자체가 바뀌고, 색상 점을 바꾸면 어떤 형태든 대표색만 바뀐다.
    스마트에디터 ONE 붙여넣기 호환 범위(<table> 기반 + 인라인 border/background/padding)만 사용.
    border-radius·display:inline-block 등 붙여넣을 때 사라지는 속성은 쓰지 않는다. */
-var FORMATS = {
-  navy: {
-    name:'네이비 클래식', desc:'좌측 막대 소제목 + 진한 헤더 표', sw:'#1e3a5f',
-    primary:'#1e3a5f', tint:'#edf2f8', tint2:'#f7f9fc', border:'#cfdbe8',
-    ink:'#14202c', body:'#25313d', hr:'#d7dee7', mark:'▪',
-    h1:{bottom:'3px solid #1e3a5f'},
-    h2:{type:'bar', width:'5px'},
-    table:{type:'dark'},
-    quote:{type:'bar', width:'4px'},
-    qa:{type:'tint'}
-  },
-  slate: {
-    name:'슬레이트 모던', desc:'하단 밑줄 소제목 + 깔끔한 모던 라인 표', sw:'#334155',
-    primary:'#334155', tint:'#f1f5f9', tint2:'#f8fafc', border:'#cbd5e1',
-    ink:'#0f172a', body:'#1e293b', hr:'#cbd5e1', mark:'▸',
-    h1:{bottom:'2px solid #334155'},
-    h2:{type:'underline'},
-    table:{type:'line'},
-    quote:{type:'topBottom'},
-    qa:{type:'lineLeft'}
-  },
-  forest: {
-    name:'포레스트 신뢰', desc:'좌측 막대 + 연한 그린 틴트 헤더 표', sw:'#1b4332',
-    primary:'#1b4332', tint:'#e8f3ed', tint2:'#f5faf7', border:'#b9d6c6',
-    ink:'#10241a', body:'#1f3a2c', hr:'#c3d9cc', mark:'■',
-    h1:{bottom:'3px solid #1b4332'},
-    h2:{type:'bar', width:'5px'},
-    table:{type:'tint'},
-    quote:{type:'bar', width:'4px'},
-    qa:{type:'tint'}
-  },
-  burgundy: {
-    name:'버건디 강조형', desc:'배너형 소제목 + 강조 박스 (설명회·모집)', sw:'#7f1d1d',
-    primary:'#7f1d1d', tint:'#fbeeec', tint2:'#fdf7f6', border:'#e3c3c1',
-    ink:'#3b0d0d', body:'#3f2323', hr:'#e2c4c1', mark:'◆',
-    h1:{bottom:'4px solid #7f1d1d'},
-    h2:{type:'banner'},
-    table:{type:'dark'},
-    quote:{type:'fill'},
-    qa:{type:'dark'}
-  },
-  indigo: {
-    name:'인디고 카드형', desc:'카드형 테두리·대비 강조 Q&A·박스', sw:'#312e81',
-    primary:'#312e81', tint:'#eef0fb', tint2:'#f6f7fd', border:'#c4c8ee',
-    ink:'#1c1a4d', body:'#27264e', hr:'#c9cdf0', mark:'●',
-    h1:{bottom:'3px solid #312e81'},
-    h2:{type:'card'},
-    table:{type:'dark'},
-    quote:{type:'box'},
-    qa:{type:'box'}
-  },
-  brown: {
-    name:'브라운 논술·국어', desc:'따뜻한 인문·국어·독서 톤의 밑줄·좌측선', sw:'#5c4033',
-    primary:'#5c4033', tint:'#f4ece5', tint2:'#fbf7f3', border:'#dcc9bb',
-    ink:'#31211a', body:'#3d2d25', hr:'#ddccc0', mark:'◈',
-    h1:{bottom:'2px solid #5c4033'},
-    h2:{type:'underlineBar', width:'4px', bottom:'1px solid #c8b09f'},
-    table:{type:'tint'},
-    quote:{type:'bar', width:'4px'},
-    qa:{type:'tint'}
-  },
-  teal: {
-    name:'딥틸 분석형', desc:'과목·기출분석용 깔끔한 그리드 표', sw:'#134e4a',
-    primary:'#134e4a', tint:'#e3f0ef', tint2:'#f3f9f8', border:'#a8c9c5', grid:'#8fb6b2',
-    ink:'#0c2a28', body:'#1b3b38', hr:'#b7d2cf', mark:'▣',
-    h1:{bottom:'3px solid #134e4a'},
-    h2:{type:'bar', width:'4px', bottom:'1px solid #b7d2cf'},
-    table:{type:'grid'},
-    quote:{type:'bar', width:'4px', bg:'#f3f9f8'},
-    qa:{type:'tint'}
-  },
-  black: {
-    name:'미니멀 블랙', desc:'모노톤 심플 서식', sw:'#1f2937',
-    primary:'#1f2937', tint:'#f3f4f6', tint2:'#fafafa', border:'#d1d5db',
-    ink:'#111827', body:'#1f2937', hr:'#d1d5db', mark:'',
-    h1:{bottom:'2px solid #1f2937'},
-    h2:{type:'bar', width:'3px'},
-    table:{type:'grey'},
-    quote:{type:'bar', width:'3px'},
-    qa:{type:'tint'}
-  }
+var SHAPES = {
+  classic:   { name:'정석 세로바형',        desc:'좌측 세로 막대 소제목 + 진한 헤더 표 + 틴트 Q&A', ico:'▍' },
+  magazine:  { name:'매거진 중앙형',        desc:'가운데 정렬 소제목 + 상하 선 + ❝ 인용 박스',       ico:'❝' },
+  numbered:  { name:'넘버링 리포트형',      desc:'01·02 번호 분할 소제목 + CHECK POINT 박스',        ico:'01' },
+  banner:    { name:'풀배너 카드형',        desc:'진한 풀배너 소제목 + 흰 글씨 공지 박스',            ico:'▬' },
+  twotone:   { name:'투톤 라벨·2열 Q&A형',  desc:'라벨 셀 소제목 + 2열 Q&A + 격자 표',               ico:'▦' },
+  highlight: { name:'형광펜 노트형',        desc:'형광펜 밑줄 소제목 + 점선 메모 박스',               ico:'✎' }
 };
-var FORMAT_ORDER = ['navy','slate','forest','burgundy','indigo','brown','teal','black'];
+var FORMAT_ORDER = ['classic','magazine','numbered','banner','twotone','highlight'];
+
+var COLORS = {
+  navy:     { name:'네이비', primary:'#1e3a5f', tint:'#edf2f8', tint2:'#f7f9fc', border:'#cfdbe8', ink:'#14202c', body:'#25313d', hr:'#d7dee7' },
+  burgundy: { name:'버건디', primary:'#7f1d1d', tint:'#fbeeec', tint2:'#fdf7f6', border:'#e3c3c1', ink:'#3b0d0d', body:'#3f2323', hr:'#e2c4c1' },
+  green:    { name:'딥그린', primary:'#1b4332', tint:'#e8f3ed', tint2:'#f5faf7', border:'#b9d6c6', ink:'#10241a', body:'#1f3a2c', hr:'#c3d9cc' },
+  charcoal: { name:'차콜',   primary:'#1f2937', tint:'#f3f4f6', tint2:'#fafafa', border:'#d1d5db', ink:'#111827', body:'#1f2937', hr:'#d1d5db' },
+  brown:    { name:'브라운', primary:'#5c4033', tint:'#f4ece5', tint2:'#fbf7f3', border:'#dcc9bb', ink:'#31211a', body:'#3d2d25', hr:'#ddccc0' }
+};
+var COLOR_ORDER = ['navy','burgundy','green','charcoal','brown'];
 
 /* ══════════ 템플릿 4종 ══════════ */
 var TEMPLATES = {
@@ -779,7 +728,10 @@ var AI_GUIDE = [
 '- 전체 분량은 공백 포함 1,200~2,000자 내외로, 중복 문장 없이 간결하게 씁니다.',
 '',
 '[아우트라인]',
-'(여기에 팀원이 정리한 아우트라인을 붙여넣으세요. 예: 강사명 — 김정현 국어 / 대상 학년 / 수업 방식 — 일요일 오전 본수업 + 평일 개별 관리 / 개강일 / 공개강의 일정 등)'
+'(여기에 팀원이 정리한 아우트라인을 붙여넣으세요. 예: 강사명 — 김정현 국어 / 대상 학년 / 수업 방식 — 일요일 오전 본수업 + 평일 개별 관리 / 개강일 / 공개강의 일정 등)',
+'',
+'[복사·붙여넣기 팁]',
+'완성된 답변은 답변 우측 하단의 복사 버튼으로 복사해 서식 변환기에 붙여넣어 주세요. 제목·표·인용 기호가 그대로 유지됩니다. 마우스로 드래그해 복사해도 서식 변환기가 자동으로 마크다운으로 바꿔 붙여넣습니다.'
 ].join('\n');
 
 /* ══════════ 유틸 ══════════ */
@@ -799,10 +751,10 @@ var RE = {
 };
 
 /* ══════════ 인라인 마크다운 ══════════ */
-function inline(src, T, inv){
+function inline(src, C, inv){
   var s = esc(src);
-  var inkC = (inv && inv.ink) || T.ink || '#14202c';
-  var linkC = (inv && inv.link) || T.primary;
+  var inkC = (inv && inv.ink) || C.ink;
+  var linkC = (inv && inv.link) || C.primary;
   var codes = [];
   s = s.replace(/`([^`]+)`/g, function(m, c){ codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(m, label, url){
@@ -812,9 +764,9 @@ function inline(src, T, inv){
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong style="font-weight:700;color:' + inkC + ';">$1</strong>');
   s = s.replace(/__([^_]+)__/g, '<strong style="font-weight:700;color:' + inkC + ';">$1</strong>');
-  s = s.replace(/==([^=]+)==/g, '<span style="background:' + T.tint + ';color:' + T.primary + ';font-weight:700;padding:0 3px;border-radius:3px;">$1</span>');
+  s = s.replace(/==([^=]+)==/g, '<span style="background:' + C.tint + ';color:' + C.primary + ';font-weight:700;padding:0 3px;">$1</span>');
   s = s.replace(/\u0000(\d+)\u0000/g, function(m, i){
-    return '<code style="font-family:Consolas,Menlo,monospace;background:#eef1f5;color:#273444;padding:1px 5px;border-radius:4px;font-size:0.92em;">' + codes[+i] + '</code>';
+    return '<code style="font-family:Consolas,Menlo,monospace;background:#eef1f5;color:#273444;padding:1px 5px;font-size:0.92em;">' + codes[+i] + '</code>';
   });
   return s;
 }
@@ -850,13 +802,229 @@ function isBlockStart(lines, i){
   return false;
 }
 
-/* ══════════ 블록 렌더러 (포맷별 인라인 CSS) ══════════ */
+/* ══════════ 블록 렌더러 (형태 6종 × 색상 5종 인라인 CSS) ══════════ */
 var INV = {ink:'#ffffff', link:'#ffffff'};
+var BASE_KEEP = 'word-break:keep-all;overflow-wrap:anywhere;';
 
-function renderBlocks(src, T){
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+
+function renderH1(S, txt, C){
+  var P = C.primary, TI = C.tint, BD = C.border, INK = C.ink;
+  var rowBase = 'table-layout:auto;word-break:keep-all;';
+  if(S === 'magazine'){
+    return '<table style="width:100%;border-collapse:collapse;margin:0 0 22px;">' + '<tbody>'
+      + '<tr><td style="border:0;border-top:2px solid ' + P + ';background:#ffffff;padding:16px 12px 4px;text-align:center;font-size:27px;font-weight:800;line-height:1.4;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr>'
+      + '<tr><td style="border:0;border-bottom:1px solid ' + P + ';background:#ffffff;padding:2px 12px 12px;text-align:center;font-size:11px;line-height:1;color:' + P + ';letter-spacing:3px;">─ ◆ ─</td></tr>'
+      + '</tbody></table>';
+  }
+  if(S === 'banner'){
+    return '<table style="width:100%;border-collapse:collapse;margin:0 0 22px;">' + '<tbody>'
+      + '<tr><td style="border:0;background:' + P + ';padding:5px 0;font-size:8px;line-height:8px;color:' + P + ';">&nbsp;</td></tr>'
+      + '<tr><td style="border:1px solid ' + P + ';border-top:0;background:#ffffff;padding:16px 14px;text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr>'
+      + '</tbody></table>';
+  }
+  if(S === 'numbered'){
+    return '<h1 style="margin:0 0 20px;padding:10px 0 12px;border-top:1px solid ' + BD + ';border-bottom:3px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
+  }
+  if(S === 'twotone'){
+    return '<h1 style="margin:0 0 20px;padding:2px 0 10px 14px;border-left:7px solid ' + P + ';border-bottom:2px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
+  }
+  if(S === 'highlight'){
+    return '<h1 style="margin:0 0 20px;padding:10px 12px;background:' + TI + ';border-bottom:3px solid ' + P + ';text-align:left;font-size:25px;font-weight:800;line-height:1.4;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
+  }
+  /* classic */
+  return '<h1 style="margin:0 0 20px;padding:0 0 12px;border-bottom:3px solid ' + P + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h1>';
+}
+
+function renderH2(S, txt, C, num){
+  var P = C.primary, TI = C.tint, INK = C.ink;
+  if(S === 'magazine'){
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td style="border:0;border-top:1px solid ' + P + ';border-bottom:1px solid ' + P + ';background:#ffffff;padding:10px 8px;text-align:center;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr></tbody></table>';
+  }
+  if(S === 'numbered'){
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr>'
+      + '<td style="width:50px;border:0;background:' + P + ';padding:10px 0;text-align:center;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:.02em;color:#ffffff;">' + pad2(num) + '</td>'
+      + '<td style="border:0;background:' + TI + ';padding:10px 14px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td>'
+      + '</tr></tbody></table>';
+  }
+  if(S === 'banner'){
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td style="border:0;background:' + P + ';padding:10px 14px;text-align:left;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:#ffffff;' + BASE_KEEP + '">' + inline(txt, C, INV) + '</td></tr></tbody></table>';
+  }
+  if(S === 'twotone'){
+    var label = /[?？]/.test(txt) ? 'Q' : 'POINT';
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr>'
+      + '<td style="width:58px;border:0;background:' + P + ';padding:9px 0;text-align:center;vertical-align:middle;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.3;color:#ffffff;">' + label + '</td>'
+      + '<td style="border:0;border-bottom:2px solid ' + P + ';background:#ffffff;padding:7px 12px 9px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td>'
+      + '</tr></tbody></table>';
+  }
+  if(S === 'highlight'){
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td style="border:0;border-bottom:4px solid ' + P + ';background:' + TI + ';padding:5px 10px 6px;text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr></tbody></table>';
+  }
+  /* classic */
+  return '<h2 style="margin:30px 0 12px;padding:2px 0 2px 12px;border-left:5px solid ' + P + ';text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h2>';
+}
+
+function renderH3(S, txt, C){
+  var P = C.primary, INK = C.ink;
+  if(S === 'magazine'){
+    return '<h3 style="margin:22px 0 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:.02em;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">—</span> ' + inline(txt, C) + ' <span style="color:' + P + ';">—</span></h3>';
+  }
+  if(S === 'numbered'){
+    return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▸</span> ' + inline(txt, C) + '</h3>';
+  }
+  if(S === 'banner'){
+    return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">■</span> ' + inline(txt, C) + '</h3>';
+  }
+  if(S === 'twotone'){
+    return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▶</span> ' + inline(txt, C) + '</h3>';
+  }
+  if(S === 'highlight'){
+    return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:700;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">✓</span> ' + inline(txt, C) + '</h3>';
+  }
+  /* classic */
+  return '<h3 style="margin:22px 0 10px;text-align:left;font-size:16.5px;font-weight:700;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">▪</span> ' + inline(txt, C) + '</h3>';
+}
+
+function renderTable(S, header, body, C){
+  var P = C.primary, TI = C.tint, TI2 = C.tint2, BD = C.border, INK = C.ink, BODY = C.body, HR = C.hr;
+  var cols = header ? header.length : 0;
+  body.forEach(function(r){ if(r.length > cols) cols = r.length; });
+  cols = Math.max(cols, 1);
+  function padCells(arr){
+    var a = arr.slice();
+    while(a.length < cols) a.push('');
+    return a.slice(0, cols);
+  }
+  var cellBase = 'padding:9px 10px;vertical-align:top;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;';
+  var html = '<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;line-height:1.65;table-layout:auto;word-break:keep-all;">';
+  if(header){
+    html += '<thead><tr>' + padCells(header).map(function(c){
+      var st;
+      if(S === 'magazine'){
+        st = 'border:0;border-top:2px solid ' + P + ';border-bottom:1px solid ' + P + ';background:#ffffff;color:' + INK + ';padding:10px 8px;font-weight:800;text-align:center;vertical-align:middle;line-height:1.5;word-break:keep-all;';
+      } else if(S === 'numbered'){
+        st = 'border:0;border-bottom:2px solid ' + P + ';background:' + TI + ';color:' + INK + ';padding:9px 10px;font-weight:800;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
+      } else if(S === 'twotone'){
+        st = 'border:1px solid ' + P + ';background:' + P + ';color:#ffffff;padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
+      } else if(S === 'highlight'){
+        st = 'border:0;border-top:2px solid ' + INK + ';border-bottom:1px solid ' + BD + ';background:#ffffff;color:' + INK + ';padding:9px 8px;font-weight:800;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
+      } else { /* classic, banner: 진한 헤더 */
+        st = 'border:1px solid ' + BD + ';background:' + P + ';color:#ffffff;padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
+      }
+      return '<th style="' + st + '">' + inline(c, C) + '</th>';
+    }).join('') + '</tr></thead>';
+  }
+  if(body.length){
+    html += '<tbody>';
+    body.forEach(function(r4, ri){
+      html += '<tr>' + padCells(r4).map(function(c2, ci){
+        var first = (ci === 0 && header) ? 'font-weight:700;color:' + INK + ';' : '';
+        var st;
+        if(S === 'magazine'){
+          st = 'border:0;border-bottom:1px solid ' + HR + ';background:#ffffff;' + cellBase + 'color:' + BODY + ';' + first;
+        } else if(S === 'numbered'){
+          st = 'border:0;border-bottom:1px solid ' + BD + ';background:#ffffff;' + cellBase + 'color:' + BODY + ';' + first;
+        } else if(S === 'twotone'){
+          st = 'border:1px solid ' + BD + ';background:' + ((ci === 0 && header) ? TI : '#ffffff') + ';' + cellBase + 'color:' + BODY + ';' + first;
+        } else if(S === 'highlight'){
+          st = 'border:0;border-bottom:1px solid ' + HR + ';background:#ffffff;' + cellBase + 'color:' + BODY + ';' + first;
+        } else { /* classic, banner */
+          st = 'border:1px solid ' + BD + ';background:' + ((ri % 2 === 0) ? '#ffffff' : TI2) + ';' + cellBase + 'color:' + BODY + ';' + first;
+        }
+        return '<td style="' + st + '">' + (inline(c2, C) || '&nbsp;') + '</td>';
+      }).join('') + '</tr>';
+    });
+    html += '</tbody>';
+  }
+  html += '</table>';
+  return html;
+}
+
+function renderQuote(S, qLines, C){
+  var P = C.primary, TI = C.tint, TI2 = C.tint2, BD = C.border, BODY = C.body;
+  var inner = qLines.map(function(l){ return l.trim() ? inline(l.trim(), C) : ''; }).join('<br>');
+  if(S === 'magazine'){
+    return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody>'
+      + '<tr><td style="border:0;border-top:2px solid ' + P + ';background:#ffffff;padding:12px 16px 0;text-align:center;font-size:30px;line-height:1.1;color:' + P + ';">❝</td></tr>'
+      + '<tr><td style="border:0;border-bottom:2px solid ' + P + ';background:#ffffff;padding:4px 24px 16px;text-align:center;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
+      + '</tbody></table>';
+  }
+  if(S === 'numbered'){
+    return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody>'
+      + '<tr><td style="border:0;background:' + P + ';padding:5px 13px;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.14em;line-height:1.4;color:#ffffff;">CHECK POINT</td></tr>'
+      + '<tr><td style="border:1px solid ' + BD + ';border-top:0;background:' + TI2 + ';padding:13px 15px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
+      + '</tbody></table>';
+  }
+  if(S === 'banner'){
+    var innerB = qLines.map(function(l){ return l.trim() ? inline(l.trim(), C, INV) : ''; }).join('<br>');
+    return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr><td style="border:0;background:' + P + ';padding:15px 17px;text-align:left;font-size:16px;line-height:1.78;color:#ffffff;' + BASE_KEEP + '">' + innerB + '</td></tr></tbody></table>';
+  }
+  if(S === 'twotone'){
+    return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr>'
+      + '<td style="width:58px;border:0;background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.5;color:#ffffff;">TIP</td>'
+      + '<td style="border:0;border-bottom:2px solid ' + P + ';background:' + TI + ';padding:12px 14px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td>'
+      + '</tr></tbody></table>';
+  }
+  if(S === 'highlight'){
+    return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody>'
+      + '<tr><td style="border-top:1px dashed ' + P + ';border-left:1px dashed ' + P + ';border-right:1px dashed ' + P + ';border-bottom:0;background:' + TI2 + ';padding:8px 14px;text-align:left;font-size:12.5px;font-weight:800;line-height:1.5;color:' + P + ';letter-spacing:.02em;">📌 핵심 메모</td></tr>'
+      + '<tr><td style="border-top:1px dashed ' + P + ';border-left:1px dashed ' + P + ';border-right:1px dashed ' + P + ';border-bottom:1px dashed ' + P + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr>'
+      + '</tbody></table>';
+  }
+  /* classic */
+  return '<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr><td style="border:0;border-left:4px solid ' + P + ';background:' + TI + ';padding:14px 16px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';' + BASE_KEEP + '">' + inner + '</td></tr></tbody></table>';
+}
+
+function renderQA(S, qText, aLines, hasA, C, qn){
+  var P = C.primary, TI = C.tint, TI2 = C.tint2, BD = C.border, INK = C.ink, BODY = C.body, HR = C.hr;
+  var a = aLines.map(function(l){ return l ? inline(l, C) : ''; }).join('<br>');
+  var tOpen = '<table style="width:100%;border-collapse:collapse;margin:16px 0;"><tbody>';
+  var tClose = '</tbody></table>';
+
+  if(S === 'magazine'){
+    var qm = '<td style="border:0;border-top:2px solid ' + P + ';border-bottom:1px solid ' + HR + ';background:#ffffff;padding:12px 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
+    var am = '<td style="border:0;border-bottom:1px solid ' + HR + ';background:#ffffff;padding:12px 10px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:#6b7682;">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+    return tOpen + '<tr>' + qm + '</tr>' + (hasA ? '<tr>' + am + '</tr>' : '') + tClose;
+  }
+  if(S === 'numbered'){
+    var qnTd = '<td style="border:0;border-top:2px solid ' + P + ';background:' + TI + ';padding:12px 14px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q' + qn + '.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
+    var an = '<td style="border:0;border-bottom:1px solid ' + BD + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+    return tOpen + '<tr>' + qnTd + '</tr>' + (hasA ? '<tr>' + an + '</tr>' : '') + tClose;
+  }
+  if(S === 'banner'){
+    var qb = '<td style="background:' + P + ';padding:12px 16px;border:1px solid ' + P + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:#ffffff;' + BASE_KEEP + '"><strong style="font-weight:800;color:#ffffff;">Q.</strong>&nbsp;&nbsp;' + inline(qText, C, INV) + '</td>';
+    var ab = '<td style="background:#ffffff;padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+    return tOpen + '<tr>' + qb + '</tr>' + (hasA ? '<tr>' + ab + '</tr>' : '') + tClose;
+  }
+  if(S === 'twotone'){
+    var labQ = '<td style="width:44px;border:1px solid ' + P + ';background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:16px;font-weight:800;line-height:1.5;color:#ffffff;">Q</td>';
+    var conQ = '<td style="border:1px solid ' + BD + ';background:#ffffff;padding:12px 14px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '">' + inline(qText, C) + '</td>';
+    var labA = '<td style="width:44px;border:1px solid ' + P + ';background:' + P + ';padding:12px 0;text-align:center;vertical-align:top;font-size:16px;font-weight:800;line-height:1.5;color:#ffffff;">A</td>';
+    var conA = '<td style="border:1px solid ' + BD + ';background:' + TI2 + ';padding:12px 14px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '">' + a + '</td>';
+    return tOpen + '<tr>' + labQ + conQ + '</tr>' + (hasA ? '<tr>' + labA + conA + '</tr>' : '') + tClose;
+  }
+  if(S === 'highlight'){
+    var qh = '<td style="border:0;border-bottom:1px dashed ' + P + ';background:#ffffff;padding:10px 2px;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
+    var ah = '<td style="border:0;border-bottom:1px solid ' + HR + ';background:#ffffff;padding:10px 2px 12px;text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+    return tOpen + '<tr>' + qh + '</tr>' + (hasA ? '<tr>' + ah + '</tr>' : '') + tClose;
+  }
+  /* classic */
+  var qc = '<td style="background:' + TI + ';padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + INK + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:' + P + ';">Q.</strong>&nbsp;&nbsp;' + inline(qText, C) + '</td>';
+  var ac = '<td style="background:#ffffff;padding:12px 16px;border:1px solid ' + BD + ';text-align:left;font-size:16px;line-height:1.8;color:' + BODY + ';' + BASE_KEEP + '"><strong style="font-weight:800;color:#4b5563;">A.</strong>&nbsp;&nbsp;' + a + '</td>';
+  return tOpen + '<tr>' + qc + '</tr>' + (hasA ? '<tr>' + ac + '</tr>' : '') + tClose;
+}
+
+function renderBlocks(src, shapeKey, colorKey){
+  if(shapeKey && typeof shapeKey === 'object'){
+    colorKey = shapeKey.color || colorKey;
+    shapeKey = shapeKey.shape;
+  }
+  var S = SHAPES[shapeKey] ? shapeKey : 'classic';
+  var C = COLORS[colorKey] || COLORS.navy;
+  var BODY = C.body;
   var lines = String(src || '').replace(/\r\n?/g, '\n').split('\n');
   var out = [];
-  var i = 0, n = lines.length;
+  var i = 0, n = lines.length, h2Num = 0, qNum = 0;
 
   while(i < n){
     var line = lines[i];
@@ -864,7 +1032,7 @@ function renderBlocks(src, T){
 
     /* 구분선 */
     if(RE.hr.test(line)){
-      out.push('<hr style="border:0;border-top:1px solid ' + T.hr + ';height:1px;margin:30px 0;">');
+      out.push('<hr style="border:0;border-top:1px solid ' + C.hr + ';height:1px;margin:30px 0;">');
       i++; continue;
     }
 
@@ -873,25 +1041,12 @@ function renderBlocks(src, T){
     if(hm){
       var lvl = hm[1].length, txt = hm[2];
       if(lvl === 1){
-        out.push('<h1 style="margin:0 0 20px;padding:0 0 12px;border-bottom:' + T.h1.bottom + ';text-align:left;font-size:26px;font-weight:800;line-height:1.36;letter-spacing:-0.02em;color:' + T.ink + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(txt, T) + '</h1>');
+        out.push(renderH1(S, txt, C));
       } else if(lvl === 2){
-        var h2 = T.h2;
-        if(h2.type === 'banner'){
-          out.push('<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td style="border:0;background:' + T.primary + ';padding:10px 14px;text-align:left;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:#ffffff;word-break:keep-all;overflow-wrap:anywhere;">' + inline(txt, T, INV) + '</td></tr></tbody></table>');
-        } else if(h2.type === 'card'){
-          out.push('<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td style="border:1px solid ' + T.border + ';border-left:5px solid ' + T.primary + ';background:' + T.tint + ';padding:9px 13px;text-align:left;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + T.ink + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(txt, T) + '</td></tr></tbody></table>');
-        } else if(h2.type === 'underline'){
-          out.push('<h2 style="margin:30px 0 14px;padding:0 0 8px;border-bottom:2px solid ' + T.primary + ';text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + T.ink + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(txt, T) + '</h2>');
-        } else if(h2.type === 'underlineBar'){
-          out.push('<h2 style="margin:28px 0 12px;padding:1px 0 6px 11px;border-left:' + (h2.width || '4px') + ' solid ' + T.primary + ';border-bottom:' + (h2.bottom || ('1px solid ' + T.border)) + ';text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + T.ink + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(txt, T) + '</h2>');
-        } else {
-          var h2c = 'margin:30px 0 12px;border-left:' + (h2.width || '5px') + ' solid ' + T.primary + ';' + (h2.bottom ? 'padding:2px 0 5px 11px;border-bottom:' + h2.bottom + ';' : 'padding:2px 0 2px 12px;') + 'text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + T.ink + ';word-break:keep-all;overflow-wrap:anywhere;';
-          out.push('<h2 style="' + h2c + '">' + inline(txt, T) + '</h2>');
-        }
+        h2Num++;
+        out.push(renderH2(S, txt, C, h2Num));
       } else {
-        var markSpan = T.mark ? '<span style="color:' + T.primary + ';">' + T.mark + '</span> ' : '';
-        var h3c = T.mark ? T.primary : T.ink;
-        out.push('<h3 style="margin:22px 0 10px;text-align:left;font-size:16.5px;font-weight:700;line-height:1.5;color:' + h3c + ';word-break:keep-all;overflow-wrap:anywhere;">' + markSpan + inline(txt, T) + '</h3>');
+        out.push(renderH3(S, txt, C));
       }
       i++; continue;
     }
@@ -913,52 +1068,7 @@ function renderBlocks(src, T){
         header = splitRow(rows[0]);
       }
       body = body.map(function(r2){ return splitRow(r2); });
-      var cols = header ? header.length : 0;
-      body.forEach(function(r3){ if(r3.length > cols) cols = r3.length; });
-      cols = Math.max(cols, 1);
-      var padCells = function(arr){
-        var a = arr.slice();
-        while(a.length < cols) a.push('');
-        return a.slice(0, cols);
-      };
-      var tb = T.table;
-      var table = '<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;line-height:1.65;table-layout:auto;word-break:keep-all;">';
-      if(header){
-        table += '<thead><tr>' + padCells(header).map(function(c){
-          var thStyle;
-          if(tb.type === 'line'){
-            thStyle = 'border:0;border-top:1px solid ' + T.primary + ';border-bottom:2px solid ' + T.primary + ';background:#ffffff;color:' + T.primary + ';padding:9px 10px;font-weight:800;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
-          } else if(tb.type === 'grid'){
-            thStyle = 'border:1px solid ' + (T.grid || T.border) + ';border-bottom:2px solid ' + T.primary + ';background:' + T.tint + ';color:' + T.ink + ';padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
-          } else if(tb.type === 'tint' || tb.type === 'grey'){
-            thStyle = 'border:1px solid ' + T.border + ';' + (tb.type === 'tint' ? 'border-bottom:2px solid ' + T.primary + ';' : '') + 'background:' + T.tint + ';color:' + T.ink + ';padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
-          } else { /* dark */
-            thStyle = 'border:1px solid ' + T.border + ';background:' + T.primary + ';color:#ffffff;padding:9px 10px;font-weight:700;text-align:left;vertical-align:middle;line-height:1.5;word-break:keep-all;';
-          }
-          return '<th style="' + thStyle + '">' + inline(c, T) + '</th>';
-        }).join('') + '</tr></thead>';
-      }
-      if(body.length){
-        table += '<tbody>';
-        body.forEach(function(r4, ri){
-          table += '<tr>' + padCells(r4).map(function(c2, ci){
-            var first = (ci === 0 && header) ? 'font-weight:700;color:' + T.ink + ';' : '';
-            var base = 'padding:9px 10px;vertical-align:top;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;color:' + T.body + ';' + first;
-            var tdStyle;
-            if(tb.type === 'line'){
-              tdStyle = 'border:0;border-bottom:1px solid ' + T.border + ';background:#ffffff;' + base;
-            } else if(tb.type === 'grid'){
-              tdStyle = 'border:1px solid ' + (T.grid || T.border) + ';background:' + ((ri % 2 === 0) ? '#ffffff' : T.tint2) + ';' + base;
-            } else {
-              tdStyle = 'border:1px solid ' + T.border + ';background:' + ((ri % 2 === 0) ? '#ffffff' : T.tint2) + ';' + base;
-            }
-            return '<td style="' + tdStyle + '">' + (inline(c2, T) || '&nbsp;') + '</td>';
-          }).join('') + '</tr>';
-        });
-        table += '</tbody>';
-      }
-      table += '</table>';
-      out.push(table);
+      out.push(renderTable(S, header, body, C));
       continue;
     }
 
@@ -970,20 +1080,7 @@ function renderBlocks(src, T){
         i++;
       }
       while(qLines.length && !qLines[qLines.length - 1].trim()) qLines.pop();
-      var qcfg = T.quote;
-      var qInv = (qcfg.type === 'fill') ? INV : null;
-      var inner = qLines.map(function(l){ return l.trim() ? inline(l.trim(), T, qInv) : ''; }).join('<br>');
-      var qTd;
-      if(qcfg.type === 'fill'){
-        qTd = 'border:0;background:' + T.primary + ';padding:15px 17px;text-align:left;font-size:16px;line-height:1.78;color:#ffffff;word-break:keep-all;overflow-wrap:anywhere;';
-      } else if(qcfg.type === 'topBottom'){
-        qTd = 'border:0;border-top:2px solid ' + T.primary + ';border-bottom:2px solid ' + T.primary + ';background:' + T.tint2 + ';padding:14px 16px;text-align:left;font-size:16px;line-height:1.78;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;';
-      } else if(qcfg.type === 'box'){
-        qTd = 'border:2px solid ' + T.primary + ';background:' + T.tint + ';padding:14px 16px;text-align:left;font-size:16px;line-height:1.78;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;';
-      } else {
-        qTd = 'border:0;border-left:' + (qcfg.width || '4px') + ' solid ' + T.primary + ';background:' + (qcfg.bg || T.tint) + ';padding:14px 16px;text-align:left;font-size:16px;line-height:1.78;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;';
-      }
-      out.push('<table style="width:100%;border-collapse:collapse;margin:18px 0;"><tbody><tr><td style="' + qTd + '">' + inner + '</td></tr></tbody></table>');
+      out.push(renderQuote(S, qLines, C));
       continue;
     }
 
@@ -1002,38 +1099,8 @@ function renderBlocks(src, T){
           i++;
         }
       }
-      var qac = T.qa;
-      var qInv = (qac.type === 'dark') ? INV : null;
-      var qTdStyle, aTdStyle, qBadge, aBadge;
-      if(qac.type === 'dark'){
-        qTdStyle = 'background:' + T.primary + ';padding:12px 16px;border:1px solid ' + T.primary + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:#ffffff;word-break:keep-all;overflow-wrap:anywhere;';
-        aTdStyle = 'background:#ffffff;padding:12px 16px;border:1px solid ' + T.border + ';text-align:left;font-size:16px;line-height:1.8;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;';
-        qBadge = '<strong style="font-weight:800;color:#ffffff;">Q.</strong>';
-        aBadge = '<strong style="font-weight:800;color:' + T.primary + ';">A.</strong>';
-      } else if(qac.type === 'box'){
-        qTdStyle = 'background:' + T.tint + ';padding:12px 16px;border:2px solid ' + T.primary + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + T.ink + ';word-break:keep-all;overflow-wrap:anywhere;';
-        aTdStyle = 'background:#ffffff;padding:12px 16px;border:1px solid ' + T.primary + ';text-align:left;font-size:16px;line-height:1.8;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;';
-        qBadge = '<strong style="font-weight:800;color:' + T.primary + ';">Q.</strong>';
-        aBadge = '<strong style="font-weight:800;color:' + T.primary + ';">A.</strong>';
-      } else if(qac.type === 'lineLeft'){
-        qTdStyle = 'background:#ffffff;padding:12px 16px;border:1px solid ' + T.border + ';border-left:4px solid ' + T.primary + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + T.ink + ';word-break:keep-all;overflow-wrap:anywhere;';
-        aTdStyle = 'background:#ffffff;padding:12px 16px;border:1px solid ' + T.border + ';text-align:left;font-size:16px;line-height:1.8;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;';
-        qBadge = '<strong style="font-weight:800;color:' + T.primary + ';">Q.</strong>';
-        aBadge = '<strong style="font-weight:800;color:#4b5563;">A.</strong>';
-      } else {
-        qTdStyle = 'background:' + T.tint + ';padding:12px 16px;border:1px solid ' + T.border + ';text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:' + T.ink + ';word-break:keep-all;overflow-wrap:anywhere;';
-        aTdStyle = 'background:#ffffff;padding:12px 16px;border:1px solid ' + T.border + ';text-align:left;font-size:16px;line-height:1.8;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;';
-        qBadge = '<strong style="font-weight:800;color:' + T.primary + ';">Q.</strong>';
-        aBadge = '<strong style="font-weight:800;color:#4b5563;">A.</strong>';
-      }
-      var card = '<table style="width:100%;border-collapse:collapse;margin:16px 0;">';
-      card += '<tbody><tr><td style="' + qTdStyle + '">' + qBadge + '&nbsp;&nbsp;' + inline(qText, T, qInv) + '</td></tr>';
-      if(hasA){
-        var ansHtml = aLines.map(function(l2){ return l2 ? inline(l2, T) : ''; }).join('<br>');
-        card += '<tr><td style="' + aTdStyle + '">' + aBadge + '&nbsp;&nbsp;' + ansHtml + '</td></tr>';
-      }
-      card += '</tbody></table>';
-      out.push(card);
+      qNum++;
+      out.push(renderQA(S, qText, aLines, hasA, C, qNum));
       continue;
     }
 
@@ -1051,7 +1118,7 @@ function renderBlocks(src, T){
       var tag = isUl ? 'ul' : 'ol';
       var lst = isUl ? 'list-style-type:disc;' : 'list-style-type:decimal;';
       out.push('<' + tag + ' style="margin:12px 0 18px;padding-left:22px;' + lst + '">' + items.map(function(t){
-        return '<li style="margin:0 0 8px;text-align:left;font-size:16px;line-height:1.78;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(t, T) + '</li>';
+        return '<li style="margin:0 0 8px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(t, C) + '</li>';
       }).join('') + '</' + tag + '>');
       continue;
     }
@@ -1063,13 +1130,14 @@ function renderBlocks(src, T){
       i++;
     }
     if(pLines.length){
-      out.push('<p style="margin:0 0 14px;text-align:left;font-size:16px;line-height:1.82;letter-spacing:-0.01em;color:' + T.body + ';word-break:keep-all;overflow-wrap:anywhere;">' + pLines.map(function(l3){ return inline(l3, T); }).join('<br>') + '</p>');
+      out.push('<p style="margin:0 0 14px;text-align:left;font-size:16px;line-height:1.82;letter-spacing:-0.01em;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + pLines.map(function(l3){ return inline(l3, C); }).join('<br>') + '</p>');
     } else {
       i++;
     }
   }
   return out.join('');
 }
+
 
 /* ══════════ 분석 (SEO 자가진단) ══════════ */
 function stripInline(s){
@@ -1264,17 +1332,310 @@ function makeAlt(raw){
   return {text: phrase, state:'ok'};
 }
 
+/* ══════════ 리치 HTML 붙여넣기 → 마크다운 자동 변환 ══════════
+   ChatGPT·클로드·웹에서 마우스로 드래그해 복사하면 <textarea>는 text/plain만 받아
+   #, ##, | 표 |, > 같은 마크다운 기호가 모두 사라진다(표 셀도 한 줄씩 풀림).
+   paste 이벤트에서 clipboardData의 text/html을 먼저 확인해, 이미 마크다운이 아닌
+   리치 HTML이면 DOMParser로 안전하게 파싱해 마크다운으로 바꿔 커서 위치에 넣는다. */
+var PASTE_MD_TOAST = 'ChatGPT·웹 서식을 마크다운으로 자동 변환해 붙여넣었습니다.';
+
+function hasMarkdownSigns(text){
+  var t = String(text || '');
+  if(!t) return false;
+  return /(^|\n)\s{0,3}#{1,6}\s+\S/.test(t)          /* # 제목, ## 소제목 */
+      || /(^|\n)\s*\|[^\n]*\|/.test(t)                /* | 표 | */
+      || /(^|\n)\s*>\s?\S/.test(t)                    /* > 인용/핵심박스 */
+      || /(^|\n)\s*(-{3,}|\*{3,})\s*(\n|$)/.test(t);  /* --- 구분선 */
+}
+
+function hasRichHtml(html){
+  return /<(h[1-6]|table|blockquote|ul|ol|strong|b|hr|pre|p)\b/i.test(String(html || ''));
+}
+
+function mdNormBlock(s){
+  return String(s || '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map(function(l){ return l.replace(/[ \t]+/g, ' ').replace(/^ +| +$/g, ''); })
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function mdInline(node, opts){
+  opts = opts || {};
+  var inHeading = !!opts.inHeading;
+  var skipLists = !!opts.skipLists;
+  var out = '';
+  var kids = node.childNodes;
+  for(var i = 0; i < kids.length; i++){
+    var ch = kids[i];
+    if(ch.nodeType === 3){ out += ch.nodeValue; continue; }
+    if(ch.nodeType !== 1) continue;
+    var tag = ch.tagName.toLowerCase();
+    if(tag === 'script' || tag === 'style' || tag === 'noscript' || tag === 'template' || tag === 'svg' || tag === 'canvas' || tag === 'button' || tag === 'iframe') continue;
+    if(ch.getAttribute && ch.getAttribute('aria-hidden') === 'true') continue;
+    if(skipLists && (tag === 'ul' || tag === 'ol')) continue;
+    if(tag === 'br'){ out += '\n'; continue; }
+    if(tag === 'img'){ continue; }
+    if(tag === 'strong' || tag === 'b'){
+      var innerB = mdInline(ch, {inHeading: inHeading});
+      if(inHeading || !innerB.trim()){ out += innerB; continue; }
+      var lead = innerB.match(/^\s*/)[0], trail = innerB.match(/\s*$/)[0];
+      out += lead + '**' + innerB.trim() + '**' + trail;
+      continue;
+    }
+    if(tag === 'code'){
+      var ct = String(ch.textContent || '').replace(/\s+/g, ' ').trim().replace(/`/g, '');
+      out += ct ? '`' + ct + '`' : '';
+      continue;
+    }
+    if(tag === 'a'){
+      var label = mdInline(ch, {inHeading: inHeading}).trim();
+      var href = ch.getAttribute('href') || '';
+      if(/^https?:\/\//i.test(href) && label){
+        out += '[' + label.replace(/\]/g, '') + '](' + href.replace(/[)\s]/g, '%20') + ')';
+      } else {
+        out += label;
+      }
+      continue;
+    }
+    if(tag === 'p' || tag === 'div' || tag === 'section' || tag === 'li' ||
+       tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'h5' || tag === 'h6'){
+      var innerBlock = mdInline(ch, opts);
+      out += (out && innerBlock && !/\s$/.test(out) && !/^\s/.test(innerBlock) ? ' ' : '') + innerBlock;
+      continue;
+    }
+    out += mdInline(ch, opts);
+  }
+  return out;
+}
+
+function mdCellText(cell){
+  return mdInline(cell, {})
+    .replace(/\u00a0/g, ' ')
+    .replace(/\|/g, '｜')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function mdTableFromEl(tbl){
+  var trs = [];
+  var allTr = tbl.querySelectorAll('tr');
+  for(var i = 0; i < allTr.length; i++){
+    var tr = allTr[i];
+    if(tr.closest && tr.closest('table') !== tbl) continue;  /* 중첩 표의 행은 제외 */
+    var cells = [];
+    var kids = tr.children;
+    for(var j = 0; j < kids.length; j++){
+      var c = kids[j];
+      var tg = c.tagName.toLowerCase();
+      if(tg === 'th' || tg === 'td') cells.push(mdCellText(c));
+    }
+    if(cells.length) trs.push(cells);
+  }
+  if(!trs.length) return '';
+  var cols = 0;
+  trs.forEach(function(r){ if(r.length > cols) cols = r.length; });
+  if(cols < 1) return '';
+  function padRow(r){
+    var a = r.slice();
+    while(a.length < cols) a.push('');
+    return a.slice(0, cols);
+  }
+  var lines = [];
+  lines.push('| ' + padRow(trs[0]).join(' | ') + ' |');
+  var sep = [];
+  for(var k = 0; k < cols; k++) sep.push('---');
+  lines.push('| ' + sep.join(' | ') + ' |');
+  for(var r2 = 1; r2 < trs.length; r2++){
+    lines.push('| ' + padRow(trs[r2]).join(' | ') + ' |');
+  }
+  return lines.join('\n');
+}
+
+function mdListItems(listEl, items, ordered){
+  var idx = 0;
+  var kids = listEl.children;
+  for(var i = 0; i < kids.length; i++){
+    var li = kids[i];
+    if(li.tagName.toLowerCase() !== 'li') continue;
+    idx++;
+    var txt = mdNormBlock(mdInline(li, {skipLists: true})).replace(/\n+/g, ' ');
+    if(txt) items.push((ordered ? (idx + '. ') : '- ') + txt);
+    for(var j = 0; j < li.children.length; j++){
+      var sub = li.children[j];
+      var st = sub.tagName.toLowerCase();
+      if(st === 'ul' || st === 'ol') mdListItems(sub, items, st === 'ol');
+    }
+  }
+}
+
+var MD_BLOCK_TAGS = {h1:1, h2:1, h3:1, h4:1, h5:1, h6:1, table:1, blockquote:1, ul:1, ol:1, hr:1, pre:1, p:1, div:1,
+  section:1, article:1, main:1, header:1, footer:1, figure:1, figcaption:1, details:1, summary:1, center:1};
+
+function mdHasBlockChild(el){
+  var kids = el.children;
+  for(var i = 0; i < kids.length; i++){
+    if(MD_BLOCK_TAGS[kids[i].tagName.toLowerCase()]) return true;
+  }
+  return false;
+}
+
+function mdBlocksFromNode(node, blocks){
+  var kids = node.childNodes;
+  for(var i = 0; i < kids.length; i++){
+    var ch = kids[i];
+    if(ch.nodeType === 3){
+      var t = String(ch.nodeValue || '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim();
+      if(t) blocks.push(t);
+      continue;
+    }
+    if(ch.nodeType !== 1) continue;
+    var tag = ch.tagName.toLowerCase();
+    if(tag === 'script' || tag === 'style' || tag === 'noscript' || tag === 'template' || tag === 'svg' || tag === 'canvas' || tag === 'button' || tag === 'iframe') continue;
+    if(ch.getAttribute && ch.getAttribute('aria-hidden') === 'true') continue;
+    if(/^h[1-6]$/.test(tag)){
+      var lvl = tag === 'h1' ? 1 : tag === 'h2' ? 2 : 3;
+      var ht = mdNormBlock(mdInline(ch, {inHeading: true})).replace(/\n+/g, ' ');
+      if(ht) blocks.push(new Array(lvl + 1).join('#') + ' ' + ht);
+      continue;
+    }
+    if(tag === 'table'){
+      var tm = mdTableFromEl(ch);
+      if(tm) blocks.push(tm);
+      continue;
+    }
+    if(tag === 'blockquote'){
+      var qb = [];
+      if(mdHasBlockChild(ch)){
+        mdBlocksFromNode(ch, qb);
+      } else {
+        var qt0 = mdNormBlock(mdInline(ch, {}));
+        if(qt0) qb.push(qt0);
+      }
+      var qtext = qb.join('\n\n');
+      if(qtext.trim()){
+        blocks.push(qtext.split('\n').map(function(l){ return l.trim() ? '> ' + l : '>'; }).join('\n'));
+      }
+      continue;
+    }
+    if(tag === 'ul' || tag === 'ol'){
+      var items = [];
+      mdListItems(ch, items, tag === 'ol');
+      if(items.length) blocks.push(items.join('\n'));
+      continue;
+    }
+    if(tag === 'hr'){ blocks.push('---'); continue; }
+    if(tag === 'pre'){
+      var pt = String(ch.textContent || '').replace(/\u00a0/g, ' ').replace(/\r\n?/g, '\n').replace(/^\n+|\n+$/g, '');
+      if(pt.trim()) blocks.push(pt);
+      continue;
+    }
+    if(tag === 'p'){
+      var ptxt = mdNormBlock(mdInline(ch, {}));
+      if(ptxt) blocks.push(ptxt);
+      continue;
+    }
+    if(MD_BLOCK_TAGS[tag]){
+      if(mdHasBlockChild(ch)) mdBlocksFromNode(ch, blocks);
+      else {
+        var dt = mdNormBlock(mdInline(ch, {}));
+        if(dt) blocks.push(dt);
+      }
+      continue;
+    }
+    var it = mdNormBlock(mdInline(ch, {}));
+    if(it) blocks.push(it);
+  }
+}
+
+function htmlToMarkdown(html){
+  var src = String(html || '');
+  if(!src.trim()) return '';
+  var doc;
+  try{ doc = new DOMParser().parseFromString(src, 'text/html'); }catch(e){ return ''; }
+  var body = doc && doc.body;
+  if(!body) return '';
+  var blocks = [];
+  mdBlocksFromNode(body, blocks);
+  var cleaned = blocks.map(mdNormBlock).filter(function(b){ return b && b.trim(); });
+  return cleaned.join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function insertMarkdownAtCursor(md){
+  var val = editor.value;
+  var start = (typeof editor.selectionStart === 'number') ? editor.selectionStart : val.length;
+  var end = (typeof editor.selectionEnd === 'number') ? editor.selectionEnd : start;
+  var before = val.slice(0, start), after = val.slice(end);
+  var lead = '', tail = '';
+  if(before && !/\n\s*$/.test(before)) lead = '\n\n';
+  if(after && !/^\s*\n/.test(after)) tail = '\n\n';
+  var insert = lead + md.trim() + tail;
+  editor.value = before + insert + after;
+  var pos = (before + insert).length;
+  try{ editor.setSelectionRange(pos, pos); }catch(e){}
+  clearTplActive();
+  render();
+  saveState();
+  return pos;
+}
+
+function handleEditorPaste(e){
+  var cd = e.clipboardData || window.clipboardData;
+  if(!cd) return;
+  var plain = '', html = '';
+  try{ plain = cd.getData('text/plain') || ''; }catch(e1){}
+  try{ html = cd.getData('text/html') || ''; }catch(e2){}
+  if(!html) return;                          /* 순수 텍스트 → 기본 붙여넣기 */
+  if(hasMarkdownSigns(plain)) return;        /* 이미 마크다운(복사 버튼) → 그대로 */
+  if(!hasRichHtml(html)) return;             /* 리치 태그 없음 → 그대로 */
+  var md = htmlToMarkdown(html);
+  if(!md || !md.trim()) return;
+  e.preventDefault();
+  insertMarkdownAtCursor(md);
+  showToast(PASTE_MD_TOAST);
+  if(window.matchMedia('(min-width: 900px)').matches){
+    try{ editor.focus({preventScroll:true}); }catch(e3){}
+  }
+}
+
 /* ══════════ DOM / 상태 ══════════ */
 var editor = document.getElementById('editor');
 var preview = document.getElementById('preview');
 var toastEl = document.getElementById('toast');
-var currentFormatKey = 'navy';
+var currentFormatKey = 'classic';
+var currentColorKey = 'navy';
 var activeTpl = null;
 var altResult = {text:'', state:'empty'};
 var toastTimer = null;
 var LS_KEY = 'naver-blog-formatter:v1';
+/* 예전 8색 포맷 키 → 새 (형태, 색상) 매핑 (저장값 호환 이전) */
+var LEGACY_FORMAT_MAP = {
+  navy:['classic','navy'], slate:['classic','charcoal'], forest:['classic','green'],
+  burgundy:['banner','burgundy'], indigo:['twotone','navy'], brown:['classic','brown'],
+  teal:['numbered','green'], black:['highlight','charcoal']
+};
 
-function currentFormat(){ return FORMATS[currentFormatKey] || FORMATS.navy; }
+function currentShape(){ return SHAPES[currentFormatKey] ? currentFormatKey : 'classic'; }
+function currentColor(){ return COLORS[currentColorKey] || COLORS.navy; }
+function applyThemeUI(){
+  var C = currentColor();
+  var rootStyle = document.documentElement.style;
+  rootStyle.setProperty('--accent', C.primary);
+  rootStyle.setProperty('--tint', C.tint);
+  rootStyle.setProperty('--tint2', C.tint2);
+  rootStyle.setProperty('--border-soft', C.border);
+}
+function syncFormatButtons(){
+  var btns = document.querySelectorAll('.fmt-btn');
+  for(var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].dataset.format === currentFormatKey));
+}
+function syncColorButtons(){
+  var btns = document.querySelectorAll('.color-btn');
+  for(var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].dataset.color === currentColorKey));
+}
 
 function showToast(msg, isError){
   toastEl.textContent = msg;
@@ -1325,10 +1686,9 @@ function updateDiagnostics(src){
 }
 
 function render(){
-  var T = currentFormat();
   var src = editor.value;
   document.getElementById('srcCount').textContent = (src.trim() ? src.length.toLocaleString('ko-KR') : '0') + '자';
-  var blocks = renderBlocks(src, T);
+  var blocks = renderBlocks(src, currentShape(), currentColorKey);
   if(blocks.trim()){
     preview.innerHTML = blocks;
   } else {
@@ -1337,29 +1697,31 @@ function render(){
   updateDiagnostics(src);
 }
 
+/* 디자인 형태 전환 — 구조(레이아웃)만 바꾸고 색상은 유지한다 */
 function applyFormat(key){
-  if(!FORMATS[key]) key = 'navy';
+  if(!SHAPES[key]) key = 'classic';
   currentFormatKey = key;
-  var T = currentFormat();
-  var rootStyle = document.documentElement.style;
-  rootStyle.setProperty('--accent', T.primary);
-  rootStyle.setProperty('--tint', T.tint);
-  rootStyle.setProperty('--tint2', T.tint2);
-  rootStyle.setProperty('--border-soft', T.border);
-  var btns = document.querySelectorAll('.fmt-btn');
-  for(var i = 0; i < btns.length; i++){
-    btns[i].setAttribute('aria-pressed', String(btns[i].dataset.format === key));
-  }
+  syncFormatButtons();
+  render();
+  saveState();
+}
+
+/* 대표 색상 전환 — 형태는 그대로 두고 색상만 바꾼다 */
+function applyColor(key){
+  if(!COLORS[key]) key = 'navy';
+  currentColorKey = key;
+  syncColorButtons();
+  applyThemeUI();
   render();
   saveState();
 }
 
 /* ══════════ 복사 ══════════ */
 function buildCopyHtml(){
-  var T = currentFormat();
-  var blocks = renderBlocks(editor.value, T);
+  var C = currentColor();
+  var blocks = renderBlocks(editor.value, currentShape(), currentColorKey);
   if(!blocks.trim()) return '';
-  return '<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif;font-size:16px;line-height:1.8;color:#25313d;text-align:left;word-break:keep-all;overflow-wrap:anywhere;">' + blocks + '</div>';
+  return '<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif;font-size:16px;line-height:1.8;color:' + C.body + ';text-align:left;word-break:keep-all;overflow-wrap:anywhere;">' + blocks + '</div>';
 }
 function buildPlainText(){
   var t = preview && preview.innerText ? preview.innerText.replace(/\n{3,}/g, '\n\n').trim() : '';
@@ -1505,7 +1867,7 @@ function updateAlt(){
 /* ══════════ 저장 / 초기화 ══════════ */
 function saveState(){
   try{
-    localStorage.setItem(LS_KEY, JSON.stringify({text: editor.value, format: currentFormatKey, tpl: activeTpl}));
+    localStorage.setItem(LS_KEY, JSON.stringify({text: editor.value, format: currentFormatKey, color: currentColorKey, tpl: activeTpl}));
   }catch(e){}
 }
 function clearTplActive(){
@@ -1537,12 +1899,20 @@ editor.addEventListener('input', function(){
   render();
   saveState();
 });
+editor.addEventListener('paste', handleEditorPaste);
 
 var fmtBtns = document.querySelectorAll('.fmt-btn');
 for(var t = 0; t < fmtBtns.length; t++){
   (function(btn){
     btn.addEventListener('click', function(){ applyFormat(btn.dataset.format); });
   })(fmtBtns[t]);
+}
+
+var colorBtns = document.querySelectorAll('.color-btn');
+for(var c = 0; c < colorBtns.length; c++){
+  (function(btn){
+    btn.addEventListener('click', function(){ applyColor(btn.dataset.color); });
+  })(colorBtns[c]);
 }
 
 var tplBtns = document.querySelectorAll('.tpl-btn');
@@ -1610,7 +1980,17 @@ if(window.ResizeObserver){
   if(saved && typeof saved.text === 'string' && saved.text.length){
     editor.value = saved.text;
     var fk = saved.format || saved.theme;
-    currentFormatKey = FORMATS[fk] ? fk : 'navy';
+    var savedColor = COLORS[saved.color] ? saved.color : null;
+    if(SHAPES[fk]){
+      currentFormatKey = fk;
+      currentColorKey = savedColor || 'navy';
+    } else if(LEGACY_FORMAT_MAP[fk]){
+      currentFormatKey = LEGACY_FORMAT_MAP[fk][0];
+      currentColorKey = savedColor || LEGACY_FORMAT_MAP[fk][1];
+    } else {
+      currentFormatKey = 'classic';
+      currentColorKey = savedColor || 'navy';
+    }
     if(saved.tpl && TEMPLATES[saved.tpl] && editor.value.trim() === TEMPLATES[saved.tpl].text.trim()){
       activeTpl = saved.tpl;
       var b = document.querySelector('.tpl-btn[data-tpl="' + saved.tpl + '"]');
@@ -1619,31 +1999,43 @@ if(window.ResizeObserver){
   } else {
     editor.value = TEMPLATES.hub.text + '\n';
     activeTpl = 'hub';
-    currentFormatKey = 'navy';
+    currentFormatKey = 'classic';
+    currentColorKey = 'navy';
     var hb = document.querySelector('.tpl-btn[data-tpl="hub"]');
     if(hb) hb.classList.add('is-active');
   }
-  applyFormat(currentFormatKey);
+  syncFormatButtons();
+  syncColorButtons();
+  applyThemeUI();
   updateAlt();
   syncHeadH();
   render();
+  saveState();
 })();
 
 /* 테스트용 읽기 전용 핸들 */
 window.NBFormatter = {
-  FORMATS: FORMATS,
+  SHAPES: SHAPES,
+  FORMATS: SHAPES,
   FORMAT_ORDER: FORMAT_ORDER,
+  COLORS: COLORS,
+  COLOR_ORDER: COLOR_ORDER,
   TEMPLATES: TEMPLATES,
   AI_GUIDE: AI_GUIDE,
   renderBlocks: renderBlocks,
   analyze: analyze,
   makeAlt: makeAlt,
   autoFormat: autoFormat,
+  htmlToMarkdown: htmlToMarkdown,
+  hasMarkdownSigns: hasMarkdownSigns,
+  hasRichHtml: hasRichHtml,
+  PASTE_MD_TOAST: PASTE_MD_TOAST,
   buildCopyHtml: buildCopyHtml,
   legacyCopy: legacyCopyBuffer,
   copyRich: copyRich,
   copyAiGuide: copyAiGuide,
-  applyFormat: applyFormat
+  applyFormat: applyFormat,
+  applyColor: applyColor
 };
 })();
 </script>
