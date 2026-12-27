@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f1eb">
 <title>네이버 블로그 서식 변환기 · 스마트에디터 ONE 붙여넣기용</title>
-<meta name="description" content="대치명인 백마캠퍼스 팀 공용 네이버 블로그 서식 변환기. AI가 쓴 원고를 붙여넣으면 디자인 형태 6종(정석 세로바·매거진 중앙·넘버링 리포트·풀배너 카드·투톤 라벨 2열·형광펜 노트)과 색상 5종을 골라 스마트에디터 ONE에 표·박스·질문형 소제목·구분선이 살아 있는 서식으로 바꿔 줍니다. AI 글쓰기 지침 복사·자동 서식 정리 포함. 원고는 브라우저 밖으로 전송되지 않습니다.">
+<meta name="description" content="대치명인 백마캠퍼스 팀 공용 네이버 블로그 서식 변환기. AI가 쓴 원고를 붙여넣으면 디자인 형태 6종(정석 세로바·매거진 중앙·넘버링 리포트·풀배너 카드·투톤 라벨 2열·형광펜 노트)과 색상 5종을 골라 스마트에디터 ONE에 표·박스·질문형 소제목·구분선이 살아 있는 서식으로 바꿔 줍니다. 본문 파란 글씨 링크·글 맨 아래 미리보기 카드용 주소·대치명인 블로그(myunginbm) 관련 글 자동 추천·글 성격 4종(시험분석·학교안내·입시정보·설명회·모집) AI 글쓰기 지침 복사·자동 서식 정리 포함. 원고는 브라우저 밖으로 전송되지 않습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a5f'/%3E%3Cpath d='M16 48 38 26' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M41 11l3.2 8.8L53 23l-8.8 3.2L41 35l-3.2-8.8L29 23l8.8-3.2z' fill='white'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -76,6 +76,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
 .guide-btn:hover{background:var(--tint2);border-color:var(--accent);}
 .guide-btn:active{transform:translateY(1px);}
 .guide-btn svg{width:16px;height:16px;flex:0 0 auto;}
+.guide-pop-wrap{position:relative;flex:0 0 auto;}
+.guide-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:90;width:336px;max-width:calc(100vw - 28px);background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 6px rgba(23,33,43,.06),0 20px 44px -18px rgba(23,33,43,.4);}
+.guide-pop[hidden]{display:none;}
+.guide-pop-title{margin:2px 2px 4px;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;}
+.guide-pop-item{display:flex;flex-direction:column;gap:2px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;transition:border-color .15s,background .15s;}
+.guide-pop-item b{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em;}
+.guide-pop-item span{font-size:11px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all;}
+.guide-pop-item:hover,.guide-pop-item:focus-visible{border-color:var(--accent);background:var(--tint2);}
+.guide-pop-item.is-copied{border-color:var(--ok);background:var(--ok-bg);}
+.guide-pop-item.is-copied b{color:var(--ok);}
+.guide-pop-item.is-copied b::after{content:' ✓ 복사됨';font-size:11px;font-weight:800;color:var(--ok);}
 
 .copy-btn{
   display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;
@@ -155,11 +166,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
 .tool-btn svg{width:14px;height:14px;flex:0 0 auto;}
 .tool-btn-guide{border-color:var(--border-soft);background:var(--tint);color:var(--accent);}
 .tool-btn-guide:hover{background:var(--tint2);border-color:var(--accent);}
+.guide-group{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;}
+.guide-group-label{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;margin-right:1px;}
+.guide-group-label svg{width:13px;height:13px;color:var(--accent);flex:0 0 auto;}
+.guide-chip{display:inline-flex;align-items:center;border:1px solid var(--border-soft);background:var(--tint);color:var(--accent);font-size:12px;font-weight:800;line-height:1.2;padding:6px 9px;border-radius:9px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em;transition:background .15s,border-color .15s,color .15s,transform .08s;}
+.guide-chip:hover{background:var(--tint2);border-color:var(--accent);}
+.guide-chip:active{transform:translateY(1px);}
+.guide-chip.is-copied{background:var(--ok);border-color:var(--ok);color:#fff;}
 .md-help{display:flex;flex-wrap:wrap;gap:4px 10px;padding:0 16px 10px;font-size:11.5px;color:var(--muted);line-height:1.5;}
 .md-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
 .md-item code{font-family:var(--mono);font-size:10.5px;background:#f3f1ec;border:1px solid var(--line-2);color:#4c5966;padding:1px 5px;border-radius:5px;}
 .editor-area{
-  flex:1;width:100%;border:0;outline:0;resize:none;background:transparent;
+  flex:1;width:100%;border:0;outline:0;resize:none;background:transparent;min-height:96px;
   padding:6px 18px 14px;font-size:15px;line-height:1.8;color:var(--ink);letter-spacing:-.005em;tab-size:2;
 }
 .editor-area:focus-visible{outline:0;}
@@ -242,6 +260,33 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
 .alt-meta{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;flex:0 0 auto;margin-top:3px;font-variant-numeric:tabular-nums;}
 .alt-help{margin:8px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);}
 
+/* ── 관련 글 추천 (대치명인 블로그 myunginbm 자동 매칭) ── */
+.rec-panel{border-top:1px solid var(--line-2);background:#fbfaf8;padding:9px 16px 10px;}
+.rec-head{display:flex;align-items:center;gap:8px;min-width:0;}
+.rec-title{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto;}
+.rec-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:5px;box-shadow:0 0 0 3px var(--tint);vertical-align:1px;}
+.rec-match{flex:1;min-width:0;font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rec-toggle{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;cursor:pointer;}
+.rec-toggle:hover{border-color:var(--accent);color:var(--accent);}
+.rec-list{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:8px 1px 4px;min-height:34px;}
+.rec-list::-webkit-scrollbar{height:5px;}
+.rec-card{flex:0 0 auto;width:236px;min-width:0;border:1px solid var(--border-soft);background:#fff;border-radius:11px;padding:8px 10px 9px;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 2px rgba(23,33,43,.04);}
+.rec-card:hover{border-color:var(--accent);}
+.rec-pick{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;border:0;background:transparent;padding:0;margin:0;text-align:left;cursor:pointer;font-size:12.5px;font-weight:800;line-height:1.38;color:var(--ink);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;}
+.rec-pick:hover{color:var(--accent);}
+.rec-plus{color:var(--accent);font-weight:900;margin-right:2px;}
+.rec-meta{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rec-btns{display:flex;gap:5px;margin-top:4px;}
+.rec-btn{flex:1;border:1px solid var(--border-soft);background:#fff;color:var(--ink-2);font-size:10.5px;font-weight:800;line-height:1.2;padding:5px 4px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s;}
+.rec-btn:hover{border-color:var(--accent);color:var(--accent);}
+.rec-btn-link{background:var(--accent);border-color:var(--accent);color:#fff;}
+.rec-btn-link:hover{filter:brightness(1.08);color:#fff;}
+.rec-tip{margin:3px 0 0;font-size:10.8px;line-height:1.55;color:var(--muted);word-break:keep-all;}
+.rec-tip b{color:var(--accent);font-weight:800;}
+.rec-tip.is-ph{color:var(--warn);font-weight:700;}
+.rec-panel.is-collapsed .rec-list,.rec-panel.is-collapsed .rec-tip{display:none;}
+.rec-panel.is-collapsed{padding-bottom:8px;}
+
 /* ── 토스트 / 복사 버퍼 / 모바일 복사 바 */
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
@@ -281,6 +326,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
   .brand-title{font-size:14.5px;}
   .brand-sub{display:none;}
   .topbar .guide-btn{display:none;}
+  .topbar .guide-pop-wrap{display:none;}
+  .guide-group{gap:4px;}
+  .guide-group-label{display:none;}
+  .guide-chip{font-size:11.5px;padding:5px 8px;}
   .copy-btn{display:none;}
   .subbar-in{gap:8px;padding-top:6px;padding-bottom:7px;min-height:42px;}
   .subbar-label{font-size:11px;}
@@ -295,9 +344,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
   .editor-sub{display:none;}
   .editor-tools{padding:5px 14px 7px;gap:5px;}
   .tool-btn{font-size:12px;padding:7px 9px;}
-  .md-help{padding:0 14px 8px;gap:3px 8px;font-size:10.5px;}
+  .md-help{padding:0 14px 6px;gap:2px 8px;font-size:10.5px;}
   .md-item code{font-size:10px;}
   .editor-area{font-size:16px;padding:4px 14px 12px;}
+  .rec-panel{padding:8px 14px 9px;}
+  .rec-card{width:200px;padding:7px 9px 8px;}
+  .rec-pick{font-size:12px;}
+  .rec-tip{font-size:10px;line-height:1.45;}
   .foot-shortcut{display:none;}
   .chips{gap:6px;}
   .chip{padding:8px 9px 9px;gap:7px;border-radius:10px;}
@@ -339,10 +392,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
           <p class="brand-sub">대치명인 백마캠퍼스 팀 공용 · 스마트에디터 ONE 서식 6종 형태 × 5색</p>
         </div>
       </div>
-      <button type="button" class="guide-btn js-ai-guide" id="aiGuideBtn" title="챗GPT·클로드에 붙여넣을 팀원용 AI 글쓰기 지침 복사">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.4 9.4l-4.6 1.8L12 15.8l-1.8-4.6L5.6 9.4l4.6-1.8z"/><path d="M19 15v4M17 17h4M5 17v3M3.5 18.5h3"/></svg>
-        <span>AI 글쓰기 지침 복사</span>
-      </button>
+      <div class="guide-pop-wrap">
+        <button type="button" class="guide-btn" id="aiGuideBtn" aria-haspopup="true" aria-expanded="false" aria-controls="guidePop" title="글 성격 4가지 중 골라 AI 글쓰기 지침 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.4 9.4l-4.6 1.8L12 15.8l-1.8-4.6L5.6 9.4l4.6-1.8z"/><path d="M19 15v4M17 17h4M5 17v3M3.5 18.5h3"/></svg>
+          <span>AI 지침 복사</span>
+        </button>
+        <div class="guide-pop" id="guidePop" role="menu" aria-label="글 성격별 AI 글쓰기 지침" hidden>
+          <p class="guide-pop-title">어떤 글인가요? 누르면 그 글에 맞는 지침이 바로 복사됩니다</p>
+          <button type="button" class="guide-pop-item" role="menuitem" data-guide="exam"><b>① 시험분석형</b><span>난이도 결론 → 문항·단원 비교 표 먼저 → 틀린 이유·경험 근거 → 대비 전략 → Q&amp;A</span></button>
+          <button type="button" class="guide-pop-item" role="menuitem" data-guide="school"><b>② 학교안내형</b><span>학교 특징 → 과목별 특징 목록 → 학사·시험 일정 표 → 핵심 요약 → Q&amp;A</span></button>
+          <button type="button" class="guide-pop-item" role="menuitem" data-guide="info"><b>③ 입시정보·체크형</b><span>핵심 변화 → Q&amp;A 먼저 → 비교·체크 표 → 핵심 요약 → 단계별 체크</span></button>
+          <button type="button" class="guide-pop-item" role="menuitem" data-guide="event"><b>④ 설명회·모집형</b><span>일정·대상 표 맨 앞 → 커리큘럼·관리 방식 목록 → 신청 주의사항 → Q&amp;A</span></button>
+        </div>
+      </div>
       <button type="button" class="copy-btn" id="copyBtn" title="단축키: Ctrl+Enter (Mac: ⌘+Enter)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <span class="copy-label-full">네이버 에디터용 서식 복사</span>
@@ -409,10 +471,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
         <span class="char-count" id="srcCount" aria-label="원고 글자수">0자</span>
       </div>
       <div class="editor-tools" role="group" aria-label="원고 도구">
-        <button type="button" class="tool-btn tool-btn-guide js-ai-guide" id="aiGuideBtnEditor" title="챗GPT·클로드에 붙여넣을 팀원용 AI 글쓰기 지침 복사">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.4 9.4l-4.6 1.8L12 15.8l-1.8-4.6L5.6 9.4l4.6-1.8z"/><path d="M19 15v4M17 17h4"/></svg>
-          <span>AI 글쓰기 지침 복사</span>
-        </button>
+        <div class="guide-group" role="group" aria-label="글 성격별 AI 글쓰기 지침 복사 — 누르면 바로 복사">
+          <span class="guide-group-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.4 9.4l-4.6 1.8L12 15.8l-1.8-4.6L5.6 9.4l4.6-1.8z"/><path d="M19 15v4M17 17h4"/></svg>AI 지침 복사</span>
+          <button type="button" class="guide-chip" data-guide="exam" title="시험분석형 — 난이도 결론 → 문항·단원 비교 표 먼저 → 틀린 이유·경험 근거 → 대비 전략 → Q&amp;A">① 시험분석</button>
+          <button type="button" class="guide-chip" data-guide="school" title="학교안내형 — 학교 특징 → 과목별 특징 목록 → 학사·시험 일정 표 → 핵심 요약 → Q&amp;A">② 학교안내</button>
+          <button type="button" class="guide-chip" data-guide="info" title="입시정보·체크형 — 핵심 변화 → Q&amp;A 먼저 → 비교·체크 표 → 핵심 요약 → 단계별 체크">③ 입시정보</button>
+          <button type="button" class="guide-chip" data-guide="event" title="설명회·모집형 — 일정·대상 표 맨 앞 → 커리큘럼·관리 방식 목록 → 신청 주의사항 → Q&amp;A">④ 설명회·모집</button>
+        </div>
         <button type="button" class="tool-btn" id="autoFormatBtn" title="일반 줄글·엑셀 표(TSV)를 마크다운 서식으로 자동 정리">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 4-4"/></svg>
           <span>자동 서식 정리</span>
@@ -428,8 +493,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
         <span class="md-item"><code>**강조**</code></span>
         <span class="md-item"><code>---</code> 구분선</span>
         <span class="md-item"><code>Q.</code> / <code>A.</code></span>
+        <span class="md-item"><code>[제목](주소)</code> 파란 링크</span>
+        <span class="md-item"><code>https://…</code> 카드용 주소</span>
       </div>
       <textarea id="editor" class="editor-area" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="enter" aria-label="원고 입력 (마크다운)" placeholder="AI가 쓴 원고를 여기에 붙여넣으세요. ChatGPT에서 마우스로 드래그해 붙여넣어도 표·제목·인용이 마크다운으로 살아납니다."></textarea>
+      <div class="rec-panel" id="recPanel" aria-label="대치명인 블로그 관련 글 자동 추천">
+        <div class="rec-head">
+          <span class="rec-title"><span class="rec-live" aria-hidden="true"></span>관련 글 추천</span>
+          <span class="rec-match" id="recMatch">키워드 확인 중…</span>
+          <button type="button" class="rec-toggle" id="recToggle" aria-expanded="true" aria-controls="recList">접기</button>
+        </div>
+        <div class="rec-list" id="recList" role="list"></div>
+        <p class="rec-tip" id="recTip">제목을 누르면 커서 자리에 <b>파란 링크</b>로, ‘맨 아래 카드 주소’를 누르면 글 맨 아래에 주소가 들어갑니다. 네이버 에디터에서 주소 끝에 커서를 두고 <b>Enter</b> 1번 → 네모 미리보기 카드.</p>
+      </div>
       <div class="editor-foot">
         <span class="foot-shortcut"><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> 로 바로 복사</span>
         <span>입력한 원고는 이 브라우저에만 저장됩니다</span>
@@ -700,39 +776,311 @@ var TEMPLATES = {
   ].join('\n')}
 };
 
-/* ══════════ 팀원용 AI 글쓰기 지침 ══════════ */
-var AI_GUIDE = [
-'당신은 대치명인 백마캠퍼스 네이버 블로그(myunginbm)에 올릴 글을 쓰는 블로그 작가입니다.',
-'아래 [아우트라인]에 내가 적은 정보만 바탕으로, 네이버 스마트에디터 ONE에 그대로 붙여넣을 수 있는 마크다운 원고 1편을 완성해 주세요.',
-'',
-'[반드시 지킬 원칙]',
-'1. 내가 준 정보에 없는 사실·수치·날짜·가격·인원·성적·합격 사례·후기는 절대 지어내지 마세요. 확인되지 않은 내용은 아예 쓰지 말고, 꼭 필요한 자리에는 "확인 필요"라고만 적으세요.',
-'2. 과도한 홍보성 이모지(🔥🎉✅ 등)와 느낌표(!!!), 최상급·과장 표현("최고", "유일", "무조건 1등")은 쓰지 마세요. 차분하고 신뢰감 있는 학부모 눈높이의 문장으로 쓰세요.',
-'3. 마크다운 기호만 사용해 원고 본문만 출력하세요. 코드블록(```), 인사말, 해설, 제목에 대한 메타 설명은 넣지 마세요.',
-'4. 대치명인 백마캠퍼스 블로그 SEO·AI 브리핑 최적화 구조를 그대로 따르세요.',
-'',
-'[대치명인 백마캠퍼스 블로그 SEO·AI 브리핑 최적화 구조]',
-'- 첫 줄은 `# 제목` — 글의 핵심 키워드(예: 김정현 국어, 백석고 내신, 2027 대입 설명회)를 포함해 25~35자.',
-'- 바로 아래 도입부 — 핵심 내용을 요약하는 120~180자(공백 포함) 문단 1개. 첫 문장에 핵심 키워드를 자연스럽게 넣습니다.',
-'- 본문은 `## 질문형 소제목` 3~4개 — 학부모가 실제로 검색할 법한 질문 형태(예: `## 김정현 국어 수업은 어떻게 진행되나요?`). 각 소제목 아래에 답이 되는 본문 2~4문장.',
-'- 필요하면 `### 작은 제목`으로 세부 항목을 나눕니다.',
-'- 수업 시간·관리 방식·개강일·공개강의 일정 등 비교가 필요한 정보는 반드시 마크다운 표로 정리합니다:',
-'  | 항목 | 내용 |',
-'  |---|---|',
-'  | ... | ... |',
-'- 학부모가 꼭 알아야 할 주의사항·핵심 요약은 `>` 핵심박스로 1~2개 넣습니다 (예: `> 개강일은 1월 5일이며, 등록 마감은 첫 수업 전날 오후 6시입니다.`).',
-'- 자주 묻는 질문 2~3개는 `Q.` / `A.` 형식으로 정리합니다:',
-'  Q. 질문',
-'  A. 답변',
-'- 필요하면 `- ` 목록, `**강조**`, `---` 구분선을 씁니다.',
-'- 전체 분량은 공백 포함 1,200~2,000자 내외로, 중복 문장 없이 간결하게 씁니다.',
-'',
-'[아우트라인]',
-'(여기에 팀원이 정리한 아우트라인을 붙여넣으세요. 예: 강사명 — 김정현 국어 / 대상 학년 / 수업 방식 — 일요일 오전 본수업 + 평일 개별 관리 / 개강일 / 공개강의 일정 등)',
-'',
-'[복사·붙여넣기 팁]',
-'완성된 답변은 답변 우측 하단의 복사 버튼으로 복사해 서식 변환기에 붙여넣어 주세요. 제목·표·인용 기호가 그대로 유지됩니다. 마우스로 드래그해 복사해도 서식 변환기가 자동으로 마크다운으로 바꿔 붙여넣습니다.'
-].join('\n');
+/* ══════════ 팀원용 AI 글쓰기 지침 4종 (글 성격별 순서 차별화) ══════════
+   · 공통 원칙: 예시 없음, 문체·분량·[확인 필요]·메타 변명 금지, 글 전체를 하나의 ```markdown 코드블록으로 출력.
+   · 10가지 필수 항목·기호 규칙은 4종 모두에 그대로 들어가고, 순서만 글 성격에 따라 다르다.
+   · 버튼: ① 시험분석 ② 학교안내 ③ 입시정보 ④ 설명회·모집 → 누르면 해당 지침이 클립보드로 바로 복사된다. */
+var AI_GUIDES = {
+  exam: {
+    key: "exam", label: "시험분석형", short: "① 시험분석",
+    order: "난이도 결론 → 문항·단원 비교 표 먼저 → 틀린 이유·경험 근거 → 대비 전략 → Q&A",
+    text: [
+      "아래 [주제]를 바탕으로 네이버 블로그 글 1편을 작성해 주세요.",
+      "문체, 분량, [확인 필요] 표시나 메타 변명(\"정보가 주어지지 않았으므로\" 등)은 쓰지 마세요.",
+      "반드시 아래 [글 안에 들어갈 로직 필수 항목]을 빠짐없이 포함하고, 글 전체를 하나의 markdown 코드블록(```markdown ... ```) 안에 넣어서 기호가 그대로 보이게 출력하세요.",
+      "",
+      "[글 안에 들어갈 로직 필수 항목 & 기호 규칙]",
+      "1. 제목 (#): 글 맨 첫 줄에 # 제목 형식으로 작성. 핵심 키워드를 앞에 두고, 독자가 찾는 세부 의도와 결과·기준이 드러나게 쓰기",
+      "2. 도입부 요약 (일반 문단): 제목 바로 아래, 첫 문장에 핵심 키워드를 넣고 글 전체 핵심 결론과 기준·수치를 1문단으로 바로 요약 (AI 브리핑 인용용)",
+      "3. 질문형 소제목 (##) + 즉답: ## 질문형 소제목? 형식으로 실제 검색 질문 3~4개를 쓰고, 각 소제목 바로 아래 첫 문장에서 질문에 대한 답부터 먼저 말하기",
+      "4. 경험 근거 + 기준 날짜: 본문 안에 실제 경험·관찰·수치·기간이 드러나는 근거 문장과, 정보의 시점을 밝히는 기준 날짜(OO년 OO월 기준) 반드시 포함",
+      "5. 핵심 요약 박스 (>): > 문장 형식으로 꼭 기억해야 할 핵심 결론이나 주의사항 1~2개 작성",
+      "6. 비교·정리 표 (### + | |): 비교·일정·기준·체크리스트 등 표로 정리할 내용은 반드시 ### 작은 제목 아래 마크다운 표(| 열1 | 열2 | / |---|---|)로 1개 이상 작성",
+      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시",
+      "8. 사진 대체텍스트: 본문 중 사진이나 캡처가 들어갈 자리마다 [사진 설명: ...] 형태로 대체텍스트 문구 표시. 폰 기준 4~5줄마다 사진이나 표가 들어가도록 배치",
+      "9. 구분선 (---)과 자주 묻는 질문 (Q. / A.): 본문 아래 --- 구분선을 넣고, Q. 질문 / A. 답변 쌍 2~3개 작성",
+      "10. 연관 글 연결 & 태그: 글 맨 아래에 [관련 글 연결: ...] 자리 1~2개와, 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그 형태) 작성",
+      "",
+      "[이 글의 순서 — 시험분석형]",
+      "반드시 이 순서 그대로 쓰세요.",
+      "1. # 제목 — 핵심 키워드를 앞에 둔 제목",
+      "2. 도입부 요약 — 첫 문장에 핵심 키워드를 넣고, 이어서 시험 난이도 결론·기준·수치를 바로 제시",
+      "3. ### 작은 제목 + | 열1 | 열2 | 문항·단원 비교 표 — 표를 본문 앞쪽에 먼저 배치",
+      "4. ## 질문형 소제목? + 첫 문장 즉답 — 틀린 이유와 출제 경향, 실제 경험 근거(관찰·수치·기간)와 기준 날짜(OO년 OO월 기준)",
+      "5. ## 질문형 소제목? + - 목록 + **강조** — 대비 전략을 정리하고, 이어서 > 핵심 요약/주의사항 박스 1~2개",
+      "6. --- 구분선 + Q. / A. 쌍 2~3개",
+      "7. [관련 글 연결: ...] 자리 1~2개 + 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그)",
+      "※ 사진이나 표가 들어갈 자리는 폰 기준 4~5줄마다 [사진 설명: ...] 대체텍스트로 표시",
+      "",
+      "[주제]",
+      "여기에 주제를 입력하세요:",
+    ].join('\n')
+  },
+  school: {
+    key: "school", label: "학교안내형", short: "② 학교안내",
+    order: "학교 특징 → 과목별 특징 목록 → 학사·시험 일정 표 → 핵심 요약 → Q&A",
+    text: [
+      "아래 [주제]를 바탕으로 네이버 블로그 글 1편을 작성해 주세요.",
+      "문체, 분량, [확인 필요] 표시나 메타 변명(\"정보가 주어지지 않았으므로\" 등)은 쓰지 마세요.",
+      "반드시 아래 [글 안에 들어갈 로직 필수 항목]을 빠짐없이 포함하고, 글 전체를 하나의 markdown 코드블록(```markdown ... ```) 안에 넣어서 기호가 그대로 보이게 출력하세요.",
+      "",
+      "[글 안에 들어갈 로직 필수 항목 & 기호 규칙]",
+      "1. 제목 (#): 글 맨 첫 줄에 # 제목 형식으로 작성. 핵심 키워드를 앞에 두고, 독자가 찾는 세부 의도와 결과·기준이 드러나게 쓰기",
+      "2. 도입부 요약 (일반 문단): 제목 바로 아래, 첫 문장에 핵심 키워드를 넣고 글 전체 핵심 결론과 기준·수치를 1문단으로 바로 요약 (AI 브리핑 인용용)",
+      "3. 질문형 소제목 (##) + 즉답: ## 질문형 소제목? 형식으로 실제 검색 질문 3~4개를 쓰고, 각 소제목 바로 아래 첫 문장에서 질문에 대한 답부터 먼저 말하기",
+      "4. 경험 근거 + 기준 날짜: 본문 안에 실제 경험·관찰·수치·기간이 드러나는 근거 문장과, 정보의 시점을 밝히는 기준 날짜(OO년 OO월 기준) 반드시 포함",
+      "5. 핵심 요약 박스 (>): > 문장 형식으로 꼭 기억해야 할 핵심 결론이나 주의사항 1~2개 작성",
+      "6. 비교·정리 표 (### + | |): 비교·일정·기준·체크리스트 등 표로 정리할 내용은 반드시 ### 작은 제목 아래 마크다운 표(| 열1 | 열2 | / |---|---|)로 1개 이상 작성",
+      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시",
+      "8. 사진 대체텍스트: 본문 중 사진이나 캡처가 들어갈 자리마다 [사진 설명: ...] 형태로 대체텍스트 문구 표시. 폰 기준 4~5줄마다 사진이나 표가 들어가도록 배치",
+      "9. 구분선 (---)과 자주 묻는 질문 (Q. / A.): 본문 아래 --- 구분선을 넣고, Q. 질문 / A. 답변 쌍 2~3개 작성",
+      "10. 연관 글 연결 & 태그: 글 맨 아래에 [관련 글 연결: ...] 자리 1~2개와, 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그 형태) 작성",
+      "",
+      "[이 글의 순서 — 학교안내형]",
+      "반드시 이 순서 그대로 쓰세요.",
+      "1. # 제목 — 핵심 키워드를 앞에 둔 제목",
+      "2. 도입부 요약 — 첫 문장에 핵심 키워드를 넣고, 이어서 이 학교의 특징·기준·수치를 바로 제시",
+      "3. ## 질문형 소제목? + 첫 문장 즉답 — 과목별 특징을 - 목록과 **강조**로 정리",
+      "4. ### 작은 제목 + | 열1 | 열2 | 학사·시험 일정 표",
+      "5. > 핵심 요약/주의사항 박스 1~2개",
+      "6. --- 구분선 + Q. / A. 쌍 2~3개",
+      "7. [관련 글 연결: ...] 자리 1~2개 + 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그)",
+      "※ 실제 경험 근거와 기준 날짜(OO년 OO월 기준)를 본문에 넣고, 폰 기준 4~5줄마다 [사진 설명: ...] 대체텍스트로 사진·표 자리를 표시",
+      "",
+      "[주제]",
+      "여기에 주제를 입력하세요:",
+    ].join('\n')
+  },
+  info: {
+    key: "info", label: "입시정보·체크형", short: "③ 입시정보",
+    order: "핵심 변화 → Q&A 먼저 → 비교·체크 표 → 핵심 요약 → 단계별 체크",
+    text: [
+      "아래 [주제]를 바탕으로 네이버 블로그 글 1편을 작성해 주세요.",
+      "문체, 분량, [확인 필요] 표시나 메타 변명(\"정보가 주어지지 않았으므로\" 등)은 쓰지 마세요.",
+      "반드시 아래 [글 안에 들어갈 로직 필수 항목]을 빠짐없이 포함하고, 글 전체를 하나의 markdown 코드블록(```markdown ... ```) 안에 넣어서 기호가 그대로 보이게 출력하세요.",
+      "",
+      "[글 안에 들어갈 로직 필수 항목 & 기호 규칙]",
+      "1. 제목 (#): 글 맨 첫 줄에 # 제목 형식으로 작성. 핵심 키워드를 앞에 두고, 독자가 찾는 세부 의도와 결과·기준이 드러나게 쓰기",
+      "2. 도입부 요약 (일반 문단): 제목 바로 아래, 첫 문장에 핵심 키워드를 넣고 글 전체 핵심 결론과 기준·수치를 1문단으로 바로 요약 (AI 브리핑 인용용)",
+      "3. 질문형 소제목 (##) + 즉답: ## 질문형 소제목? 형식으로 실제 검색 질문 3~4개를 쓰고, 각 소제목 바로 아래 첫 문장에서 질문에 대한 답부터 먼저 말하기",
+      "4. 경험 근거 + 기준 날짜: 본문 안에 실제 경험·관찰·수치·기간이 드러나는 근거 문장과, 정보의 시점을 밝히는 기준 날짜(OO년 OO월 기준) 반드시 포함",
+      "5. 핵심 요약 박스 (>): > 문장 형식으로 꼭 기억해야 할 핵심 결론이나 주의사항 1~2개 작성",
+      "6. 비교·정리 표 (### + | |): 비교·일정·기준·체크리스트 등 표로 정리할 내용은 반드시 ### 작은 제목 아래 마크다운 표(| 열1 | 열2 | / |---|---|)로 1개 이상 작성",
+      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시",
+      "8. 사진 대체텍스트: 본문 중 사진이나 캡처가 들어갈 자리마다 [사진 설명: ...] 형태로 대체텍스트 문구 표시. 폰 기준 4~5줄마다 사진이나 표가 들어가도록 배치",
+      "9. 구분선 (---)과 자주 묻는 질문 (Q. / A.): 본문 아래 --- 구분선을 넣고, Q. 질문 / A. 답변 쌍 2~3개 작성",
+      "10. 연관 글 연결 & 태그: 글 맨 아래에 [관련 글 연결: ...] 자리 1~2개와, 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그 형태) 작성",
+      "",
+      "[이 글의 순서 — 입시정보·체크형]",
+      "반드시 이 순서 그대로 쓰세요.",
+      "1. # 제목 — 핵심 키워드를 앞에 둔 제목",
+      "2. 도입부 요약 — 첫 문장에 핵심 키워드를 넣고, 이어서 입시 제도의 핵심 변화·기준·수치를 바로 제시",
+      "3. ## 질문형 소제목? + 첫 문장 즉답 — 그 아래 Q. / A. 자주 묻는 질문 2~3쌍을 먼저 배치하고, 뒤에 --- 구분선",
+      "4. ### 작은 제목 + | 열1 | 열2 | 비교·체크 표",
+      "5. > 핵심 요약/주의사항 박스 1~2개",
+      "6. ## 질문형 소제목? + - 목록 + **강조** — 단계별 체크리스트",
+      "7. [관련 글 연결: ...] 자리 1~2개 + 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그)",
+      "※ 실제 경험 근거와 기준 날짜(OO년 OO월 기준)를 본문에 넣고, 폰 기준 4~5줄마다 [사진 설명: ...] 대체텍스트로 사진·표 자리를 표시",
+      "",
+      "[주제]",
+      "여기에 주제를 입력하세요:",
+    ].join('\n')
+  },
+  event: {
+    key: "event", label: "설명회·모집형", short: "④ 설명회·모집",
+    order: "일정·대상 표 맨 앞 → 커리큘럼·관리 방식 목록 → 신청 주의사항 → Q&A",
+    text: [
+      "아래 [주제]를 바탕으로 네이버 블로그 글 1편을 작성해 주세요.",
+      "문체, 분량, [확인 필요] 표시나 메타 변명(\"정보가 주어지지 않았으므로\" 등)은 쓰지 마세요.",
+      "반드시 아래 [글 안에 들어갈 로직 필수 항목]을 빠짐없이 포함하고, 글 전체를 하나의 markdown 코드블록(```markdown ... ```) 안에 넣어서 기호가 그대로 보이게 출력하세요.",
+      "",
+      "[글 안에 들어갈 로직 필수 항목 & 기호 규칙]",
+      "1. 제목 (#): 글 맨 첫 줄에 # 제목 형식으로 작성. 핵심 키워드를 앞에 두고, 독자가 찾는 세부 의도와 결과·기준이 드러나게 쓰기",
+      "2. 도입부 요약 (일반 문단): 제목 바로 아래, 첫 문장에 핵심 키워드를 넣고 글 전체 핵심 결론과 기준·수치를 1문단으로 바로 요약 (AI 브리핑 인용용)",
+      "3. 질문형 소제목 (##) + 즉답: ## 질문형 소제목? 형식으로 실제 검색 질문 3~4개를 쓰고, 각 소제목 바로 아래 첫 문장에서 질문에 대한 답부터 먼저 말하기",
+      "4. 경험 근거 + 기준 날짜: 본문 안에 실제 경험·관찰·수치·기간이 드러나는 근거 문장과, 정보의 시점을 밝히는 기준 날짜(OO년 OO월 기준) 반드시 포함",
+      "5. 핵심 요약 박스 (>): > 문장 형식으로 꼭 기억해야 할 핵심 결론이나 주의사항 1~2개 작성",
+      "6. 비교·정리 표 (### + | |): 비교·일정·기준·체크리스트 등 표로 정리할 내용은 반드시 ### 작은 제목 아래 마크다운 표(| 열1 | 열2 | / |---|---|)로 1개 이상 작성",
+      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시",
+      "8. 사진 대체텍스트: 본문 중 사진이나 캡처가 들어갈 자리마다 [사진 설명: ...] 형태로 대체텍스트 문구 표시. 폰 기준 4~5줄마다 사진이나 표가 들어가도록 배치",
+      "9. 구분선 (---)과 자주 묻는 질문 (Q. / A.): 본문 아래 --- 구분선을 넣고, Q. 질문 / A. 답변 쌍 2~3개 작성",
+      "10. 연관 글 연결 & 태그: 글 맨 아래에 [관련 글 연결: ...] 자리 1~2개와, 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그 형태) 작성",
+      "",
+      "[이 글의 순서 — 설명회·모집형]",
+      "반드시 이 순서 그대로 쓰세요.",
+      "1. # 제목 — 핵심 키워드를 앞에 둔 제목",
+      "2. 도입부 요약 — 첫 문장에 핵심 키워드를 넣고, 이어서 모집 핵심(대상·일정·기준·수치)을 바로 제시",
+      "3. ### 작은 제목 + | 열1 | 열2 | 일정·대상·시간표 표 — 표를 맨 앞에 배치",
+      "4. ## 질문형 소제목? + 첫 문장 즉답 — 커리큘럼·관리 방식을 - 목록과 **강조**로 정리",
+      "5. > 신청 주의사항 박스 1~2개",
+      "6. --- 구분선 + Q. / A. 쌍 2~3개",
+      "7. [관련 글 연결: ...] 자리 1~2개 + 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그)",
+      "※ 실제 경험 근거와 기준 날짜(OO년 OO월 기준)를 본문에 넣고, 폰 기준 4~5줄마다 [사진 설명: ...] 대체텍스트로 사진·표 자리를 표시",
+      "",
+      "[주제]",
+      "여기에 주제를 입력하세요:",
+    ].join('\n')
+  }
+};
+var AI_GUIDE_ORDER = ['exam','school','info','event'];
+var AI_GUIDE = AI_GUIDES.exam.text;   /* 예전 단일 지침 참조 호환 */
+
+/* ══════════ 대치명인 블로그 글 목록 (blog.naver.com/myunginbm) ══════════
+   · 최신 50편 — 2026-12-27 23:12 RSS(rss.blog.naver.com/myunginbm.xml)에서 추출한 실제 글.
+   · 대표 글 26편 — 같은 날 블로그 글 목록에서 확인한 백석고·정발고·백신고·저현고·풍동고·주엽고·
+     화수고·세원고·운정고 기말 분석, 2028 통합사회, 2027 예비고1 시간표, MI-올케어 4기 등.
+   · 필드: t 제목, u 주소, c 카테고리, d 날짜, g RSS 태그(키워드 매칭용)
+   브라우저 CORS 차단을 피하려고 앱 안에 심어 둔다. 새 글은 RSS를 다시 받아 이 목록만 바꾸면 된다. */
+var MYUNGIN_POSTS = [
+{t:"일산 백마 중등 수학 내신, 개념부터 고등 공통수학1까지 | 일산수학학원 백마캠퍼스 정윤희 선생님",u:"https://blog.naver.com/myunginbm/224532902982",c:"정윤희 중등수학",d:"2026-12-27",g:"대치명인학원,대치명인백마캠퍼스,백마캠퍼스,일산중등수학,중등수학학원,중등내신,내신수학,2학기내신,3학기내신,공통수학1준비,고등수학준비,정윤희선생님,겨울방학특강,개별진도수업,수학클리닉,수학과제관리,중등수학"},
+{t:"일산 중등 학원 겨울방학 시간표 | 백마명인학원 2027 중2·중3 국어·수학·영어·과학",u:"https://blog.naver.com/myunginbm/224532860308",c:"중등 시간표",d:"2026-12-27",g:"일산중등학원,중등겨울방학,겨울방학특강,중2,중3,예비중3,예비고1준비,중등시간표,2027중등,백마명인학원,대치명인학원백마캠퍼스,백마학원,일산학원,일산국어학원,일산수학학원,일산영어학원,특목고대비,고양국제고,고양외고,중등내신,통합과학,고등선행"},
+{t:"[일산 백마명인학원 영어 장동주T] 3년의 기록 - 백석고 편 Ep.01 \"백석고 특유의 어려운 시험, 만점은 단 두 명, 그리고 그 중 한 명이 저예요 선생님.\"",u:"https://blog.naver.com/myunginbm/224532748050",c:"하이엔드 영어",d:"2026-12-27",g:"백석고영어,백석고,백석고등학교,상위권영어,장동주,백석고영어1등급,하이엔드영어,장동주영어,영어장동주,대치명인학원,백마명인학원,대치명인,백마명인,명인학원,내신영어,수능영어,영어공부,내신잘하는학원"},
+{t:"고양외고 예비고1 겨울방학 시간표 | 일산 백마명인학원 2027 고양외고 전용반",u:"https://blog.naver.com/myunginbm/224531814517",c:"백마명인학원",d:"2026-12-26",g:"고양외고,고양외고예비고1,고양외고내신,고양외고합격,외고,외고내신,예비고1,예비고1겨울방학,2027예비고1,겨울방학특강,수학집중반,공통수학,백마명인학원,대치명인학원백마캠퍼스,일산학원,백마학원,일산국어학원,일산영어학원,일산수학학원,고양시학원"},
+{t:"고양국제고 예비고1 겨울방학 시간표 | 일산 백마명인학원 2027 고양국제고 전용반",u:"https://blog.naver.com/myunginbm/224531799568",c:"백마명인학원",d:"2026-12-26",g:"고양국제고,고양국제고예비고1,고양국제고내신,고양국제고합격,국제고,국제고내신,예비고1,예비고1겨울방학,2027예비고1,겨울방학특강,영어공개강의,수학집중반,공통수학,백마명인학원,대치명인학원백마캠퍼스,일산학원,백마학원,일산영어학원,일산수학학원,고양시학원"},
+{t:"[일산 백마명인학원 영어 장동주T] 3년의 기록 - 풍동고 편 Ep.01 \"풍동고에서 찾아온 대학 합격 소식!\"",u:"https://blog.naver.com/myunginbm/224531615591",c:"하이엔드 영어",d:"2026-12-26",g:"풍동고영어,풍동고,최상위권영어,장동주,풍동고영어1등급컷,하이엔드영어,장동주영어,영어장동주,대치명인학원,백마명인학원,대치명인,백마명인,명인학원,하이엔드,내신영어,수능영어,영어공부,영어독해,어법,영어서술형,서술형,영작,구문독해,중간고사,기말고사,내신잘하는학원,풍동고등학교"},
+{t:"[음상지T] 고양국제고 1학년 2학기 통합과학2 기말고사 분석 | 중화 반응·열수지·에너지 효율 출제 경향과 내신 대비법",u:"https://blog.naver.com/myunginbm/224530492022",c:"고양국제고",d:"2026-12-25",g:"고양국제고,고양국제고등학교,고양국제고1학년,통합과학2,통합과학,내신분석,지필평가분석,2학기2차지필평가,정기고사분석,중화반응,열수지,에너지효율,전자기유도,내신대비,고등내신,과학내신,국제고내신,1등급전략,고등과학공부,음쌤"},
+{t:"고양외고 합격자 필독! 1월 1일 국어 무료강의 & 합격자 간담회 | 대치명인학원 백마캠퍼스",u:"https://blog.naver.com/myunginbm/224529659396",c:"고양외고",d:"2026-12-24",g:"고양외고,고양외고합격,고양외고합격자,고양외고예비고1,고양외고입학준비,고양외고내신,고양외고국어,고양외고국어학원,고양외고학원,고양외고간담회,고양외국어고등학교,외고내신,외고국어,예비고1,예비고1국어,예비고1겨울방학,중3겨울방학,고1내신,고등국어,국어내신,국어무료강의,합격자간담회,학부모간담회,일산학원,일산국어학원,일산예비고1,백마학원,백마국어학원,대치명인학원,대치명인학원백마캠퍼스"},
+{t:"고양국제고 수학 겨울방학 특강 | 백마명인 박현욱T 수학집중반 1/4 개강 (예비 고1·고2)",u:"https://blog.naver.com/myunginbm/224529374507",c:"박원욱T",d:"2026-12-24",g:"백마명인학원,박현욱T,박현욱수학,실전수학,수학집중반,고양국제고,고양국제고수학,고양국제고17기,고양국제고16기,고양국제고수학학원,고양국제고내신,겨울방학특강,겨울방학수학특강,수학특강,예비고1,예비고1수학,예비고2,예비고2수학,공통수학1,공통수학2,대수,미적분1,고등수학,고등수학학원,일산수학학원,백마수학학원,일산학원,백마학원가,고양시수학학원,국제고수학"},
+{t:"[일산영어학원 백마명인] 강준엽T 영어｜하이엔드 고등대비반·예비 정발고2 내신 대비",u:"https://blog.naver.com/myunginbm/224528378779",c:"하이엔드 영어",d:"2026-12-23",g:"일산영어학원,일산고등영어,백마명인학원,대치명인학원,백마학원가,강준엽영어,강준엽T,하이엔드영어,예비고1영어,예비고2영어,정발고영어,정발고내신,정발고2영어,고등영어내신,영어내신대비,겨울방학영어,동형모의고사"},
+{t:"[백마명인학원] 고양국제고 면접 무료상담/고양국제고 합격자 간담회",u:"https://blog.naver.com/myunginbm/224528326578",c:"백마명인학원",d:"2026-12-23",g:"대치명인학원,백마명인학원,고양국제고,고국고,특목고,고양국제고면접,고양국제고합격,고양국제고간담회,고양국제고내신,일산학원,백마학원"},
+{t:"[일산수학학원 백마명인] 예비고2 겨울방학 수학 집중반｜1%수학 문재경T 1월 개강",u:"https://blog.naver.com/myunginbm/224528106309",c:"문재경T",d:"2026-12-23",g:"일산수학학원,백마명인학원,대치명인학원,백마학원가,일산고등수학,예비고2수학,2027예비고2,고2수학,겨울방학수학특강,수학선행,대수,미적분1,확률과통계,백석고수학,문재경T,1프로수학,고등수학내신"},
+{t:"[김정연국어] 한민고 합격 후 한민고국어 준비, 겨울방학에 끝내세요 | 예비 고1 국어 특강",u:"https://blog.naver.com/myunginbm/224528090983",c:"고1",d:"2026-12-23",g:"한민고,한민고국어,예비한민고,한민고합격,한민고준비,국어겨울방학,겨울방학특강,겨울특강,예비고1,고1국어,고등국어,한민고내신,문학클래스,독서훈련,문법특강,수능국어,국어클리닉,온라인국어수업,국어과외"},
+{t:"고양국제고 17기 무료특강·공개강의·합격자 간담회 안내 | 백마명인학원",u:"https://blog.naver.com/myunginbm/224526995111",c:"고양국제고",d:"2026-12-22",g:"고양국제고,고양국제고17기,고국고,고양국제고내신,고양국제고국어,고국고국어,생기부관리,예비고1,합격자간담회,무료특강,국어공개강의,대치명인학원,백마명인학원,대치명인학원백마캠퍼스,백마학원가,일산국어학원,고양국제고영어,고양국제고수학"},
+{t:"[백마명인] 권기덕T 수능영어 공개강의 안내: 올해 수능 분석과 내년 대비 전략 (12/26 토)",u:"https://blog.naver.com/myunginbm/224526976199",c:"권기덕영어",d:"2026-12-22",g:"권기덕영어,권기덕T영어,수능영어,수능영어공개강의,수능독해,영어독해,독해전략,수능영어전략,예비고3,예비고3영어,고3영어,수능영어분석,백마캠퍼스,대치명인학원,백마영어학원,일산영어학원,수능영어공부법,영어공부법,무료특강,공개강의"},
+{t:"[일산 백마명인 수학] 2027 예비고1 모여라! 생도수학 WINTER 수학집중반 1월 4일 개강!",u:"https://blog.naver.com/myunginbm/224526656921",c:"생도수학-백승주T",d:"2026-12-22",g:"예비고1수학,2027예비고1,일산수학학원,백마수학학원,대치명인학원백마캠퍼스,생도수학,백승주T,겨울방학수학특강,공통수학1,공통수학2,대수,고1수학선행,고1내신대비,국제고수학,고양외고수학,저현고수학,세원고수학,일산고등수학"},
+{t:"고양외고 지원자 간담회 후기 및 합격자 간담회 안내",u:"https://blog.naver.com/myunginbm/224526519629",c:"설명회 이야기",d:"2026-12-22",g:"고양외고,고양외고내신,고양외고국어,고양외고영어,고양외고수학,고양외고합격,예비고1,겨울방학특강"},
+{t:"[백마명인학원/일산논술] 2028 인문·수리논술 간담회 현장 후기｜바뀌는 입시, 논술이 답인 이유",u:"https://blog.naver.com/myunginbm/224525553754",c:"논술",d:"2026-12-21",g:"대치명인학원,백마명인학원,백마캠퍼스,일산논술,일산학원,논술간담회,2028논술,2028대입,인문논술,수리논술,논술학원,예비고3,내신5등급제,통합수능,이호연논술,이현진수리논술,약술논술,고려대논술,연세대논술,서강대논술,성균관대논술,한양대논술,한국외대논술,외대논술,홍익대논술,건국대논술,동국대논술,국민대논술,가천대논술,송동일소장"},
+{t:"[백마명인학원] 예비 고양외고2 영어 겨울방학 정규반 & 문법·서논술형 특강｜샤봉T",u:"https://blog.naver.com/myunginbm/224525453439",c:"샤봉영어",d:"2026-12-21",g:"백마명인학원,대치명인학원,고양외고,고양외고영어,고양외고2,예비고2,사봉T,고양외고내신,일산영어학원,일산고등영어,겨울방학특강,고난도문법,서논술형,수능영어,일산학원"},
+{t:"2028 통합사회 개념부터 다시 세우는 8주 특강 | 일산백마명인 김성묵TX이남승T",u:"https://blog.naver.com/myunginbm/224525311395",c:"김성묵T 이남승T",d:"2026-12-21",g:"대치명인학원,통합사회특강,통합사회,2028수능,2028수능대비,수능통합사회,통사,통합사회8주완성,사회탐구,사탐,김성묵T,이남승,윤리와사상,지리,경제,겨울방학특강,예비고2,예비고3,수시최저,수능준비,백마캠퍼스"},
+{t:"고양외고 국어, 독해력부터 단계별로 잡는 방법 | 박상후 선생님 커리큘럼",u:"https://blog.naver.com/myunginbm/224525220697",c:"박상후국어",d:"2026-12-21",g:"고양외고,고양외고국어,고양외고내신,고양외고국어학원,박상후국어,박상후선생님,백마명인학원,백마국어학원,고양국어학원,고등국어,예비고국어,내신국어,독해력,국어커리큘럼,고등내신국어,고양국어,수능국어,모의고사대비"},
+{t:"[샤봉T] 고양외고 1 심화영어 기말 분석",u:"https://blog.naver.com/myunginbm/224525133305",c:"고양외고",d:"2026-12-21",g:"고양외고,샤봉영어,고양외고내신,고양외고내신영어,고양외고영어수업,백마고양외고,일산고양외고,고양외고전문"},
+{t:"[샤봉T]  고양외고 2 심화영어 기말 분석",u:"https://blog.naver.com/myunginbm/224525122860",c:"고양외고",d:"2026-12-21",g:"고양외고,고양외고학원,고양외고전문학원,고양외고영어학원,고양외고영어전문,고양외고내신,고양외고내신학원"},
+{t:"[백마명인학원] 예비고1·2·3 겨울방학 영어 문법 특강｜마스터 카이T 7회 완성",u:"https://blog.naver.com/myunginbm/224524252027",c:"마스터카이 영어",d:"2026-12-20",g:"백마명인학원,대치명인학원,일산영어학원,백마영어학원,마스터카이,카이T,영문법특강,겨울방학특강,예비고1영어,예비고2영어,예비고3영어,고등영문법,영어서술형,영어내신대비"},
+{t:"27학년도 연세대 논술 4명 최초합격 | 합격생 59명이 말하는 '호연지기 인문논술'의 비밀",u:"https://blog.naver.com/myunginbm/224524251515",c:"인문논술",d:"2026-12-20",g:"이호연,호연지기,호연지기인문논술,인문논술,논술학원,논술합격수기,연세대논술,고려대논술,성균관대논술,한국외대논술,경희대논술,이화여대논술,대치명인학원,백마캠퍼스,일산논술,2028논술,논술개강"},
+{t:"[백마명인학원] 예비고3 수능영어 마스터 카이T 수능반 개강｜수능 등급 확보를 위한 실전 강의",u:"https://blog.naver.com/myunginbm/224524195454",c:"마스터카이 영어",d:"2026-12-20",g:"백마명인학원,대치명인학원,일산영어학원,백마영어학원,예비고3,고3영어,수능영어,마스터카이,카이T,2028학년도수능,수능영어등급향상,겨울방학영어특강"},
+{t:"[한윤재T] 고양국제고 17기 대상 영어 공개강의 실시",u:"https://blog.naver.com/myunginbm/224524094061",c:"하이엔드 영어",d:"2026-12-20",g:"고양국제고,고양국제고영어,고양국제고17기,고양국제고공개강의,한윤재T,하이엔드영어,대치명인학원백마캠퍼스,일산영어학원,특목고영어,예비고1영어"},
+{t:"[백마명인학원] 예비고1 통합사회 겨울방학 8주 완성｜강형종T 개념 GUN-TIME",u:"https://blog.naver.com/myunginbm/224524088484",c:"강형종T",d:"2026-12-20",g:"백마명인학원,대치명인학원,일산명인학원,백마학원가,일산고등학원,예비고1,예비고1통합사회,고1통합사회,통합사회선행,통합사회특강,겨울방학특강,고등내신대비,강형종T,GUNTIME"},
+{t:"[이상영T] 고양국제고 1학년 2학기 기말 수학 분석 | 공통수학2 22문항 중 18문항 적중 리포트",u:"https://blog.naver.com/myunginbm/224523131209",c:"고양국제고",d:"2026-12-19",g:"고양국제고,고양국제고등학교,고양국제고수학,고양국제고1학년,고양국제고내신,고양국제고기말고사,공통수학2,고1수학,고1수학내신,고1기말고사,수학기말분석,수학내신분석,적중리포트,카드뉴스,올림포스,부교재변형,합성함수,역함수,일대일대응,유리함수,무리함수,킬러문항,특목고내신,국제고내신,일산수학학원,고양수학학원,이상영수학,백마명인학원,적중리포트올림포스"},
+{t:"[진교영T] 26년 백마고1 영어 기말고사 분석 | 빈칸 4연속·신유형 7종, 내신 출제 경향 분석",u:"https://blog.naver.com/myunginbm/224523039354",c:"백마고",d:"2026-12-19",g:"백마고,백마고등학교,백마고영어,백마고1학년,백마고내신,백마고기말고사,백마고영어기말,공통영어2,고1영어,고1영어내신,고1기말고사,영어기말분석,영어내신분석,기출분석,중간기말비교,2026학년도2학기,학평기출,고1학평,백마명인학원,진교영T,일산영어학원,일산내신영어,영어내신대비"},
+{t:"[대치명인학원 백마캠퍼스] 김주열T 수능국어 정규반 개강 안내 (12/26 토)",u:"https://blog.naver.com/myunginbm/224523014264",c:"김주열국어",d:"2026-12-19",g:"대치명인학원,백마명인학원,백마캠퍼스,김주열T,김주열국어,수능국어,국어정규반,2028수능,예비고3,고3국어,일산국어학원,일산학원,백마학원,파주국어학원,수능국어학원,국어문법,언어와매체,문학,비문학,EBS연계,겨울방학,수능대비"},
+{t:"[의대를 보낸 엄마의 자녀교육 이야기]예비중2·3 입시전략 설명회",u:"https://blog.naver.com/myunginbm/224522879992",c:"설명회 이야기",d:"2026-12-19",g:""},
+{t:"2026 2학기 기말고사 경향 분석: 24문항 중 22문항이 문법? (홍윤의T)",u:"https://blog.naver.com/myunginbm/224521974961",c:"백마고",d:"2026-12-18",g:""},
+{t:"2026학년도 2학기 기말고사- 백마고2 미적분Ⅰ 출제 경향과 변별 문항 정리 (생각하는 수학)",u:"https://blog.naver.com/myunginbm/224521842206",c:"백마고",d:"2026-12-18",g:""},
+{t:"[백마고2 미적분Ⅰ 기말 100점 전교1등, 시험 전날 직전보강에서 푼 문제가 15번·20번으로 나왔습니다]",u:"https://blog.naver.com/myunginbm/224521665979",c:"백마고",d:"2026-12-18",g:"백마고,백마고2,미적분1,기말고사분석,예비고3,일산수학학원,마두동학원,백마명인학원,대치명인학원백마캠퍼스"},
+{t:"[2028 대입 수리논술] 예비고3 겨울방학 수리논술 개강 | 대치명인학원 백마캠퍼스 이현진T",u:"https://blog.naver.com/myunginbm/224520518580",c:"수리논술",d:"2026-12-17",g:"수리논술,이현진T,이현진수리논술,2028대입,2028수리논술,예비고2,예비고2수리논술,겨울방학특강,수리논술학원,논술학원,대치명인학원,대치명인백마,대치명인학원백마캠퍼스,백마학원,일산수리논술,일산논술학원,수학논술,논술전형,수능최저,대수,미적분1,고1수학,대입논술,모의논술,논술첨삭,2028논술전형,논술전형정리,대학별논술,논술수능최저,예비고3"},
+{t:"[이상영T] 고양국제고·고양외고 수학 내신 대비 전문",u:"https://blog.naver.com/myunginbm/224519146037",c:"이상영T",d:"2026-12-16",g:"백마수학학원,백마학원,대치명인학원,대치명인학원백마캠퍼스,이상영수학,이상영T,고양국제고수학,고양외고수학,고양국제고내신,고양외고내신,특목고수학,특목고내신,특목고수학내신전문,고양시수학학원,일산수학학원,수학교육석사,정교사자격증,공통수학,대수,미적분,확률과통계,수능수학,수학클리닉,고양국제고,고양외고,백마역학원"},
+{t:"고양국제고·저현고·고양외고 수학 기말고사 결과, 생도수학이 숫자로 보여드립니다",u:"https://blog.naver.com/myunginbm/224519097460",c:"생도수학-백승주T",d:"2026-12-16",g:"생도수학,백마명인학원,일산수학학원,고양수학학원,고양국제고,고양국제고수학,저현고,저현고수학,고양외고,고양외고수학,고1수학,고2미적분,내신수학,기말고사대비,겨울방학수학"},
+{t:"[일산 국어 겨울방학 특강] 단어와 형태소 완벽 정리! - 예비고1 대상 김민정T 크리스마스 무료 문법특강",u:"https://blog.naver.com/myunginbm/224519034319",c:"특강 / 공개강의",d:"2026-12-16",g:"백마명인학원,대치명인학원,김정연국어,김정연국어사단,김민정국어,단어와형태소,형태소분석,국어문법,국어문법특강,크리스마스특강,무료문법특강,겨울방학국어,일산국어학원,백마국어학원,마두동국어학원,일산겨울방학특강"},
+{t:"[일산 학생부 관리 특강] 2027 의·약학·SKY 합격생 학생부 분석! J미라클 크리스마스 학생부 PARTY",u:"https://blog.naver.com/myunginbm/224519017563",c:"특강 / 공개강의",d:"2026-12-16",g:"백마명인학원,대치명인학원,J미라클,제이미라클,학생부관리,학생부특강,생기부관리,생활기록부,세특관리,세특주제,자기평가서,진로탐구,의대합격생학생부,SKY합격생학생부,학생부종합전형,일산입시학원,일산입시컨설팅,크리스마스특강"},
+{t:"[일산 예비고2·고3 국어 특강] 김정연T·박소형T 크리스마스 수능 문법특강｜백마명인학원",u:"https://blog.naver.com/myunginbm/224518993841",c:"특강 / 공개강의",d:"2026-12-16",g:"백마명인학원,대치명인학원,김정연국어,박소형국어,크리스마스특강,수능문법,국어문법특강,예비고2국어,예비고3국어,겨울방학국어특강,고등국어,평가원기출,일산국어학원,백마국어학원,마두동국어학원,일산겨울방학특강"},
+{t:"[고양국제고2 수학 기말고사 분석] 미적분Ⅰ 100점 만점 5명, 상위권 11명! 백마명인학원 생도수학",u:"https://blog.naver.com/myunginbm/224518963037",c:"고양국제고",d:"2026-12-16",g:"고양국제고,고양국제고등학교,고양국제고2,고양국제고수학,고양국제고내신,고양국제고기말고사,고양국제고수학시험분석,고국고수학,미적분1,미적분내신,생도수학,예비고3수학,겨울방학수학,일산수학학원,마두동수학학원,백마명인학원,대치명인학원"},
+{t:"[고양국제고1 수학 기말고사 분석] 100점 만점·상위권 18명! 백마명인학원 생도수학",u:"https://blog.naver.com/myunginbm/224518900330",c:"고양국제고",d:"2026-12-16",g:"고양국제고,고양국제고등학교,고양국제고1,고양국제고수학,고양국제고내신,고양국제고기말고사,고양국제고수학시험분석,고국고수학,공통수학2,생도수학,예비고2수학,고양국제고대비,일산수학학원,일산고등수학,마두동수학학원,백마명인학원,대치명인학원"},
+{t:"[백마고1 수학 기말고사 분석] 문재경T 직전보강 14문항 64.8점 적중! 교재 포함 73.3점",u:"https://blog.naver.com/myunginbm/224518882926",c:"백마고",d:"2026-12-16",g:"백마고,백마고등학교,백마고1,백마고수학,백마고내신,백마고기말고사,백마고수학시험분석,공통수학2,수학적중,문재경수학,1PRO문재경수학,예비고2수학,겨울방학수학특강,일산수학학원,마두동수학학원,백마명인학원,대치명인학원"},
+{t:"[진교영T] 백마고2 영어 기말고사 분석 : 중간고사 비교·난이도·어법 킬러 문항 총정리",u:"https://blog.naver.com/myunginbm/224518873665",c:"백마고",d:"2026-12-16",g:"백마고,백마고영어,백마고내신,백마고2학년,백마고기말고사,백마고영어기말,영어,고2영어,고2내신영어,영어기말고사분석,2026기말고사,백마명인학원,일산영어학원,백마영어학원,일산고등영어,진교영T,영어어법,영어내신,겨울방학영어,수능영어"},
+{t:"[백마고1 수학 내신 분석] 2026년 2학기 기말고사 공통수학2, 역함수와 그래프가 등급을 갈랐다!",u:"https://blog.naver.com/myunginbm/224518861202",c:"백마고",d:"2026-12-16",g:"백마고,백마고등학교,백마고1,백마고수학,백마고내신,백마고기말고사,백마고시험분석,공통수학2,고1수학,예비고2수학,일산수학학원,백마수학학원,일산고등수학,백마명인학원,대치명인학원"},
+{t:"[진교영T] 풍동고1 영어 기말고사 분석 : 난이도, 출제 유형, 킬러 문항 총정리",u:"https://blog.naver.com/myunginbm/224518850935",c:"풍동고",d:"2026-12-16",g:"풍동고,풍동고영어,풍동고내신,풍동고1학년,풍동고기말고사,일산영어학원,백마영어학원,백마명인학원,일산고등영어,공통영어2,고1영어,고1내신영어,영어기말고사,2026기말고사,2학기기말고사분석,기말고사분석,영어내신,함축의미,문장삽입,요약문,서논술형,영어서술형,영어어법,고등영어내신대비,수능영어,진교영T,진교영선생님,백마명인,기말고사분석리포트"},
+{t:"[백마고 국어 내신] 2026 백마고1 2학기 기말고사 분석 | 중세 국어 51점, 1등급 컷 80점대 중반 예상",u:"https://blog.naver.com/myunginbm/224517579007",c:"백마고",d:"2026-12-15",g:"백마고,백마고등학교,백마고1,백마고국어,백마고국어내신,백마고기말고사,백마고시험분석,고1국어,고1국어내신,국어시험분석,중세국어,한글맞춤법,일산국어학원,백마명인학원,홍윤의T"},
+{t:"[풍동고 국어 내신] 2026년 풍동고1 2학기 기말고사 분석 | 고난도 외부 지문 18.1점 적중! 백마명인학원 최봉기T",u:"https://blog.naver.com/myunginbm/224517078785",c:"풍동고",d:"2026-12-15",g:"풍동고,풍동고등학교,풍동고국어,풍동고1,풍동고내신,풍동고기말고사,풍동고시험분석,풍동고국어학원,예비고2국어,고2국어,일산국어학원,백마국어학원,백마명인학원,최봉기국어,겨울방학국어특강"},
+{t:"[백마명인학원] 2027 연세대 인문논술 4명 합격! 이호연 인문논술 간담회 안내 (12/21 월 오후 7시)",u:"https://blog.naver.com/myunginbm/224517026276",c:"인문논술",d:"2026-12-15",g:"이호연인문논술,인문논술,인문논술간담회,논술간담회,2028논술,2028수시,연세대논술,연세대인문논술,연고대논술,논술학원,일산논술학원,백마명인학원,대치명인학원,대치명인학원백마캠퍼스,내신5등급제,겨울방학논술,고3논술,N수논술,논술합격"},
+{t:"[1%수학-문재경 T] 백석고1 수학 기말고사 분석",u:"https://blog.naver.com/myunginbm/224512601569",c:"문재경T",d:"2026-12-11",g:""},
+{t:"[생각하는 수학 -윤승중 T] 백석고1 수학 기말고사 분석",u:"https://blog.naver.com/myunginbm/224512505940",c:"백석고",d:"2026-12-11",g:""},
+{t:"[1%수학-문재경 T] 백석고2 수학 기말고사 분석",u:"https://blog.naver.com/myunginbm/224508655172",c:"백석고",d:"2026-12-08",g:""},
+{t:"[생각하는 수학 -윤승중 T] 백석고2 수학 기말고사 분석",u:"https://blog.naver.com/myunginbm/224508750297",c:"백석고",d:"2026-12-08",g:""},
+{t:"[장동주T] 백석고1 영어 기말고사 분석",u:"https://blog.naver.com/myunginbm/224510082686",c:"백석고",d:"2026-12-09",g:""},
+{t:"[박진성 T] 백석고1 국어 기말고사 분석",u:"https://blog.naver.com/myunginbm/224507726915",c:"백석고",d:"2026-12-07",g:""},
+{t:"2026, 2학기 기말고사 정발고1 수학 시험 분석 - 1%수학 , 문재경T",u:"https://blog.naver.com/myunginbm/224504128250",c:"정발고",d:"2026-12-04",g:""},
+{t:"2026, 2학기 기말고사 정발고1 수학 시험 분석 - 생각하는 수학 , 윤승중T",u:"https://blog.naver.com/myunginbm/224503864653",c:"정발고",d:"2026-12-04",g:""},
+{t:"2026, 2학기 기말고사 백신고1 수학 시험 분석 - 1%수학 , 문재경T",u:"https://blog.naver.com/myunginbm/224504131972",c:"백신고",d:"2026-12-04",g:""},
+{t:"2026, 2학기 기말고사 백신고1 국어 시험 분석 - 홍윤의T",u:"https://blog.naver.com/myunginbm/224491997846",c:"백신고",d:"2026-11-25",g:""},
+{t:"[저현고1 수학 내신 분석] 2026 2학기 2차 정기시험 공통수학2 출제 경향 및 성적 상승 사례 공개",u:"https://blog.naver.com/myunginbm/224510219072",c:"저현고",d:"2026-12-09",g:""},
+{t:"[김민정T] 저현고1 국어 기말고사 분석",u:"https://blog.naver.com/myunginbm/224510133667",c:"저현고",d:"2026-12-09",g:""},
+{t:"[진교영T] 저현고2 영어 기말고사 분석",u:"https://blog.naver.com/myunginbm/224510336220",c:"저현고",d:"2026-12-09",g:""},
+{t:"[생각하는 수학 -윤승중 T] 풍동고1 수학 기말고사 분석",u:"https://blog.naver.com/myunginbm/224508795440",c:"풍동고",d:"2026-12-08",g:""},
+{t:"[진교영T] 주엽고1 영어 기말고사 분석",u:"https://blog.naver.com/myunginbm/224512624009",c:"진교영영어",d:"2026-12-11",g:""},
+{t:"[생각하는 수학 -윤승중 T] 화수고1 수학 기말고사 분석",u:"https://blog.naver.com/myunginbm/224512495886",c:"생각하는수학-윤승중T",d:"2026-12-11",g:""},
+{t:"[진교영T] 세원고1 영어 기말고사 분석",u:"https://blog.naver.com/myunginbm/224515740322",c:"세원고",d:"2026-12-14",g:""},
+{t:"[1%수학-문재경 T] 운정고2 수학 기말고사 분석 - 김상욱T",u:"https://blog.naver.com/myunginbm/224512701278",c:"운정고",d:"2026-12-11",g:""},
+{t:"[한윤재T] 고양국제고 1학년 2학기 2차 지필평가 적중 분석 및 대비 전략",u:"https://blog.naver.com/myunginbm/224513227814",c:"고양국제고",d:"2026-12-12",g:""},
+{t:"📢2028 새 수능 통합사회, 8주 완성 | 김성묵T × 이남승T 1/2(토) 개강 | 일산백마명인학원",u:"https://blog.naver.com/myunginbm/224510069365",c:"김성묵T 이남승T",d:"2026-12-09",g:""},
+{t:"📢 [백마명인학원] 2028학년도 수능 통합사회",u:"https://blog.naver.com/myunginbm/224508966017",c:"강형종T",d:"2026-12-08",g:""},
+{t:"MI-올케어 4기 커리큘럼 및 모집 안내",u:"https://blog.naver.com/myunginbm/224499701843",c:"중등",d:"2026-12-01",g:""},
+{t:"📢[일산 백마명인학원] 2027 예비고1 시간표 안내 (국어·영어·수학·탐구 전 과목 라인업)",u:"https://blog.naver.com/myunginbm/224491897649",c:"고1 시간표",d:"2026-11-25",g:""},
+{t:"[샤봉T] 고양외고 입학 필수 준비와 내신 특징 분석",u:"https://blog.naver.com/myunginbm/224490273105",c:"샤봉영어",d:"2026-11-24",g:""},
+{t:"2028·2029학년도 대입지원전략 설명회",u:"https://blog.naver.com/myunginbm/224506409470",c:"설명회 안내",d:"2026-12-06",g:""},
+{t:"[송동일 소장] 예비고1 입시 전략 설명회 : 주요 11개교 고교 선택부터 겨울 방학 학습 전략까지!",u:"https://blog.naver.com/myunginbm/224494802254",c:"설명회 이야기",d:"2026-11-27",g:""},
+];
+
+/* ══════════ 관련 글 자동 추천 — 키워드 사전 ══════════
+   원고에서 찾은 학교·과목·주제 키워드가 글 제목·카테고리·태그(RSS)에 들어간 정도로 점수를 매긴다.
+   w: 학교 10, 과목 5~6, 주제 3~6, 연도·일반 1~2. src는 대소문자 무시 정규식. */
+var REC_KW = [
+  /* 학교 */
+  {id:'goyangoego',  label:'고양외고',   w:14, src:'고양\\s*외(?:고|국어고|국어고등학교)?|외고|외국어고'},
+  {id:'goyanggukje', label:'고양국제고', w:14, src:'고양\\s*국제(?:고|고등학교)?|국제고'},
+  {id:'baekseok',    label:'백석고',     w:14, src:'백석\\s*고'},
+  {id:'baekma',      label:'백마고',     w:14, src:'백마\\s*고'},
+  {id:'baekjin',     label:'백신고',     w:14, src:'백신\\s*고'},
+  {id:'jeongbal',    label:'정발고',     w:14, src:'정발\\s*고'},
+  {id:'jeohyeon',    label:'저현고',     w:14, src:'저현\\s*고'},
+  {id:'pungdong',    label:'풍동고',     w:14, src:'풍동\\s*고'},
+  {id:'hanmin',      label:'한민고',     w:14, src:'한민\\s*고'},
+  {id:'juyeop',      label:'주엽고',     w:14, src:'주엽\\s*고'},
+  {id:'hwasu',       label:'화수고',     w:14, src:'화수\\s*고'},
+  {id:'sewon',       label:'세원고',     w:14, src:'세원\\s*고'},
+  {id:'unjeong',     label:'운정고',     w:14, src:'운정\\s*고'},
+  /* 과목 */
+  {id:'korean',      label:'국어',       w:5,  src:'국어'},
+  {id:'english',     label:'영어',       w:5,  src:'영어'},
+  {id:'math',        label:'수학',       w:5,  src:'수학'},
+  {id:'scienceint',  label:'통합과학',   w:6,  src:'통합\\s*과학'},
+  {id:'science',     label:'과학',       w:4,  src:'과학'},
+  {id:'socialint',   label:'통합사회',   w:6,  src:'통합\\s*사회'},
+  {id:'social',      label:'사회',       w:2,  src:'사회'},
+  {id:'essay',       label:'논술',       w:5,  src:'논술'},
+  {id:'science2',    label:'물리·화학·생명', w:4, src:'물리|화학|생명\\s*과학|지구\\s*과학'},
+  /* 주제 */
+  {id:'pre1',        label:'예비고1',    w:4,  src:'예비\\s*고\\s*1'},
+  {id:'pre2',        label:'예비고2',    w:4,  src:'예비\\s*고\\s*2'},
+  {id:'pre3',        label:'예비고3',    w:4,  src:'예비\\s*고\\s*3'},
+  {id:'premid',      label:'예비중',     w:3,  src:'예비\\s*중'},
+  {id:'g1',          label:'고1',        w:2,  src:'고\\s*1(?!\\d)'},
+  {id:'g2',          label:'고2',        w:2,  src:'고\\s*2(?!\\d)'},
+  {id:'g3',          label:'고3',        w:2,  src:'고\\s*3(?!\\d)'},
+  {id:'grade1',      label:'1학년',      w:2,  src:'1\\s*학년'},
+  {id:'grade2',      label:'2학년',      w:2,  src:'2\\s*학년'},
+  {id:'grade3',      label:'3학년',      w:2,  src:'3\\s*학년'},
+  {id:'winter',      label:'겨울방학',   w:4,  src:'겨울\\s*방학|방학|윈터|winter'},
+  {id:'briefing',    label:'설명회',     w:4,  src:'설명회'},
+  {id:'openclass',   label:'공개강의',   w:4,  src:'공개\\s*강의|무료\\s*강의|무료\\s*특강'},
+  {id:'susi',        label:'수시',       w:4,  src:'수시'},
+  {id:'jeongsi',     label:'정시',       w:4,  src:'정시'},
+  {id:'naesin',      label:'내신',       w:4,  src:'내신'},
+  {id:'final',       label:'기말고사',   w:4,  src:'기말'},
+  {id:'mid',         label:'중간고사',   w:3,  src:'중간\\s*고사'},
+  {id:'exam',        label:'시험',       w:3,  src:'시험'},
+  {id:'mock',        label:'모의고사',   w:3,  src:'모의\\s*고사|모평|학평'},
+  {id:'jeonggi',     label:'지필평가',   w:3,  src:'지필|정기\\s*시험'},
+  {id:'suneung',     label:'수능',       w:3,  src:'수능'},
+  {id:'daeip',       label:'대입',       w:2,  src:'대입'},
+  {id:'timetable',   label:'시간표',     w:4,  src:'시간표'},
+  {id:'special',     label:'특강',       w:3,  src:'특강'},
+  {id:'intensive',   label:'집중반',     w:3,  src:'집중\\s*반'},
+  {id:'recruit',     label:'모집',       w:2,  src:'모집'},
+  {id:'pass',        label:'합격',       w:2,  src:'합격'},
+  {id:'meet',        label:'간담회',     w:3,  src:'간담회'},
+  {id:'allcare',     label:'올케어',     w:6,  src:'올케어'},
+  {id:'y2027',       label:'2027',       w:2,  src:'2027'},
+  {id:'y2028',       label:'2028',       w:2,  src:'2028'},
+  {id:'y2029',       label:'2029',       w:2,  src:'2029'},
+  {id:'commonmath',  label:'공통수학',   w:4,  src:'공통\\s*수학'},
+  {id:'calc',        label:'미적분·기하·확통', w:3, src:'미적분|기하|확률과\\s*통계|확통'},
+  {id:'middle',      label:'중등',       w:3,  src:'중등'},
+  {id:'consult',     label:'상담',       w:2,  src:'상담'},
+  {id:'leveltest',   label:'테스트',     w:2,  src:'테스트'},
+  {id:'curriculum',  label:'커리큘럼',   w:2,  src:'커리큘럼'},
+  {id:'assign',      label:'배정',       w:2,  src:'배정'},
+  {id:'freshman',    label:'신입생',     w:2,  src:'신입생'}
+];
 
 /* ══════════ 유틸 ══════════ */
 function esc(s){
@@ -754,7 +1102,7 @@ var RE = {
 function inline(src, C, inv){
   var s = esc(src);
   var inkC = (inv && inv.ink) || C.ink;
-  var linkC = (inv && inv.link) || C.primary;
+  var linkC = (inv && inv.link) || '#2563EB';   /* 본문 파란 글씨 링크 — 네이버 블로그 링크색 */
   var codes = [];
   s = s.replace(/`([^`]+)`/g, function(m, c){ codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(m, label, url){
@@ -1613,6 +1961,189 @@ function handleEditorPaste(e){
   }
 }
 
+/* ══════════ 관련 글 자동 추천 (대치명인 블로그 blog.naver.com/myunginbm) ══════════
+   원고의 학교명·과목·주제 키워드를 읽어 MYUNGIN_POSTS에서 관련 글을 고른다.
+   원고에 [관련 글 연결: 백석고] 자리가 있으면 그 안의 말을 우선 키워드로 쓴다.
+   - 본문 링크: [제목](주소) → renderBlocks/inline이 파란 글씨 <a>로 바꾼다.
+   - 카드용 주소: 글 맨 아래 '함께 보면 좋은 글' + 단독 URL 줄 → 네이버 에디터에서 Enter 한 번이면 OG 카드. */
+var REC_HEADING = '함께 보면 좋은 글';
+var REC_PH_RE = /\[\s*관련\s*글\s*연결\s*[:：]?\s*([^\]]*)\]/;
+var REC_KW_RE = REC_KW.map(function(k){
+  return { id:k.id, label:k.label, w:k.w, re:new RegExp(k.src, 'i') };
+});
+
+/* 긴 글 제목을 링크 글씨로 쓰기 좋게 다듬는다: 앞 이모지 제거, ' | 부제' 자르기, [ ] → ( ), (강사 T) 꼬리표 제거 */
+function recLabel(t){
+  var s = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
+  var orig = s;
+  s = s.replace(/^[^0-9A-Za-z가-힣(\[]+/, '').trim();
+  var bar = s.indexOf(' | ');
+  if(bar > 4) s = s.slice(0, bar).trim();
+  s = s.replace(/\[/g, '(').replace(/\]/g, ')');
+  s = s.replace(/^\([^)]{1,40}(?:T|티|쌤|선생님|소장)\)\s*/, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  if(!s) s = orig;
+  var arr = Array.from(s);
+  if(arr.length > 58) s = arr.slice(0, 58).join('').trim() + '…';
+  return s;
+}
+
+function recByline(t){
+  var m = String(t || '').match(/^[^\[]*\[([^\]]{1,40})\]/);
+  return m ? m[1].trim() : '';
+}
+function recMetaName(p){
+  var by = p.by || '';
+  if(by && !/명인|백마|학원/.test(by)) return by;
+  return p.c || by || '대치명인 블로그';
+}
+var REC_POSTS = MYUNGIN_POSTS.map(function(p, idx){
+  return {
+    t: p.t, u: p.u, c: p.c, d: p.d, label: recLabel(p.t), by: recByline(p.t), idx: idx,
+    title: String(p.t).toLowerCase(),
+    text: (p.t + ' ' + p.c + ' ' + (p.g || '')).toLowerCase()
+  };
+});
+
+function findRecPlaceholder(text){
+  var src = String(text || '');
+  var m = REC_PH_RE.exec(src);
+  if(!m) return null;
+  var start = m.index, end = start + m[0].length;
+  var ls = src.lastIndexOf('\n', start - 1) + 1;
+  var le = src.indexOf('\n', end);
+  if(le === -1) le = src.length;
+  var standalone = !src.slice(ls, start).trim() && !src.slice(end, le).trim();
+  return { start:start, end:end, raw:m[0], inner:String(m[1] || '').trim(), standalone:standalone, lineStart:ls, lineEnd:le };
+}
+
+function recKeywordLabels(active){
+  var ids = {};
+  active.forEach(function(k){ ids[k.id] = true; });
+  var out = [];
+  active.forEach(function(k){
+    if(k.id === 'science' && ids.scienceint) return;
+    if(k.id === 'social' && ids.socialint) return;
+    if(k.id === 'g1' && ids.pre1) return;
+    if(k.id === 'g2' && ids.pre2) return;
+    if(k.id === 'g3' && ids.pre3) return;
+    if(out.indexOf(k.label) === -1) out.push(k.label);
+  });
+  return out;
+}
+
+function recommendPosts(text){
+  var src = String(text || '');
+  var ph = findRecPlaceholder(src);
+  var norm = src.toLowerCase();
+  var active = [], seen = {};
+  REC_KW_RE.forEach(function(k){
+    if(k.re.test(norm)){ active.push(k); seen[k.id] = true; }
+  });
+  if(ph && ph.inner){
+    var toks = ph.inner.split(/[\s,·/|]+/).filter(function(t){ return t.length >= 2; });
+    toks.forEach(function(tok){
+      var low = tok.toLowerCase();
+      if(seen[low]) return;
+      var covered = active.some(function(k){
+        var lb = String(k.label).toLowerCase();
+        return lb.indexOf(low) !== -1 || low.indexOf(lb) !== -1;
+      });
+      if(covered) return;
+      seen[low] = true;
+      active.push({ id:'ph:' + low, label:tok, w:6, re:null, plain:low });
+    });
+  }
+  var labels = recKeywordLabels(active);
+  var fallbackItems = REC_POSTS.slice(0, 4);
+  if(!active.length){
+    return { items:fallbackItems, keywords:labels, placeholder:ph, fallback:true };
+  }
+  var scored = [];
+  REC_POSTS.forEach(function(p){
+    var s = 0;
+    for(var i = 0; i < active.length; i++){
+      var k = active[i];
+      if(k.re){
+        if(k.re.test(p.title)) s += k.w * 2.0;
+        else if(k.re.test(p.text)) s += k.w;
+      } else if(k.plain){
+        if(p.title.indexOf(k.plain) !== -1) s += k.w * 2.0;
+        else if(p.text.indexOf(k.plain) !== -1) s += k.w;
+      }
+    }
+    if(s > 0) scored.push({ p:p, s:s });
+  });
+  scored.sort(function(a, b){ return (b.s - a.s) || (a.p.idx - b.p.idx); });
+  if(!scored.length){
+    return { items:fallbackItems, keywords:labels, placeholder:ph, fallback:true };
+  }
+  return { items:scored.slice(0, 5).map(function(x){ return x.p; }), keywords:labels, placeholder:ph, fallback:false };
+}
+
+/* 본문에 파란 링크 [제목](주소) 넣기 — 문장 속 [관련 글 연결: …] 자리는 그 자리에서 링크로 바꾼다 */
+function insertRecLink(text, url, label){
+  var src = String(text || '');
+  var link = '[' + label + '](' + url + ')';
+  var ph = findRecPlaceholder(src);
+  if(ph && !ph.standalone){
+    return { text: src.slice(0, ph.start) + link + src.slice(ph.end), changed:true, mode:'placeholder', caret: ph.start + link.length };
+  }
+  if(src.indexOf(link) !== -1) return { text:src, changed:false, reason:'duplicate' };
+  var start = (lastCaret && lastCaret.valid) ? Math.min(lastCaret.start, src.length) : src.length;
+  var end = (lastCaret && lastCaret.valid) ? Math.min(lastCaret.end, src.length) : src.length;
+  if(end < start) end = start;
+  var before = src.slice(0, start), after = src.slice(end);
+  var lead = (before && !/\n\s*$/.test(before)) ? '\n\n' : '';
+  var tail = (after && !/^\s*\n/.test(after)) ? '\n\n' : '';
+  var ins = lead + link + tail;
+  return { text: before + ins + after, changed:true, mode:'caret', caret: (before + ins).length };
+}
+
+/* 글 맨 아래 '함께 보면 좋은 글' + 단독 URL 줄 넣기
+   - 줄 하나짜리 [관련 글 연결: …] 자리는 그 자리를 대신한다(자리 교체).
+   - 이미 '함께 보면 좋은 글' 묶음이 있으면 그 아래에 URL만 이어 붙인다. */
+function addRecCard(text, url){
+  var src = String(text || '').replace(/\r\n?/g, '\n');
+  if(src.indexOf(url) !== -1) return { text:src, changed:false, reason:'duplicate' };
+  var ph = findRecPlaceholder(src);
+  if(ph && ph.standalone){
+    var before = src.slice(0, ph.lineStart).replace(/\s+$/, '');
+    var after = src.slice(ph.lineEnd).replace(/^\n+/, '');
+    var block = REC_HEADING + '\n\n' + url;
+    var out;
+    if(before && after) out = before + '\n\n' + block + '\n\n' + after;
+    else if(before) out = before + '\n\n' + block + '\n';
+    else if(after) out = block + '\n\n' + after;
+    else out = block + '\n';
+    return { text:out, changed:true, mode:'placeholder', replaced:true, caret: out.length };
+  }
+  if(ph && !ph.standalone){
+    var left = src.slice(0, ph.start).replace(/[ \t]+$/, '');
+    var right = src.slice(ph.end).replace(/^[ \t]+/, '');
+    src = left + right;
+  }
+  var lines = src.split('\n');
+  var hi = -1;
+  for(var i = 0; i < lines.length; i++){ if(lines[i].trim() === REC_HEADING) hi = i; }
+  if(hi !== -1){
+    var j = hi + 1, lastUrl = -1;
+    while(j < lines.length){
+      var tr = lines[j].trim();
+      if(!tr){ j++; continue; }
+      if(/^https?:\/\/\S+$/.test(tr)){ lastUrl = j; j++; continue; }
+      break;
+    }
+    if(lastUrl === -1) lines.splice(hi + 1, 0, '', url);
+    else lines.splice(lastUrl + 1, 0, '', url);
+    var out2 = lines.join('\n');
+    return { text: out2, changed:true, mode:'bottom', replaced:false, caret: out2.length };
+  }
+  var base = src.replace(/\s+$/, '');
+  var out3 = (base ? base + '\n\n' : '') + REC_HEADING + '\n\n' + url + '\n';
+  return { text: out3, changed:true, mode:'bottom', replaced:false, caret: out3.length };
+}
+
 /* ══════════ DOM / 상태 ══════════ */
 var editor = document.getElementById('editor');
 var preview = document.getElementById('preview');
@@ -1707,6 +2238,7 @@ function render(){
     preview.innerHTML = '<div class="preview-empty"><strong>아직 원고가 비어 있어요.</strong><span>왼쪽에 마크다운 원고를 붙여넣거나<br>위의 템플릿 버튼을 눌러 예시를 불러와 보세요.</span></div>';
   }
   updateDiagnostics(src);
+  renderRecs();
 }
 
 /* 디자인 형태 전환 — 구조(레이아웃)만 바꾸고 색상은 유지한다 */
@@ -1815,9 +2347,38 @@ function copyAlt(){
   return copyPlainText(altResult.text, '이미지 ALT 문구를 복사했습니다.', '복사에 실패했어요. 직접 선택해 복사해 주세요.');
 }
 
-function copyAiGuide(){
-  var okMsg = 'AI 글쓰기 지침을 복사했습니다. 챗GPT·클로드에 붙여넣고 아우트라인을 이어 적으세요.';
-  return copyPlainText(AI_GUIDE, okMsg, '복사에 실패했어요. 직접 선택해 복사해 주세요.');
+function copyAiGuide(key){
+  var g = AI_GUIDES[key] || AI_GUIDES.exam;
+  var okMsg = '‘' + g.label + '’ AI 글쓰기 지침을 복사했습니다. 챗GPT·클로드에 붙여넣고 맨 아래 [주제]만 바꿔 요청하세요.';
+  return copyPlainText(g.text, okMsg, '복사에 실패했어요. 직접 선택해 복사해 주세요.').then(function(ok){
+    if(ok) markGuideCopied(g.key);
+    return ok;
+  });
+}
+function markGuideCopied(key){
+  var els = document.querySelectorAll('[data-guide="' + key + '"]');
+  for(var i = 0; i < els.length; i++){
+    (function(el){
+      if(el.classList.contains('guide-chip')){
+        if(!el.dataset.label) el.dataset.label = el.textContent.trim();
+        el.textContent = '복사됨 ✓';
+        el.classList.add('is-copied');
+        clearTimeout(el._copyTimer);
+        el._copyTimer = setTimeout(function(){ el.textContent = el.dataset.label; el.classList.remove('is-copied'); }, 1800);
+      } else {
+        el.classList.add('is-copied');
+        clearTimeout(el._copyTimer);
+        el._copyTimer = setTimeout(function(){ el.classList.remove('is-copied'); }, 1600);
+      }
+    })(els[i]);
+  }
+}
+var guidePop = document.getElementById('guidePop');
+function setGuidePop(open){
+  if(!guidePop) return;
+  guidePop.hidden = !open;
+  var gb = document.getElementById('aiGuideBtn');
+  if(gb) gb.setAttribute('aria-expanded', String(!!open));
 }
 
 /* ══════════ 자동 서식 정리 실행 ══════════ */
@@ -1905,13 +2466,151 @@ function setTab(name){
   if(!isEditor) window.scrollTo(0, 0);
 }
 
-/* ══════════ 이벤트 연결 ══════════ */
-editor.addEventListener('input', function(){
+/* ══════════ 관련 글 추천 UI ══════════ */
+var recList = document.getElementById('recList');
+var recMatch = document.getElementById('recMatch');
+var recTip = document.getElementById('recTip');
+var recToggleBtn = document.getElementById('recToggle');
+var recPanel = document.getElementById('recPanel');
+var REC_TIP_DEFAULT = recTip ? recTip.innerHTML : '';
+var recState = { items:[], keywords:[], placeholder:null, fallback:true };
+var recSig = '';
+var recCollapsed = false;
+var lastCaret = { start:0, end:0, valid:false };
+
+function rememberCaret(){
+  try{
+    if(typeof editor.selectionStart === 'number'){
+      lastCaret.start = editor.selectionStart;
+      lastCaret.end = editor.selectionEnd;
+      lastCaret.valid = true;
+    }
+  }catch(e){}
+}
+
+function renderRecs(){
+  var res = recommendPosts(editor.value);
+  recState = res;
+  var phLine = !!(res.placeholder && res.placeholder.standalone);
+  var sig = res.items.map(function(p){ return p.idx; }).join(',') + '|' + res.keywords.join(',') + '|'
+    + (res.placeholder ? (res.placeholder.raw + (res.placeholder.standalone ? '@line' : '@inline')) : '') + '|'
+    + (res.fallback ? 'fallback' : 'match');
+  if(sig !== recSig){
+    recSig = sig;
+    recList.innerHTML = res.items.map(function(p, i){
+      var cardLabel = phLine ? '자리 교체' : '맨 아래 카드 주소';
+      var pickTitle = phLine ? '‘관련 글 연결’ 자리에 ‘함께 보면 좋은 글’과 주소를 넣습니다' : '본문 커서 자리에 파란 글씨 링크로 넣습니다';
+      return '<div class="rec-card" role="listitem" data-idx="' + i + '">'
+        + '<button type="button" class="rec-pick" data-act="pick" title="' + escAttr(p.t) + ' — ' + escAttr(pickTitle) + '"><span class="rec-plus" aria-hidden="true">+</span>' + esc(p.label) + '</button>'
+        + '<span class="rec-meta">' + esc(recMetaName(p)) + ' · ' + esc(p.d) + '</span>'
+        + '<div class="rec-btns">'
+        + '<button type="button" class="rec-btn rec-btn-link" data-act="link" title="본문 커서 자리에 파란 글씨 링크로 넣기">파란 링크</button>'
+        + '<button type="button" class="rec-btn" data-act="card" title="글 맨 아래 ‘함께 보면 좋은 글’에 카드용 주소로 넣기">' + cardLabel + '</button>'
+        + '</div></div>';
+    }).join('');
+  }
+  if(res.placeholder){
+    recMatch.textContent = (phLine ? '자리 감지 ' : '문장 속 자리 감지 ') + res.placeholder.raw;
+    recMatch.style.color = 'var(--warn)';
+  } else if(res.keywords.length){
+    var kwShow = res.keywords.slice(0, 4).join(' · ') + (res.keywords.length > 4 ? ' 외 ' + (res.keywords.length - 4) : '');
+    recMatch.textContent = kwShow + (res.fallback ? ' → 관련 글 없음, 최신 글 4개' : ' → 관련 글 ' + res.items.length + '개');
+    recMatch.style.color = '';
+  } else {
+    recMatch.textContent = '원고 키워드 없음 → 최신 글 4개';
+    recMatch.style.color = '';
+  }
+  if(recTip){
+    if(phLine){
+      recTip.innerHTML = '‘' + esc(res.placeholder.raw) + '’ 자리를 찾았어요. 글 제목(또는 ‘자리 교체’)을 누르면 그 자리가 <b>함께 보면 좋은 글</b> + 주소로 바뀝니다. 붙여넣은 뒤 주소 끝에서 <b>Enter</b> 1번 → 네모 카드.';
+      recTip.classList.add('is-ph');
+    } else {
+      recTip.innerHTML = REC_TIP_DEFAULT;
+      recTip.classList.remove('is-ph');
+    }
+  }
+}
+
+function setRecCollapsed(v){
+  recCollapsed = !!v;
+  if(!recPanel) return;
+  recPanel.classList.toggle('is-collapsed', recCollapsed);
+  recToggleBtn.setAttribute('aria-expanded', String(!recCollapsed));
+  recToggleBtn.textContent = recCollapsed ? '추천 보기' : '접기';
+}
+
+function applyRecEdit(res, msg){
+  if(!res || !res.changed){
+    showToast(msg || '이미 원고에 들어 있는 링크예요.', true);
+    return false;
+  }
+  editor.value = res.text;
+  if(typeof res.caret === 'number'){
+    try{ editor.setSelectionRange(res.caret, res.caret); }catch(e){}
+    lastCaret.start = lastCaret.end = res.caret;
+    lastCaret.valid = true;
+  }
   clearTplActive();
   render();
   saveState();
+  showToast(msg || '관련 글을 넣었습니다.');
+  if(window.matchMedia('(min-width: 900px)').matches){
+    try{ editor.focus({preventScroll:true}); }catch(e2){}
+  }
+  return true;
+}
+
+function handleRecAction(act, p){
+  if(!p) return false;
+  var ph = findRecPlaceholder(editor.value);
+  var label = p.label || recLabel(p.t);
+  if(act === 'pick'){
+    act = ph ? (ph.standalone ? 'card' : 'link') : 'link';
+  }
+  if(act === 'link'){
+    var r = insertRecLink(editor.value, p.u, label);
+    if(!r.changed){
+      showToast(r.reason === 'duplicate' ? '이미 원고에 들어 있는 링크예요.' : '넣을 수 없어요.', true);
+      return false;
+    }
+    var m = (r.mode === 'placeholder') ? '‘관련 글 연결’ 자리를 파란 링크로 바꿨습니다.' : '본문 커서 자리에 파란 링크로 넣었습니다 — 붙여넣으면 파란 글씨 링크가 살아 있어요.';
+    return applyRecEdit(r, m);
+  }
+  if(act === 'card'){
+    var r2 = addRecCard(editor.value, p.u);
+    if(!r2.changed){
+      showToast(r2.reason === 'duplicate' ? '이미 원고에 들어 있는 주소예요.' : '넣을 수 없어요.', true);
+      return false;
+    }
+    var m2 = r2.replaced ? '‘관련 글 연결’ 자리에 카드용 주소를 넣었습니다 — 주소 끝에서 Enter 1번!' : '맨 아래 ‘함께 보면 좋은 글’에 카드용 주소를 넣었습니다 — 주소 끝에서 Enter 1번!';
+    return applyRecEdit(r2, m2);
+  }
+  return false;
+}
+
+/* ══════════ 이벤트 연결 ══════════ */
+editor.addEventListener('input', function(){
+  clearTplActive();
+  rememberCaret();
+  render();
+  saveState();
 });
+editor.addEventListener('keyup', rememberCaret);
+editor.addEventListener('click', rememberCaret);
+editor.addEventListener('select', rememberCaret);
+editor.addEventListener('blur', rememberCaret);
 editor.addEventListener('paste', handleEditorPaste);
+
+/* 관련 글 추천 칩 — 클릭 한 번으로 원고에 삽입 */
+recList.addEventListener('click', function(e){
+  var btn = (e.target && e.target.closest) ? e.target.closest('button[data-act]') : null;
+  if(!btn) return;
+  var card = btn.closest('.rec-card');
+  if(!card) return;
+  var item = recState.items[+card.getAttribute('data-idx')];
+  if(item) handleRecAction(btn.getAttribute('data-act'), item);
+});
+recToggleBtn.addEventListener('click', function(){ setRecCollapsed(!recCollapsed); });
 
 var fmtBtns = document.querySelectorAll('.fmt-btn');
 for(var t = 0; t < fmtBtns.length; t++){
@@ -1935,6 +2634,7 @@ for(var p = 0; p < tplBtns.length; p++){
       var tpl = TEMPLATES[key];
       if(!tpl) return;
       editor.value = tpl.text + '\n';
+      rememberCaret();
       activeTpl = key;
       for(var j = 0; j < tplBtns.length; j++) tplBtns[j].classList.toggle('is-active', tplBtns[j] === btn);
       render();
@@ -1955,12 +2655,31 @@ document.getElementById('copyBtn').addEventListener('click', copyRich);
 document.getElementById('copyBtnMobile').addEventListener('click', copyRich);
 document.getElementById('autoFormatBtn').addEventListener('click', runAutoFormat);
 
-var guideBtns = document.querySelectorAll('.js-ai-guide');
-for(var g = 0; g < guideBtns.length; g++){
+var guideChips = document.querySelectorAll('.guide-chip');
+for(var g = 0; g < guideChips.length; g++){
   (function(btn){
-    btn.addEventListener('click', function(){ copyAiGuide(); });
-  })(guideBtns[g]);
+    btn.addEventListener('click', function(){ copyAiGuide(btn.getAttribute('data-guide')); });
+  })(guideChips[g]);
 }
+var guidePopItems = document.querySelectorAll('.guide-pop-item');
+for(var gp = 0; gp < guidePopItems.length; gp++){
+  (function(btn){
+    btn.addEventListener('click', function(){ copyAiGuide(btn.getAttribute('data-guide')); setGuidePop(false); });
+  })(guidePopItems[gp]);
+}
+var aiGuideBtn = document.getElementById('aiGuideBtn');
+if(aiGuideBtn){
+  aiGuideBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(guidePop) setGuidePop(guidePop.hidden);
+  });
+}
+document.addEventListener('click', function(e){
+  if(guidePop && !guidePop.hidden && !guidePop.contains(e.target)) setGuidePop(false);
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && guidePop && !guidePop.hidden) setGuidePop(false);
+});
 
 altInput.addEventListener('input', updateAlt);
 altInput.addEventListener('keydown', function(e){
@@ -2021,6 +2740,8 @@ if(window.ResizeObserver){
   applyThemeUI();
   updateAlt();
   syncHeadH();
+  if(window.innerWidth < 900 && window.innerHeight < 740) setRecCollapsed(true);
+  rememberCaret();
   render();
   saveState();
 })();
@@ -2034,6 +2755,8 @@ window.NBFormatter = {
   COLOR_ORDER: COLOR_ORDER,
   TEMPLATES: TEMPLATES,
   AI_GUIDE: AI_GUIDE,
+  AI_GUIDES: AI_GUIDES,
+  AI_GUIDE_ORDER: AI_GUIDE_ORDER,
   renderBlocks: renderBlocks,
   analyze: analyze,
   makeAlt: makeAlt,
@@ -2047,7 +2770,16 @@ window.NBFormatter = {
   copyRich: copyRich,
   copyAiGuide: copyAiGuide,
   applyFormat: applyFormat,
-  applyColor: applyColor
+  applyColor: applyColor,
+  MYUNGIN_POSTS: MYUNGIN_POSTS,
+  REC_KW: REC_KW,
+  REC_HEADING: REC_HEADING,
+  recommendPosts: recommendPosts,
+  recLabel: recLabel,
+  findRecPlaceholder: findRecPlaceholder,
+  insertRecLink: insertRecLink,
+  addRecCard: addRecCard,
+  handleRecAction: handleRecAction
 };
 })();
 </script>
