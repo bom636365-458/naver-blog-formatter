@@ -1015,6 +1015,21 @@ function renderQA(S, qText, aLines, hasA, C, qn){
   return tOpen + '<tr>' + qc + '</tr>' + (hasA ? '<tr>' + ac + '</tr>' : '') + tClose;
 }
 
+/* 목록 → 일반 <p> 문단 + 실제 기호 문자
+   스마트에디터 ONE은 <ul>/<ol>을 붙여넣으면 점(•)·번호가 왼쪽 끝에 고정되고
+   글자만 가운데 정렬로 밀려 뚝 떨어진다. 사용자가 직접 타이핑한 것처럼
+   '• ' 또는 '1. '을 문단 글자 안에 직접 넣으면 왼쪽·가운데 정렬 어디서든
+   기호가 글자 바로 앞에 붙는다. 리스트 태그는 쓰지 않는다. */
+function renderList(isUl, items, C, BODY){
+  var total = items.length;
+  return items.map(function(t, idx){
+    var marker = isUl ? '• ' : (idx + 1) + '. ';
+    var mt = idx === 0 ? '12px' : '0';
+    var mb = idx === total - 1 ? '18px' : '8px';
+    return '<p align="left" style="margin:' + mt + ' 0 ' + mb + ';text-align:left;font-size:16px;line-height:1.78;letter-spacing:-0.01em;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + marker + inline(t, C) + '</p>';
+  }).join('');
+}
+
 function renderBlocks(src, shapeKey, colorKey){
   if(shapeKey && typeof shapeKey === 'object'){
     colorKey = shapeKey.color || colorKey;
@@ -1116,11 +1131,7 @@ function renderBlocks(src, shapeKey, colorKey){
         items.push(mm[1].trim());
         i++;
       }
-      var tag = isUl ? 'ul' : 'ol';
-      var lst = isUl ? 'list-style-type:disc;' : 'list-style-type:decimal;';
-      out.push('<' + tag + ' align="left" style="margin:12px 0 18px;padding-left:22px;' + lst + '">' + items.map(function(t){
-        return '<li align="left" style="margin:0 0 8px;text-align:left;font-size:16px;line-height:1.78;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + inline(t, C) + '</li>';
-      }).join('') + '</' + tag + '>');
+      out.push(renderList(isUl, items, C, BODY));
       continue;
     }
 
