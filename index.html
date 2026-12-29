@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f1eb">
 <title>네이버 블로그 서식 변환기 · 스마트에디터 ONE 붙여넣기용</title>
-<meta name="description" content="대치명인 백마캠퍼스 팀 공용 네이버 블로그 서식 변환기. AI가 쓴 원고를 붙여넣으면 디자인 형태 6종(정석 세로바·매거진 중앙·넘버링 리포트·풀배너 카드·투톤 라벨 2열·형광펜 노트)과 색상 5종을 골라 스마트에디터 ONE에 표·박스·질문형 소제목·구분선이 살아 있는 서식으로 바꿔 줍니다. 본문 파란 글씨 링크·글 맨 아래 미리보기 카드용 주소·대치명인 블로그(myunginbm) 관련 글 자동 추천·글 성격 4종(시험분석·학교안내·입시정보·설명회·모집) AI 글쓰기 지침 복사·자동 서식 정리 포함. 원고는 브라우저 밖으로 전송되지 않습니다.">
+<meta name="description" content="대치명인 백마캠퍼스 팀 공용 네이버 블로그 서식 변환기. AI가 쓴 원고를 붙여넣으면 디자인 형태 6종(정석 세로바·매거진 중앙·넘버링 리포트·풀배너 카드·투톤 라벨 2열·형광펜 노트)과 색상 5종을 골라 스마트에디터 ONE에 표·박스·질문형 소제목·구분선이 살아 있는 서식으로 바꿔 줍니다. 형광펜 하이라이트(==강조==·소제목 형광펜), 포인트 글씨색, 한 문장 한 줄 끊어쓰기와 가운데 정렬, myunginbm 76편 분석 기반 빠른 블록(학원 문의·오시는 길·체크리스트·커리큘럼 표), 본문 파란 글씨 링크·글 맨 아래 미리보기 카드용 주소·대치명인 블로그(myunginbm) 관련 글 자동 추천·글 성격 4종 AI 글쓰기 지침 복사·자동 서식 정리 포함. 원고는 브라우저 밖으로 전송되지 않습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a5f'/%3E%3Cpath d='M16 48 38 26' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M41 11l3.2 8.8L53 23l-8.8 3.2L41 35l-3.2-8.8L29 23l8.8-3.2z' fill='white'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -166,6 +166,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
 .tool-btn svg{width:14px;height:14px;flex:0 0 auto;}
 .tool-btn-guide{border-color:var(--border-soft);background:var(--tint);color:var(--accent);}
 .tool-btn-guide:hover{background:var(--tint2);border-color:var(--accent);}
+.tool-btn-mini{font-size:12px;padding:5px 9px;border-radius:8px;}
+.tool-btn-mini .hl-key{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--accent);}
+.edit-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:0 16px 8px;min-width:0;}
+.edit-row .tool-label{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;letter-spacing:-.01em;}
+.edit-divider{width:1px;height:16px;background:var(--line);margin:0 3px;flex:0 0 auto;}
+.point-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--ink-2);padding:4px 8px;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s;}
+.point-chip:hover{border-color:var(--accent);color:var(--accent);}
+.point-chip .pc-dot{width:9px;height:9px;border-radius:50%;background:var(--pc);flex:0 0 auto;}
+.opt-chip{border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--muted);padding:5px 10px;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s;}
+.opt-chip:hover{border-color:var(--accent);color:var(--accent);}
+.opt-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+.qb-details{width:100%;border-top:1px dashed var(--line-2);padding:2px 16px 8px;}
+.qb-details summary{cursor:pointer;font-size:11.5px;font-weight:800;color:var(--muted);list-style:none;padding:5px 0 2px;display:flex;align-items:center;gap:5px;}
+.qb-details summary::-webkit-details-marker{display:none;}
+.qb-details summary::before{content:'▸';color:var(--accent);font-size:12px;line-height:1;}
+.qb-details[open] summary::before{content:'▾';}
+.qb-details summary:hover{color:var(--accent);}
+.qb-row{display:flex;flex-wrap:wrap;gap:5px;padding-top:4px;}
+.qb-btn{border:1px solid var(--border-soft);background:var(--tint);color:var(--accent);border-radius:9px;font-size:11.5px;font-weight:800;padding:5px 9px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .08s;}
+.qb-btn:hover{background:var(--tint2);border-color:var(--accent);}
+.qb-btn:active{transform:translateY(1px);}
 .guide-group{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;}
 .guide-group-label{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;margin-right:1px;}
 .guide-group-label svg{width:13px;height:13px;color:var(--accent);flex:0 0 auto;}
@@ -314,7 +335,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
   .pane.active{display:block;}
   .pane-result.active{display:flex;}
   .layout{padding-top:12px;padding-bottom:84px;}
-  .editor-card{height:calc(100dvh - var(--headH) - 166px);min-height:340px;}
+  .editor-card{height:auto;min-height:340px;}
+  .editor-card .editor-area{min-height:150px;}
 }
 
 @media (max-width:760px){
@@ -344,6 +366,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
   .editor-sub{display:none;}
   .editor-tools{padding:5px 14px 7px;gap:5px;}
   .tool-btn{font-size:12px;padding:7px 9px;}
+  .tool-btn-mini{font-size:11.5px;padding:5px 8px;}
+  .edit-row{padding:0 14px 7px;gap:4px;}
+  .qb-details{padding:2px 14px 7px;}
+  .qb-details summary{font-size:11px;}
+  .qb-btn{font-size:11px;padding:5px 8px;}
   .md-help{padding:0 14px 6px;gap:2px 8px;font-size:10.5px;}
   .md-item code{font-size:10px;}
   .editor-area{font-size:16px;padding:4px 14px 12px;}
@@ -398,7 +425,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
           <span>AI 지침 복사</span>
         </button>
         <div class="guide-pop" id="guidePop" role="menu" aria-label="글 성격별 AI 글쓰기 지침" hidden>
-          <p class="guide-pop-title">어떤 글인가요? 누르면 그 글에 맞는 지침이 바로 복사됩니다<br><span style="font-weight:700;color:var(--accent);">줄바꿈(1~2문장)·깔끔한 기호 OK·수식 코드 금지 포함</span></p>
+          <p class="guide-pop-title">어떤 글인가요? 누르면 그 글에 맞는 지침이 바로 복사됩니다<br><span style="font-weight:700;color:var(--accent);">한 줄 한 문장(25~35자)·깔끔한 기호 OK·수식 코드 금지 포함</span></p>
           <button type="button" class="guide-pop-item" role="menuitem" data-guide="exam"><b>① 시험분석형</b><span>난이도 결론 → 문항·단원 비교 표 먼저 → 틀린 이유·경험 근거 → 대비 전략 → Q&amp;A</span></button>
           <button type="button" class="guide-pop-item" role="menuitem" data-guide="school"><b>② 학교안내형</b><span>학교 특징 → 과목별 특징 목록 → 학사·시험 일정 표 → 핵심 요약 → Q&amp;A</span></button>
           <button type="button" class="guide-pop-item" role="menuitem" data-guide="info"><b>③ 입시정보·체크형</b><span>핵심 변화 → Q&amp;A 먼저 → 비교·체크 표 → 핵심 요약 → 단계별 체크</span></button>
@@ -478,11 +505,40 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
           <button type="button" class="guide-chip" data-guide="info" title="입시정보·체크형 — 핵심 변화 → Q&amp;A 먼저 → 비교·체크 표 → 핵심 요약 → 단계별 체크">③ 입시정보</button>
           <button type="button" class="guide-chip" data-guide="event" title="설명회·모집형 — 일정·대상 표 맨 앞 → 커리큘럼·관리 방식 목록 → 신청 주의사항 → Q&amp;A">④ 설명회·모집</button>
         </div>
-        <button type="button" class="tool-btn" id="autoFormatBtn" title="일반 줄글·엑셀 표(TSV)를 마크다운 서식으로 자동 정리 — 긴 문단은 1~2문장씩 나누고 LaTeX 수식 코드도 정리">
+        <button type="button" class="tool-btn" id="autoFormatBtn" title="일반 줄글·엑셀 표(TSV)를 마크다운 서식으로 자동 정리 — 한 줄에 한 문장, 40자 넘는 문장은 쉼표·연결어미에서 한 호흡(25~35자)씩 나누고 LaTeX 수식 코드도 정리">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 4-4"/></svg>
           <span>자동 서식 정리</span>
         </button>
       </div>
+      <div class="edit-row" role="group" aria-label="형광펜과 글씨색">
+        <button type="button" class="tool-btn tool-btn-mini" id="hlWrapBtn" title="선택한 글자를 형광펜 하이라이트로 감쌉니다 (==텍스트==)"><span class="hl-key">==</span>하이라이트<span class="hl-key">==</span></button>
+        <span class="edit-divider" aria-hidden="true"></span>
+        <span class="tool-label">글씨색</span>
+        <button type="button" class="point-chip" data-point="theme" title="선택한 글자를 테마 대표 색 글씨로"><span class="pc-dot" style="--pc:var(--accent)"></span>테마색</button>
+        <button type="button" class="point-chip" data-point="pink" title="선택한 글자를 핑크 #FF008C 글씨로"><span class="pc-dot" style="--pc:#FF008C"></span>핑크</button>
+        <button type="button" class="point-chip" data-point="blue" title="선택한 글자를 파랑 #0078CB 글씨로"><span class="pc-dot" style="--pc:#0078CB"></span>파랑</button>
+        <button type="button" class="point-chip" data-point="red" title="선택한 글자를 빨강 #FF0010 글씨로"><span class="pc-dot" style="--pc:#FF0010"></span>빨강</button>
+        <button type="button" class="point-chip" data-point="orange" title="선택한 글자를 주황 #FF9300 글씨로"><span class="pc-dot" style="--pc:#FF9300"></span>주황</button>
+        <button type="button" class="point-chip" data-point="teal" title="선택한 글자를 청록 #009D91 글씨로"><span class="pc-dot" style="--pc:#009D91"></span>청록</button>
+      </div>
+      <div class="edit-row" role="group" aria-label="서식 옵션">
+        <span class="tool-label">옵션</span>
+        <button type="button" class="opt-chip" id="optHlSubBtn" aria-pressed="false" title="##·###·■ 소제목에 테마에 맞는 연한 형광펜 배경을 칠합니다">형광펜 소제목</button>
+        <button type="button" class="opt-chip" id="optStrongBtn" aria-pressed="false" title="**강조** 글씨를 검정 대신 테마 대표 색으로 바꿉니다">**강조** = 테마색</button>
+        <button type="button" class="opt-chip" id="optCenterBtn" aria-pressed="false" title="본문 문단과 목록을 실제 블로그처럼 가운데 정렬합니다">본문 가운데 정렬</button>
+      </div>
+      <details class="qb-details" id="qbDetails">
+        <summary>빠른 블록 넣기 — 학원 문의·오시는 길 · 추천 대상 · 체크리스트 · 커리큘럼 표 · 구분선 (76편 분석)</summary>
+        <div class="qb-row" role="group" aria-label="빠른 블록">
+          <button type="button" class="qb-btn" data-quick="footer" title="학원 상담 문의·문자 예약·오시는 길·리틀리 주소를 원고에 넣습니다">📍 학원 문의·오시는 길</button>
+          <button type="button" class="qb-btn" data-quick="recommend" title="‘이런 학생에게 추천합니다’ + ✅ 체크 항목">✅ 추천 대상</button>
+          <button type="button" class="qb-btn" data-quick="checklist" title="✔ 체크리스트 항목">✔ 체크리스트</button>
+          <button type="button" class="qb-btn" data-quick="summary" title="📌 3줄 요약">📌 3줄 요약</button>
+          <button type="button" class="qb-btn" data-quick="curriculum" title="📚 회차별 커리큘럼 표">📚 회차별 커리큘럼 표</button>
+          <button type="button" class="qb-btn" data-quick="faq" title="자주 묻는 질문 (Q./A.)">❓ 자주 묻는 질문</button>
+          <button type="button" class="qb-btn" data-quick="divider" title="구분선 ---">구분선</button>
+        </div>
+      </details>
       <div class="md-help" aria-label="지원 문법">
         <span class="md-item"><code>#</code> 제목</span>
         <span class="md-item"><code>##</code> 질문형 소제목</span>
@@ -491,6 +547,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px so
         <span class="md-item"><code>&gt;</code> 핵심박스</span>
         <span class="md-item"><code>-</code> 목록</span>
         <span class="md-item"><code>**강조**</code></span>
+        <span class="md-item"><code>==형광펜==</code></span>
+        <span class="md-item"><code>■ 소제목</code></span>
         <span class="md-item"><code>---</code> 구분선</span>
         <span class="md-item"><code>Q.</code> / <code>A.</code></span>
         <span class="md-item"><code>[제목](주소)</code> 파란 링크</span>
@@ -611,13 +669,28 @@ var SHAPES = {
 var FORMAT_ORDER = ['classic','magazine','numbered','banner','twotone','highlight'];
 
 var COLORS = {
-  navy:     { name:'네이비', primary:'#1e3a5f', tint:'#edf2f8', tint2:'#f7f9fc', border:'#cfdbe8', ink:'#14202c', body:'#25313d', hr:'#d7dee7' },
-  burgundy: { name:'버건디', primary:'#7f1d1d', tint:'#fbeeec', tint2:'#fdf7f6', border:'#e3c3c1', ink:'#3b0d0d', body:'#3f2323', hr:'#e2c4c1' },
-  green:    { name:'딥그린', primary:'#1b4332', tint:'#e8f3ed', tint2:'#f5faf7', border:'#b9d6c6', ink:'#10241a', body:'#1f3a2c', hr:'#c3d9cc' },
-  charcoal: { name:'차콜',   primary:'#1f2937', tint:'#f3f4f6', tint2:'#fafafa', border:'#d1d5db', ink:'#111827', body:'#1f2937', hr:'#d1d5db' },
-  brown:    { name:'브라운', primary:'#5c4033', tint:'#f4ece5', tint2:'#fbf7f3', border:'#dcc9bb', ink:'#31211a', body:'#3d2d25', hr:'#ddccc0' }
+  navy:     { name:'네이비', primary:'#1e3a5f', tint:'#edf2f8', tint2:'#f7f9fc', border:'#cfdbe8', ink:'#14202c', body:'#25313d', hr:'#d7dee7', hl:'#cfe6fb' },
+  burgundy: { name:'버건디', primary:'#7f1d1d', tint:'#fbeeec', tint2:'#fdf7f6', border:'#e3c3c1', ink:'#3b0d0d', body:'#3f2323', hr:'#e2c4c1', hl:'#f9d3cf' },
+  green:    { name:'딥그린', primary:'#1b4332', tint:'#e8f3ed', tint2:'#f5faf7', border:'#b9d6c6', ink:'#10241a', body:'#1f3a2c', hr:'#c3d9cc', hl:'#c9efdb' },
+  charcoal: { name:'차콜',   primary:'#1f2937', tint:'#f3f4f6', tint2:'#fafafa', border:'#d1d5db', ink:'#111827', body:'#1f2937', hr:'#d1d5db', hl:'#dfe5ec' },
+  brown:    { name:'브라운', primary:'#5c4033', tint:'#f4ece5', tint2:'#fbf7f3', border:'#dcc9bb', ink:'#31211a', body:'#3d2d25', hr:'#ddccc0', hl:'#f3e2cf' }
 };
 var COLOR_ORDER = ['navy','burgundy','green','charcoal','brown'];
+
+/* ══════════ 포인트 글씨색 — myunginbm 76편에서 가장 많이 쓴 강조 색 그대로 ══════════ */
+var POINT_COLORS = {
+  theme:  { name:'테마색', hex:null },
+  pink:   { name:'핑크',   hex:'#FF008C' },
+  blue:   { name:'파랑',   hex:'#0078CB' },
+  red:    { name:'빨강',   hex:'#FF0010' },
+  orange: { name:'주황',   hex:'#FF9300' },
+  teal:   { name:'청록',   hex:'#009D91' }
+};
+
+/* 서식 옵션 (localStorage에 함께 저장) */
+var optHighlightSub = false;   /* 형광펜 소제목 — ##·###·■ 소제목에 테마 형광펜 배경 */
+var optStrongTheme = false;    /* **강조** 글씨를 테마 대표 색으로 */
+var optCenter = false;         /* 본문 문단·목록 가운데 정렬 (실제 블로그 63%가 중앙 정렬) */
 
 /* ══════════ 템플릿 4종 ══════════ */
 var TEMPLATES = {
@@ -796,11 +869,11 @@ var AI_GUIDES = {
       "4. 경험 근거 + 기준 날짜: 본문 안에 실제 경험·관찰·수치·기간이 드러나는 근거 문장과, 정보의 시점을 밝히는 기준 날짜(OO년 OO월 기준) 반드시 포함",
       "5. 핵심 요약 박스 (>): > 문장 형식으로 꼭 기억해야 할 핵심 결론이나 주의사항 1~2개 작성",
       "6. 비교·정리 표 (### + | |): 비교·일정·기준·체크리스트 등 표로 정리할 내용은 반드시 ### 작은 제목 아래 마크다운 표(| 열1 | 열2 | / |---|---|)로 1개 이상 작성",
-      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시",
+      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시. 특히 강조할 구절은 ==형광펜==으로 감싸기",
       "8. 사진 대체텍스트: 본문 중 사진이나 캡처가 들어갈 자리마다 [사진 설명: ...] 형태로 대체텍스트 문구 표시. 폰 기준 4~5줄마다 사진이나 표가 들어가도록 배치",
       "9. 구분선 (---)과 자주 묻는 질문 (Q. / A.): 본문 아래 --- 구분선을 넣고, Q. 질문 / A. 답변 쌍 2~3개 작성",
       "10. 연관 글 연결 & 태그: 글 맨 아래에 [관련 글 연결: ...] 자리 1~2개와, 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그 형태) 작성",
-      "11. 문장 호흡과 줄바꿈: 한 문단에 여러 문장을 길게 이어 쓰지 마세요. 1~2문장마다 줄을 바꾸고, 문단 사이에는 빈 줄을 넣어 여백을 두세요. 휴대폰에서 시원하게 읽히도록 짧게 끊어 씁니다.",
+      "11. 문장 호흡과 줄바꿈: 한 줄에 한 문장만 쓰세요. 한 문장은 25~35자 내외의 짧은 호흡으로 끊어 쓰고, 3줄 이상 문장을 뭉쳐 쓰지 마세요. 문단 사이에는 빈 줄을 넣어 여백을 두고, 휴대폰에서 시원하게 읽히도록 짧게 끊어 씁니다.",
       "12. 기호·이모지: ■, 📍, 📖, ❌, → 같은 깔끔한 기호·이모지는 항목을 구분할 때 가독성을 높여 주므로 항목 앞이나 글 사이에 활용해도 됩니다.",
       "13. 수식 표기: \\( ... \\), $ ... $ 같은 LaTeX 수식 코드는 절대 쓰지 마세요. 수식은 x² - 5x + 6 = 0처럼 일반 문자와 기호(², ≤, ×, ÷, → 등)로만 작성하세요.",
       "",
@@ -834,11 +907,11 @@ var AI_GUIDES = {
       "4. 경험 근거 + 기준 날짜: 본문 안에 실제 경험·관찰·수치·기간이 드러나는 근거 문장과, 정보의 시점을 밝히는 기준 날짜(OO년 OO월 기준) 반드시 포함",
       "5. 핵심 요약 박스 (>): > 문장 형식으로 꼭 기억해야 할 핵심 결론이나 주의사항 1~2개 작성",
       "6. 비교·정리 표 (### + | |): 비교·일정·기준·체크리스트 등 표로 정리할 내용은 반드시 ### 작은 제목 아래 마크다운 표(| 열1 | 열2 | / |---|---|)로 1개 이상 작성",
-      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시",
+      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시. 특히 강조할 구절은 ==형광펜==으로 감싸기",
       "8. 사진 대체텍스트: 본문 중 사진이나 캡처가 들어갈 자리마다 [사진 설명: ...] 형태로 대체텍스트 문구 표시. 폰 기준 4~5줄마다 사진이나 표가 들어가도록 배치",
       "9. 구분선 (---)과 자주 묻는 질문 (Q. / A.): 본문 아래 --- 구분선을 넣고, Q. 질문 / A. 답변 쌍 2~3개 작성",
       "10. 연관 글 연결 & 태그: 글 맨 아래에 [관련 글 연결: ...] 자리 1~2개와, 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그 형태) 작성",
-      "11. 문장 호흡과 줄바꿈: 한 문단에 여러 문장을 길게 이어 쓰지 마세요. 1~2문장마다 줄을 바꾸고, 문단 사이에는 빈 줄을 넣어 여백을 두세요. 휴대폰에서 시원하게 읽히도록 짧게 끊어 씁니다.",
+      "11. 문장 호흡과 줄바꿈: 한 줄에 한 문장만 쓰세요. 한 문장은 25~35자 내외의 짧은 호흡으로 끊어 쓰고, 3줄 이상 문장을 뭉쳐 쓰지 마세요. 문단 사이에는 빈 줄을 넣어 여백을 두고, 휴대폰에서 시원하게 읽히도록 짧게 끊어 씁니다.",
       "12. 기호·이모지: ■, 📍, 📖, ❌, → 같은 깔끔한 기호·이모지는 항목을 구분할 때 가독성을 높여 주므로 항목 앞이나 글 사이에 활용해도 됩니다.",
       "13. 수식 표기: \\( ... \\), $ ... $ 같은 LaTeX 수식 코드는 절대 쓰지 마세요. 수식은 x² - 5x + 6 = 0처럼 일반 문자와 기호(², ≤, ×, ÷, → 등)로만 작성하세요.",
       "",
@@ -872,11 +945,11 @@ var AI_GUIDES = {
       "4. 경험 근거 + 기준 날짜: 본문 안에 실제 경험·관찰·수치·기간이 드러나는 근거 문장과, 정보의 시점을 밝히는 기준 날짜(OO년 OO월 기준) 반드시 포함",
       "5. 핵심 요약 박스 (>): > 문장 형식으로 꼭 기억해야 할 핵심 결론이나 주의사항 1~2개 작성",
       "6. 비교·정리 표 (### + | |): 비교·일정·기준·체크리스트 등 표로 정리할 내용은 반드시 ### 작은 제목 아래 마크다운 표(| 열1 | 열2 | / |---|---|)로 1개 이상 작성",
-      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시",
+      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시. 특히 강조할 구절은 ==형광펜==으로 감싸기",
       "8. 사진 대체텍스트: 본문 중 사진이나 캡처가 들어갈 자리마다 [사진 설명: ...] 형태로 대체텍스트 문구 표시. 폰 기준 4~5줄마다 사진이나 표가 들어가도록 배치",
       "9. 구분선 (---)과 자주 묻는 질문 (Q. / A.): 본문 아래 --- 구분선을 넣고, Q. 질문 / A. 답변 쌍 2~3개 작성",
       "10. 연관 글 연결 & 태그: 글 맨 아래에 [관련 글 연결: ...] 자리 1~2개와, 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그 형태) 작성",
-      "11. 문장 호흡과 줄바꿈: 한 문단에 여러 문장을 길게 이어 쓰지 마세요. 1~2문장마다 줄을 바꾸고, 문단 사이에는 빈 줄을 넣어 여백을 두세요. 휴대폰에서 시원하게 읽히도록 짧게 끊어 씁니다.",
+      "11. 문장 호흡과 줄바꿈: 한 줄에 한 문장만 쓰세요. 한 문장은 25~35자 내외의 짧은 호흡으로 끊어 쓰고, 3줄 이상 문장을 뭉쳐 쓰지 마세요. 문단 사이에는 빈 줄을 넣어 여백을 두고, 휴대폰에서 시원하게 읽히도록 짧게 끊어 씁니다.",
       "12. 기호·이모지: ■, 📍, 📖, ❌, → 같은 깔끔한 기호·이모지는 항목을 구분할 때 가독성을 높여 주므로 항목 앞이나 글 사이에 활용해도 됩니다.",
       "13. 수식 표기: \\( ... \\), $ ... $ 같은 LaTeX 수식 코드는 절대 쓰지 마세요. 수식은 x² - 5x + 6 = 0처럼 일반 문자와 기호(², ≤, ×, ÷, → 등)로만 작성하세요.",
       "",
@@ -910,11 +983,11 @@ var AI_GUIDES = {
       "4. 경험 근거 + 기준 날짜: 본문 안에 실제 경험·관찰·수치·기간이 드러나는 근거 문장과, 정보의 시점을 밝히는 기준 날짜(OO년 OO월 기준) 반드시 포함",
       "5. 핵심 요약 박스 (>): > 문장 형식으로 꼭 기억해야 할 핵심 결론이나 주의사항 1~2개 작성",
       "6. 비교·정리 표 (### + | |): 비교·일정·기준·체크리스트 등 표로 정리할 내용은 반드시 ### 작은 제목 아래 마크다운 표(| 열1 | 열2 | / |---|---|)로 1개 이상 작성",
-      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시",
+      "7. 목록 (-)과 강조 (**단어**): 단계·순서·체크 항목은 - 항목 목록으로 쓰고, 핵심 단어는 **강조** 표시. 특히 강조할 구절은 ==형광펜==으로 감싸기",
       "8. 사진 대체텍스트: 본문 중 사진이나 캡처가 들어갈 자리마다 [사진 설명: ...] 형태로 대체텍스트 문구 표시. 폰 기준 4~5줄마다 사진이나 표가 들어가도록 배치",
       "9. 구분선 (---)과 자주 묻는 질문 (Q. / A.): 본문 아래 --- 구분선을 넣고, Q. 질문 / A. 답변 쌍 2~3개 작성",
       "10. 연관 글 연결 & 태그: 글 맨 아래에 [관련 글 연결: ...] 자리 1~2개와, 본문에 실제로 쓴 단어 기준 태그 5개 이내(#태그 형태) 작성",
-      "11. 문장 호흡과 줄바꿈: 한 문단에 여러 문장을 길게 이어 쓰지 마세요. 1~2문장마다 줄을 바꾸고, 문단 사이에는 빈 줄을 넣어 여백을 두세요. 휴대폰에서 시원하게 읽히도록 짧게 끊어 씁니다.",
+      "11. 문장 호흡과 줄바꿈: 한 줄에 한 문장만 쓰세요. 한 문장은 25~35자 내외의 짧은 호흡으로 끊어 쓰고, 3줄 이상 문장을 뭉쳐 쓰지 마세요. 문단 사이에는 빈 줄을 넣어 여백을 두고, 휴대폰에서 시원하게 읽히도록 짧게 끊어 씁니다.",
       "12. 기호·이모지: ■, 📍, 📖, ❌, → 같은 깔끔한 기호·이모지는 항목을 구분할 때 가독성을 높여 주므로 항목 앞이나 글 사이에 활용해도 됩니다.",
       "13. 수식 표기: \\( ... \\), $ ... $ 같은 LaTeX 수식 코드는 절대 쓰지 마세요. 수식은 x² - 5x + 6 = 0처럼 일반 문자와 기호(², ≤, ×, ÷, → 등)로만 작성하세요.",
       "",
@@ -1103,6 +1176,7 @@ function escAttr(s){ return esc(s).replace(/'/g,'&#39;'); }
 var RE = {
   h: /^(#{1,3})\s+(.+?)\s*#*\s*$/,
   hr: /^\s*(-{3,}|\*{3,}|_{3,})\s*$/,
+  hr2: /^\s*[━─═]{3,}\s*$/,
   quote: /^\s*>\s?(.*)$/,
   ul: /^\s*[-*+]\s+(.+)$/,
   ol: /^\s*\d{1,2}[.)]\s+(.+)$/,
@@ -1166,25 +1240,38 @@ function cleanLatex(s){
   return t;
 }
 
-/* ══════════ 인라인 마크다운 ══════════ */
+/* ══════════ 인라인 마크다운 ══════════
+   · **단어** → 강조 (‘**강조** = 테마색’ 옵션을 켜면 테마 대표 색 글씨)
+   · ==단어== → 형광펜 하이라이트 (인라인 background-color)
+   · <span style="color:#FF0010;">단어</span> → 툴바 글씨색이 넣은 포인트 글씨색 그대로 유지 */
 function inline(src, C, inv){
   var s = esc(cleanLatex(src));
   var inkC = (inv && inv.ink) || C.ink;
   var linkC = (inv && inv.link) || '#2563EB';   /* 본문 파란 글씨 링크 — 네이버 블로그 링크색 */
+  var strongC = (optStrongTheme && !(inv && inv.ink)) ? C.primary : inkC;
   var codes = [];
   s = s.replace(/`([^`]+)`/g, function(m, c){ codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+  /* ==형광펜== — background-color 인라인 스타일로 스마트에디터 ONE에 그대로 살아난다 */
+  s = s.replace(/==([^=]+)==/g, '<span style="background-color:' + C.hl + ';color:' + C.ink + ';font-weight:700;padding:1px 4px;">$1</span>');
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(m, label, url){
     var u = url.replace(/&amp;/g, '&');
     if(!/^https?:\/\//i.test(u)) return label;
     return '<a href="' + escAttr(u) + '" target="_blank" rel="noopener" style="color:' + linkC + ';text-decoration:underline;">' + label + '</a>';
   });
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong style="font-weight:700;color:' + inkC + ';">$1</strong>');
-  s = s.replace(/__([^_]+)__/g, '<strong style="font-weight:700;color:' + inkC + ';">$1</strong>');
-  s = s.replace(/==([^=]+)==/g, '<span style="background:' + C.tint + ';color:' + C.primary + ';font-weight:700;padding:0 3px;">$1</span>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong style="font-weight:700;color:' + strongC + ';">$1</strong>');
+  s = s.replace(/__([^_]+)__/g, '<strong style="font-weight:700;color:' + strongC + ';">$1</strong>');
+  /* 툴바 글씨색: esc된 <span style="color:#HEX"> 태그를 실제 span으로 되살린다 */
+  s = s.replace(/&lt;span\s+style=(?:&quot;|')\s*color:\s*(#[0-9a-fA-F]{3,6})\s*;?\s*(?:&quot;|')\s*&gt;([\s\S]*?)&lt;\/span&gt;/gi, '<span style="color:$1;">$2</span>');
   s = s.replace(/\u0000(\d+)\u0000/g, function(m, i){
     return '<code style="font-family:Consolas,Menlo,monospace;background:#eef1f5;color:#273444;padding:1px 5px;font-size:0.92em;">' + codes[+i] + '</code>';
   });
   return s;
+}
+
+/* 소제목 형광펜 — 옵션이 켜지면 제목 글자에만 연한 형광펜 배경(background-color)을 칠한다 */
+function hlHeading(html, C){
+  if(!optHighlightSub) return html;
+  return '<span style="background-color:' + C.hl + ';color:' + C.ink + ';padding:1px 6px;">' + html + '</span>';
 }
 
 /* ══════════ 표 판별 ══════════ */
@@ -1213,7 +1300,8 @@ function isBlockStart(lines, i){
   var l = lines[i];
   if(l == null) return true;
   if(!l.trim()) return true;
-  if(RE.h.test(l) || RE.hr.test(l) || RE.quote.test(l) || RE.ul.test(l) || RE.ol.test(l) || RE.q.test(l)) return true;
+  if(RE.h.test(l) || RE.hr.test(l) || RE.hr2.test(l) || RE.quote.test(l) || RE.ul.test(l) || RE.ol.test(l) || RE.q.test(l)) return true;
+  if(isSquareHeadingLine(l)) return true;
   if(isTableStart(lines, i)) return true;
   return false;
 }
@@ -1255,51 +1343,72 @@ function renderH1(S, txt, C){
 
 function renderH2(S, txt, C, num){
   var P = C.primary, TI = C.tint, INK = C.ink;
+  var H = hlHeading(inline(txt, C), C);
   if(S === 'magazine'){
-    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="center" style="border:0;border-top:1px solid ' + P + ';border-bottom:1px solid ' + P + ';background:#ffffff;padding:10px 8px;text-align:center;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr></tbody></table>';
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="center" style="border:0;border-top:1px solid ' + P + ';border-bottom:1px solid ' + P + ';background:#ffffff;padding:10px 8px;text-align:center;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + H + '</td></tr></tbody></table>';
   }
   if(S === 'numbered'){
     return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr>'
       + '<td align="center" style="width:50px;border:0;background:' + P + ';padding:10px 0;text-align:center;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:.02em;color:#ffffff;">' + pad2(num) + '</td>'
-      + '<td align="left" style="border:0;background:' + TI + ';padding:10px 14px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td>'
+      + '<td align="left" style="border:0;background:' + TI + ';padding:10px 14px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + H + '</td>'
       + '</tr></tbody></table>';
   }
   if(S === 'banner'){
-    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="left" style="border:0;background:' + P + ';padding:10px 14px;text-align:left;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:#ffffff;' + BASE_KEEP + '">' + inline(txt, C, INV) + '</td></tr></tbody></table>';
+    var HB = hlHeading(inline(txt, C, optHighlightSub ? undefined : INV), C);
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="left" style="border:0;background:' + P + ';padding:10px 14px;text-align:left;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:#ffffff;' + BASE_KEEP + '">' + HB + '</td></tr></tbody></table>';
   }
   if(S === 'twotone'){
     var label = /[?？]/.test(txt) ? 'Q' : 'POINT';
     return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr>'
       + '<td align="center" style="width:58px;border:0;background:' + P + ';padding:9px 0;text-align:center;vertical-align:middle;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.3;color:#ffffff;">' + label + '</td>'
-      + '<td align="left" style="border:0;border-bottom:2px solid ' + P + ';background:#ffffff;padding:7px 12px 9px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td>'
+      + '<td align="left" style="border:0;border-bottom:2px solid ' + P + ';background:#ffffff;padding:7px 12px 9px;text-align:left;vertical-align:middle;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + H + '</td>'
       + '</tr></tbody></table>';
   }
   if(S === 'highlight'){
-    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="left" style="border:0;border-bottom:4px solid ' + P + ';background:' + TI + ';padding:5px 10px 6px;text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</td></tr></tbody></table>';
+    return '<table style="width:100%;border-collapse:collapse;margin:28px 0 14px;"><tbody><tr><td align="left" style="border:0;border-bottom:4px solid ' + P + ';background:' + TI + ';padding:5px 10px 6px;text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + H + '</td></tr></tbody></table>';
   }
   /* classic */
-  return '<h2 align="left" style="margin:30px 0 12px;padding:2px 0 2px 12px;border-left:5px solid ' + P + ';text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + inline(txt, C) + '</h2>';
+  return '<h2 align="left" style="margin:30px 0 12px;padding:2px 0 2px 12px;border-left:5px solid ' + P + ';text-align:left;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;color:' + INK + ';' + BASE_KEEP + '">' + H + '</h2>';
 }
 
 function renderH3(S, txt, C){
   var P = C.primary, INK = C.ink;
+  var H = hlHeading(inline(txt, C), C);
   if(S === 'magazine'){
-    return '<h3 align="center" style="margin:22px 0 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:.02em;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">—</span> ' + inline(txt, C) + ' <span style="color:' + P + ';">—</span></h3>';
+    return '<h3 align="center" style="margin:22px 0 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:.02em;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">—</span> ' + H + ' <span style="color:' + P + ';">—</span></h3>';
   }
   if(S === 'numbered'){
-    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▸</span> ' + inline(txt, C) + '</h3>';
+    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▸</span> ' + H + '</h3>';
   }
   if(S === 'banner'){
-    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">■</span> ' + inline(txt, C) + '</h3>';
+    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">■</span> ' + H + '</h3>';
   }
   if(S === 'twotone'){
-    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▶</span> ' + inline(txt, C) + '</h3>';
+    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:800;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">▶</span> ' + H + '</h3>';
   }
   if(S === 'highlight'){
-    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:700;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">✓</span> ' + inline(txt, C) + '</h3>';
+    return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16px;font-weight:700;line-height:1.5;color:' + INK + ';' + BASE_KEEP + '"><span style="color:' + P + ';font-weight:800;">✓</span> ' + H + '</h3>';
   }
   /* classic */
-  return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16.5px;font-weight:700;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">▪</span> ' + inline(txt, C) + '</h3>';
+  return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:16.5px;font-weight:700;line-height:1.5;color:' + P + ';' + BASE_KEEP + '"><span style="color:' + P + ';">▪</span> ' + H + '</h3>';
+}
+
+/* ■ 소제목 — myunginbm 76편에서 가장 많이 쓴 소제목 기호(104회).
+   형광펜 소제목 옵션이 켜지면 글자 전체에 연한 형광펜 배경(background-color)을 칠한다. */
+var SQUARE_H_RE = /^\s*(?:\*\*)?■\s+\S/;
+function isSquareHeadingLine(line){
+  if(line == null) return false;
+  var t = String(line).trim();
+  if(!SQUARE_H_RE.test(t)) return false;
+  if(t.length > 60) return false;
+  return true;
+}
+function renderSquareH(line, C){
+  var t = String(line || '').trim().replace(/^\*{2}\s*(?=■)/, '').replace(/\s*\*{2}$/, '');
+  var m = t.match(/^■\s*(.*)$/);
+  var body = m ? m[1] : t;
+  var content = hlHeading('<span style="color:' + C.primary + ';">■</span> ' + inline(body, C), C);
+  return '<h3 align="left" style="margin:22px 0 10px;text-align:left;font-size:17px;font-weight:800;line-height:1.55;letter-spacing:-0.01em;color:' + C.ink + ';' + BASE_KEEP + '">' + content + '</h3>';
 }
 
 function renderTable(S, header, body, C){
@@ -1394,7 +1503,10 @@ function renderQuote(S, qLines, C){
 
 function renderQA(S, qText, aLines, hasA, C, qn){
   var P = C.primary, TI = C.tint, TI2 = C.tint2, BD = C.border, INK = C.ink, BODY = C.body, HR = C.hr;
-  var a = aLines.map(function(l){ return l ? inline(l, C) : ''; }).join('<br>');
+  var a = aLines.map(function(l){
+    if(!l) return '';
+    return breathUnits(l).map(function(u){ return inline(u, C); }).join('<br>');
+  }).join('<br>');
   var tOpen = '<table style="width:100%;border-collapse:collapse;margin:16px 0;"><tbody>';
   var tClose = '</tbody></table>';
 
@@ -1438,11 +1550,12 @@ function renderQA(S, qText, aLines, hasA, C, qn){
    기호가 글자 바로 앞에 붙는다. 리스트 태그는 쓰지 않는다. */
 function renderList(isUl, items, C, BODY){
   var total = items.length;
+  var al = optCenter ? 'center' : 'left';
   return items.map(function(t, idx){
     var marker = isUl ? '• ' : (idx + 1) + '. ';
     var mt = idx === 0 ? '12px' : '0';
     var mb = idx === total - 1 ? '18px' : '8px';
-    return '<p align="left" style="margin:' + mt + ' 0 ' + mb + ';text-align:left;font-size:16px;line-height:1.78;letter-spacing:-0.01em;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + marker + inline(t, C) + '</p>';
+    return '<p align="' + al + '" style="margin:' + mt + ' 0 ' + mb + ';text-align:' + al + ';font-size:16px;line-height:1.78;letter-spacing:-0.01em;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + marker + inline(t, C) + '</p>';
   }).join('');
 }
 
@@ -1463,7 +1576,7 @@ function renderBlocks(src, shapeKey, colorKey){
     if(!line.trim()){ i++; continue; }
 
     /* 구분선 */
-    if(RE.hr.test(line)){
+    if(RE.hr.test(line) || RE.hr2.test(line)){
       out.push('<hr style="border:0;border-top:1px solid ' + C.hr + ';height:1px;margin:30px 0;">');
       i++; continue;
     }
@@ -1480,6 +1593,12 @@ function renderBlocks(src, shapeKey, colorKey){
       } else {
         out.push(renderH3(S, txt, C));
       }
+      i++; continue;
+    }
+
+    /* ■ 소제목 — 실제 블로그에서 가장 많이 쓰는 소제목 기호 */
+    if(isSquareHeadingLine(line)){
+      out.push(renderSquareH(line, C));
       i++; continue;
     }
 
@@ -1551,14 +1670,19 @@ function renderBlocks(src, shapeKey, colorKey){
       continue;
     }
 
-    /* 문단 */
+    /* 문단 — 한 문장 한 줄(시원한 끊어쓰기). 40자를 넘는 문장은 쉼표·연결어미에서 25~35자 호흡으로 나눈다 */
     var pLines = [];
     while(i < n && lines[i].trim() !== '' && !isBlockStart(lines, i)){
       pLines.push(lines[i].trim());
       i++;
     }
     if(pLines.length){
-      out.push('<p align="left" style="margin:0 0 14px;text-align:left;font-size:16px;line-height:1.82;letter-spacing:-0.01em;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + pLines.map(function(l3){ return inline(l3, C); }).join('<br>') + '</p>');
+      var pUnits = [];
+      pLines.forEach(function(l3){
+        breathUnits(l3).forEach(function(u){ pUnits.push(inline(u, C)); });
+      });
+      var pAl = optCenter ? 'center' : 'left';
+      out.push('<p align="' + pAl + '" style="margin:0 0 14px;text-align:' + pAl + ';font-size:16px;line-height:1.82;letter-spacing:-0.01em;color:' + BODY + ';word-break:keep-all;overflow-wrap:anywhere;">' + pUnits.join('<br>') + '</p>');
     } else {
       i++;
     }
@@ -1572,6 +1696,7 @@ function stripInline(s){
   return String(s)
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<span\b[^>]*>|<\/span>/gi, '')
     .replace(/\*\*|__|==/g, '')
     .trim();
 }
@@ -1651,15 +1776,121 @@ function splitSentences(line){
   if(start < n && t.slice(start).trim()) res.push(t.slice(start).trim());
   return res;
 }
-var WRAP_SKIP_RE = /^\s*(#{1,6}\s|[-*+]\s|\d{1,2}[.)]\s|>\s?|\||[■□▪▫▶▸●○◆◇※★☆✓✔☑✅❌📍📖📌🔎→➡]|Q\s*[.:：]|A\s*[.:：])/i;
+var WRAP_SKIP_RE = /^\s*(#{1,6}\s|[-*+]\s|\d{1,2}[.)]\s|>\s?|\||\[|<\s*\/?[a-z]|[■□▪▫▶▸●○◆◇※★☆✓✔☑✅❌📍📖📌🔎📞💬🔗🏫📚📅✨🙋🧑‍🎓💡🏆⚠✏→➡·•]|Q\s*[.:：]|A\s*[.:：])/i;
+
+/* ══════════ 시원한 끊어쓰기 (한 줄 한 문장 + 긴 문장은 한 호흡 25~35자씩) ══════════
+   myunginbm 76편 분석: 비어 있지 않은 문단 3,881개 중 3,665개(94%)가 한 문장 한 줄,
+   가운데 정렬 문단 길이 중앙값 22자. 실제 블로그처럼 마침표(. ? ! …)마다 줄을 바꾸고,
+   한 문장이 40자를 넘으면 쉼표(,)·연결어미(~며, ~고, ~지만, ~는데)에서 25~35자 내외로 끊는다.
+   · **강조**·==형광펜==·<span>·[링크](주소)·`코드`·URL 안쪽은 마스킹해 끊지 않는다.
+   · 표·목록·제목·인용·기호 머리말(■ ✔ ✅ 📌 📍 …) 줄은 breathUnits를 쓰지 않는다. */
+function maskForBoundary(s){
+  var t = String(s), Z = '\u0003';
+  var z = function(n){ return new Array(n + 1).join(Z); };
+  t = t.replace(/`[^`]+`/g, function(m){ return z(m.length); });
+  t = t.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, function(m){ return z(m.length); });
+  t = t.replace(/\$[^$\n]+\$/g, function(m){ return z(m.length); });
+  t = t.replace(/https?:\/\/[^\s]+/g, function(m){ return z(m.length); });
+  t = t.replace(/\[[^\]]+\]\([^)\s]+\)/g, function(m){ return z(m.length); });
+  t = t.replace(/<span\b[^>]*>|<\/span>/gi, function(m){ return z(m.length); });
+  t = t.replace(/\*\*|__|==/g, function(m){ return z(m.length); });
+  return t;
+}
+function maskForCut(s){
+  var t = String(s), Z = '\u0003';
+  var z = function(n){ return new Array(n + 1).join(Z); };
+  t = t.replace(/`[^`]+`/g, function(m){ return z(m.length); });
+  t = t.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, function(m){ return z(m.length); });
+  t = t.replace(/\$[^$\n]+\$/g, function(m){ return z(m.length); });
+  t = t.replace(/https?:\/\/[^\s]+/g, function(m){ return z(m.length); });
+  t = t.replace(/\[[^\]]+\]\([^)\s]+\)/g, function(m){ return z(m.length); });
+  t = t.replace(/<span\b[^>]*>[\s\S]*?<\/span>/gi, function(m){ return z(m.length); });
+  t = t.replace(/\*\*[^*]+\*\*|__[^_]+__|==[^=]+==/g, function(m){ return z(m.length); });
+  return t;
+}
+function cpCount(str){ return Array.from(str).length; }
+function sentenceSpans(t, bm, cm){
+  var spans = [], start = 0, i = 0, n = t.length;
+  while(i < n){
+    var ch = bm.charAt(i);
+    if(ch === '.' || ch === '!' || ch === '?' || ch === '…' || ch === '。'){
+      var j = i;
+      while(j + 1 < n && '.!?…。'.indexOf(bm.charAt(j + 1)) !== -1) j++;
+      var k = j + 1;
+      while(k < n && cm.charAt(k) === '\u0003') k++;   /* 닫는 마커(**, ==, </span>)는 앞 문장에 붙인다 */
+      var next = k < n ? bm.charAt(k) : '';
+      var ok = false;
+      if(next !== '' && /\s/.test(next)){
+        var prev = i > 0 ? bm.charAt(i - 1) : '';
+        var afterSpace = bm.slice(k).replace(/^\s+/, '');
+        if(ch === '.'){
+          var tok = (bm.slice(start, i).match(/[A-Za-z]+$/) || [''])[0];
+          ok = afterSpace !== '' && !/\d/.test(prev) && !/^[a-z]/.test(afterSpace) && !(tok.length === 1 && /[A-Z]/.test(tok));
+        } else {
+          ok = afterSpace !== '';
+        }
+      }
+      if(ok){
+        spans.push([start, k]);
+        start = k;
+        while(start < n && /\s/.test(bm.charAt(start))) start++;
+        i = start;
+        continue;
+      }
+      i = j + 1;
+      continue;
+    }
+    i++;
+  }
+  if(start < n && t.slice(start).trim()) spans.push([start, n]);
+  return spans;
+}
+function splitLongSentenceSpans(t, cm, a, b){
+  var out = [], start = a, guard = 0;
+  while(cpCount(t.slice(start, b)) > 40 && guard++ < 20){
+    var best = -1, bestScore = 1e9;
+    for(var i = start + 1; i < b; i++){
+      var cur = cm.charAt(i), cut = -1, kind = 0;
+      if(cur === ',' && (cm.charAt(i + 1) === ' ' || i + 1 === b)){ cut = i + 1; kind = 2; }
+      else if(cur === ' '){
+        var before = cm.slice(start, i);
+        if(/([가-힣])(?:며|지만|는데|고|서|나|면)$/.test(before)){ cut = i; kind = 1; }
+      }
+      if(cut < 0) continue;
+      var segLen = cpCount(t.slice(start, cut));
+      if(segLen > 45) break;
+      var restLen = cpCount(t.slice(cut, b));
+      if(segLen < 20 || segLen > 38 || restLen < 10) continue;
+      var score = Math.abs(segLen - 30) - kind * 2;
+      if(score < bestScore){ bestScore = score; best = cut; }
+    }
+    if(best < 0) break;
+    out.push([start, best]);
+    start = best;
+    while(start < b && /\s/.test(t.charAt(start))) start++;
+  }
+  out.push([start, b]);
+  return out;
+}
+function breathUnits(line){
+  var t = String(line == null ? '' : line).trim();
+  if(!t) return [];
+  if(WRAP_SKIP_RE.test(t)) return [t];
+  var bm = maskForBoundary(t), cm = maskForCut(t);
+  var sents = sentenceSpans(t, bm, cm);
+  var merged = [];
+  sents.forEach(function(sp){
+    splitLongSentenceSpans(t, cm, sp[0], sp[1]).forEach(function(x){ merged.push(x); });
+  });
+  return merged.map(function(sp){ return t.slice(sp[0], sp[1]).trim(); }).filter(function(x){ return x; });
+}
 function splitLongParagraph(line){
+  /* 자동 서식 정리용: 한 줄에 문장이 여러 개면 한 문장·한 호흡마다 줄을 바꾼다 */
   var t = String(line || '').trim();
   if(WRAP_SKIP_RE.test(t)) return {text: line, count: 0};
-  var sent = splitSentences(t);
-  if(sent.length < 3) return {text: line, count: 0};
-  var paras = [];
-  for(var k = 0; k < sent.length; k += 2) paras.push(sent.slice(k, k + 2).join(' '));
-  return {text: paras.join('\n\n'), count: 1};
+  var units = breathUnits(t);
+  if(units.length < 2) return {text: line, count: 0};
+  return {text: units.join('\n'), count: 1};
 }
 
 /* ══════════ 자동 서식 정리 (일반 줄글·엑셀 TSV → 마크다운) ══════════ */
@@ -1730,6 +1961,13 @@ function autoFormat(raw){
 
     /* 3) 이미 마크다운 제목이면 그대로 */
     if(/^#{1,6}\s/.test(trimmed)){ out.push(trimmed); continue; }
+
+    /* 3-b) 실제 블로그에서 쓰는 문자 구분선(━━━ ─── ══) → --- */
+    if(/^[━─═]{3,}$/.test(trimmed)){ out.push('---'); continue; }
+
+    /* 3-c) **■ 소제목** → ■ 소제목 (굵게 표시와 함께 들어온 소제목 기호 정리) */
+    var sqm = trimmed.match(/^\*{2}\s*(■\s+.+?)\s*\*{2}$/);
+    if(sqm){ out.push(sqm[1]); continue; }
 
     /* 4) Q:/질문:, A:/답변: → Q. / A. */
     var qm = trimmed.match(/^(?:[QqＱ]|질문)\s*[:：.)\]、]\s*(.*)$/);
@@ -2567,8 +2805,116 @@ function updateAlt(){
 /* ══════════ 저장 / 초기화 ══════════ */
 function saveState(){
   try{
-    localStorage.setItem(LS_KEY, JSON.stringify({text: editor.value, format: currentFormatKey, color: currentColorKey, tpl: activeTpl}));
+    localStorage.setItem(LS_KEY, JSON.stringify({text: editor.value, format: currentFormatKey, color: currentColorKey, tpl: activeTpl, hlSub: optHighlightSub, strongTheme: optStrongTheme, center: optCenter}));
   }catch(e){}
+}
+function syncOptButtons(){
+  var pairs = [['optHlSubBtn', optHighlightSub], ['optStrongBtn', optStrongTheme], ['optCenterBtn', optCenter]];
+  for(var i = 0; i < pairs.length; i++){
+    var el = document.getElementById(pairs[i][0]);
+    if(el) el.setAttribute('aria-pressed', String(!!pairs[i][1]));
+  }
+}
+
+/* ══════════ 형광펜·글씨색 툴바 — 선택한 글을 마크다운/span으로 감싸 준다 ══════════ */
+function applyEditorValue(newVal, selStart, selEnd, toastMsg){
+  editor.value = newVal;
+  try{ editor.focus({preventScroll:true}); editor.setSelectionRange(selStart, selEnd); }catch(e){}
+  clearTplActive();
+  rememberCaret();
+  render();
+  saveState();
+  if(toastMsg) showToast(toastMsg);
+}
+function wrapEditorSelection(before, after, okMsg){
+  var val = editor.value;
+  var s = (typeof editor.selectionStart === 'number') ? editor.selectionStart : val.length;
+  var e = (typeof editor.selectionEnd === 'number') ? editor.selectionEnd : s;
+  var sel = val.slice(s, e);
+  var nv = val.slice(0, s) + before + sel + after + val.slice(e);
+  var caret = s + before.length + sel.length + after.length;
+  applyEditorValue(nv, caret, caret, okMsg);
+  return true;
+}
+function wrapHighlightSelection(){
+  return wrapEditorSelection('==', '==', '선택한 글을 ==형광펜==으로 감쌌습니다 — 미리보기에서 확인하세요.');
+}
+function applyPointColor(key){
+  var pc = POINT_COLORS[key] || POINT_COLORS.theme;
+  var hex = pc.hex || currentColor().primary;
+  wrapEditorSelection('<span style="color:' + hex + ';">', '</span>', '선택한 글에 ' + pc.name + ' 글씨색(' + hex + ')을 적용했습니다.');
+}
+
+/* ══════════ 빠른 블록 — myunginbm 76편 분석에서 뽑은 실제 반복 패턴 ══════════ */
+var QUICK_BLOCKS = {
+  footer: {
+    label: '학원 문의·오시는 길',
+    dup: 'litt.ly/myungin_baekma',
+    text: [
+      '---',
+      '📍 수업 및 상담 문의',
+      '학원명: 대치명인학원 백마캠퍼스 문의 전화:031-903-1231',
+      '📞 수강 신청 및 문의 : 031-903-1231',
+      '💬 문자 예약 : 010-9298-1241 (이름 / 학교 / 학년 / ○○T)',
+      '📍 오시는 길 : 경기도 고양시 일산동구 일산로 255 세경빌딩 4층',
+      '🔗 https://litt.ly/myungin_baekma'
+    ].join('\n')
+  },
+  recommend: {
+    label: '추천 대상',
+    text: '## ✅ 이런 학생에게 추천합니다\n\n✅ \n✅ \n✅ ',
+    caretMarker: '\n✅ '
+  },
+  checklist: {
+    label: '체크리스트',
+    text: '## ✔ 체크리스트\n\n✔ \n✔ \n✔ ',
+    caretMarker: '\n✔ '
+  },
+  summary: {
+    label: '3줄 요약',
+    text: '## 📌 3줄 요약\n\n- \n- \n- ',
+    caretMarker: '\n- '
+  },
+  curriculum: {
+    label: '회차별 커리큘럼 표',
+    text: '## 📚 회차별 커리큘럼\n\n| 회차 | 수업 내용 |\n|---|---|\n| 1회차 |  |\n| 2회차 |  |\n| 3회차 |  |',
+    caretMarker: '| 1회차 | '
+  },
+  faq: {
+    label: '자주 묻는 질문',
+    text: '## 자주 묻는 질문 (FAQ)\n\nQ. \nA. ',
+    caretMarker: '\nQ. '
+  },
+  divider: {
+    label: '구분선',
+    text: '---\n'
+  }
+};
+function insertQuickBlock(key){
+  var qb = QUICK_BLOCKS[key];
+  if(!qb) return false;
+  var val = editor.value;
+  if(qb.dup && val.indexOf(qb.dup) !== -1){
+    showToast('이미 ‘' + qb.label + '’ 블록이 원고에 들어 있어요.', true);
+    return false;
+  }
+  var s = (typeof editor.selectionStart === 'number') ? editor.selectionStart : val.length;
+  var e = (typeof editor.selectionEnd === 'number') ? editor.selectionEnd : s;
+  var before = val.slice(0, s), after = val.slice(e);
+  var lead = '';
+  if(before && !/\n\s*$/.test(before)) lead = /\n$/.test(before) ? '\n' : '\n\n';
+  var tail = '';
+  if(after && !/^\s*\n/.test(after)) tail = '\n\n';
+  var block = qb.text;
+  var ins = lead + block + tail;
+  var caret;
+  if(qb.caretMarker && block.indexOf(qb.caretMarker) !== -1){
+    caret = s + lead.length + block.indexOf(qb.caretMarker) + qb.caretMarker.length;
+  } else {
+    caret = s + lead.length + block.length;
+  }
+  applyEditorValue(before + ins + after, caret, caret, '‘' + qb.label + '’ 블록을 넣었습니다.');
+  return true;
 }
 function clearTplActive(){
   var btns = document.querySelectorAll('.tpl-btn');
@@ -2782,6 +3128,38 @@ document.getElementById('copyBtn').addEventListener('click', copyRich);
 document.getElementById('copyBtnMobile').addEventListener('click', copyRich);
 document.getElementById('autoFormatBtn').addEventListener('click', runAutoFormat);
 
+/* 형광펜·글씨색 툴바 */
+var hlWrapBtn = document.getElementById('hlWrapBtn');
+if(hlWrapBtn) hlWrapBtn.addEventListener('click', wrapHighlightSelection);
+var pointBtns = document.querySelectorAll('.point-chip');
+for(var pb = 0; pb < pointBtns.length; pb++){
+  (function(btn){
+    btn.addEventListener('click', function(){ applyPointColor(btn.getAttribute('data-point')); });
+  })(pointBtns[pb]);
+}
+
+/* 서식 옵션 토글 */
+document.getElementById('optHlSubBtn').addEventListener('click', function(){
+  optHighlightSub = !optHighlightSub; syncOptButtons(); render(); saveState();
+  showToast(optHighlightSub ? '소제목(##·###·■)에 테마 형광펜 하이라이트를 칠했습니다.' : '소제목 형광펜 하이라이트를 껐습니다.');
+});
+document.getElementById('optStrongBtn').addEventListener('click', function(){
+  optStrongTheme = !optStrongTheme; syncOptButtons(); render(); saveState();
+  showToast(optStrongTheme ? '**강조** 글씨를 테마 대표 색으로 바꿉니다.' : '**강조** 글씨를 기본 색으로 되돌렸습니다.');
+});
+document.getElementById('optCenterBtn').addEventListener('click', function(){
+  optCenter = !optCenter; syncOptButtons(); render(); saveState();
+  showToast(optCenter ? '본문 문단과 목록을 가운데 정렬로 바꿨습니다.' : '본문을 왼쪽 정렬로 되돌렸습니다.');
+});
+
+/* 빠른 블록 */
+var quickBtns = document.querySelectorAll('.qb-btn');
+for(var qb = 0; qb < quickBtns.length; qb++){
+  (function(btn){
+    btn.addEventListener('click', function(){ insertQuickBlock(btn.getAttribute('data-quick')); });
+  })(quickBtns[qb]);
+}
+
 var guideChips = document.querySelectorAll('.guide-chip');
 for(var g = 0; g < guideChips.length; g++){
   (function(btn){
@@ -2854,6 +3232,9 @@ if(window.ResizeObserver){
       var b = document.querySelector('.tpl-btn[data-tpl="' + saved.tpl + '"]');
       if(b) b.classList.add('is-active');
     }
+    optHighlightSub = !!saved.hlSub;
+    optStrongTheme = !!saved.strongTheme;
+    optCenter = !!saved.center;
   } else {
     editor.value = TEMPLATES.hub.text + '\n';
     activeTpl = 'hub';
@@ -2864,6 +3245,7 @@ if(window.ResizeObserver){
   }
   syncFormatButtons();
   syncColorButtons();
+  syncOptButtons();
   applyThemeUI();
   updateAlt();
   syncHeadH();
@@ -2906,7 +3288,20 @@ window.NBFormatter = {
   findRecPlaceholder: findRecPlaceholder,
   insertRecLink: insertRecLink,
   addRecCard: addRecCard,
-  handleRecAction: handleRecAction
+  handleRecAction: handleRecAction,
+  POINT_COLORS: POINT_COLORS,
+  QUICK_BLOCKS: QUICK_BLOCKS,
+  breathUnits: breathUnits,
+  wrapHighlightSelection: wrapHighlightSelection,
+  applyPointColor: applyPointColor,
+  insertQuickBlock: insertQuickBlock,
+  getOptions: function(){ return {hlSub: optHighlightSub, strongTheme: optStrongTheme, center: optCenter}; },
+  setOption: function(k, v){
+    if(k === 'hlSub') optHighlightSub = !!v;
+    else if(k === 'strongTheme') optStrongTheme = !!v;
+    else if(k === 'center') optCenter = !!v;
+    syncOptButtons(); render(); saveState();
+  }
 };
 })();
 </script>
